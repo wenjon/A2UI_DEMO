@@ -43,7 +43,7 @@
 
 ### Requirement: 替身表 MUST 被两条链路共用且折叠语义必须可见
 
-`mapOverlayKey`（`demo/server/hmi-archetypes.ts:139-145`）与 `resolveAssetKey` MUST 共用 `MAP_VARIANT_SUBSTITUTE`（`demo/server/hmi-registry.ts:247-250`）这一张表：`mapOverlayKey` 只换 key、不告警；解析层的替身 MUST 告警。2D 侧实测只有 3 条替身（`poi-parking / poi-mall / poi-garden → poi-pin-2d`）。
+`mapOverlayKey`（`demo/server/hmi-archetypes.ts:157-163`）与 `resolveAssetKey` MUST 共用 `MAP_VARIANT_SUBSTITUTE`（`demo/server/hmi-registry.ts:247-250`）这一张表：`mapOverlayKey` 只换 key、不告警；解析层的替身 MUST 告警。2D 侧实测只有 3 条替身（`poi-parking / poi-mall / poi-garden → poi-pin-2d`）。
 
 #### Scenario: 替身折叠语义必须可见
 - **WHEN** 2D 场景同时点名停车场与商场

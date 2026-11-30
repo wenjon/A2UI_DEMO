@@ -3,7 +3,7 @@ const path = require('path');
 const SRC = path.join(__dirname, '..', 'inventory', 'hmi-demo', 'svg');
 const PARTS_SRC = path.join(__dirname, '..', 'inventory', 'hmi-demo', 'parts');
 const DEST = path.join(__dirname, '..', 'demo', 'public', 'hmi');
-const GROUPS = ['backgrounds', 'components', 'plates', 'map', 'controls', 'status-icons', 'screens'];
+const GROUPS = ['backgrounds', 'components', 'plates', 'map', 'controls', 'status-icons', 'status-glyphs', 'screens'];
 let count = 0;
 for (const group of GROUPS) {
   const from = path.join(SRC, group);

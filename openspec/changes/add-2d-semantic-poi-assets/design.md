@@ -34,5 +34,5 @@
 ## 7. 风险
 
 - 名称烘进 SVG 后，2D 的 POI 名字不能随数据模型改；改名的需求要么换回活字，要么在素材上再加工，都要另立变更。
-- 三个 2D 徽章与各自 3D 徽章几何同源，视觉差别只在墨色与底图。真机上如果与浅底糊在一起，先查落位与叠放——覆盖物按注册表 `canvasRect` 自动落位、底图是 `map-flat-2d` 全幅（`demo/src/hmi/hmi-catalog.tsx:85-93`）——再考虑素材本身。
+- 三个 2D 徽章与各自 3D 徽章几何同源，视觉差别只在墨色与底图。真机上如果与浅底糊在一起，先查落位与叠放——覆盖物按注册表 `canvasRect` 自动落位、底图是 `map-flat-2d` 全幅（`demo/src/hmi/hmi-catalog.tsx:100`）——再考虑素材本身。
 - 例快照实测逐字节没变（52 份与 `.bak-2dpoi/examples/` 哈希全同：生成的 5 份 42–46 都是 3D，静态 2D 例 `41_hmi-navigation-2d.json` 不写 `mapAssets`）。会变的是**组成场景**：`parking` 与 `arrival` 原型在 `2d` 下 `root.mapAssets` 从 `["poi-pin-2d","location-halo-2d"]` 变成 `["poi-parking-2d","location-halo-2d"]`，`mapOverlayKeys('2d')` 从 3 条变 7 条。

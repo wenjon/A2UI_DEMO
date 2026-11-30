@@ -11,7 +11,7 @@
 
 ## MODIFIED Requirement: 槽位内件数 MUST 按固定清单展开，且键序稳定
 
-- `mapOverlayKeys(variant)`（`hmi-archetypes.ts:130-136`）的 2d 侧从 3 条变 7 条：`route-path-2d poi-parking-2d poi-mall-2d poi-pin-2d poi-garden-2d poi-flag-2d location-halo-2d`（kind rank 再 x 升序不变）
+- `mapOverlayKeys(variant)`（`hmi-archetypes.ts:147-154`）的 2d 侧从 3 条变 7 条：`route-path-2d poi-parking-2d poi-mall-2d poi-pin-2d poi-garden-2d poi-flag-2d location-halo-2d`（kind rank 再 x 升序不变）
 
 ## 本变更引入的已知边界
 

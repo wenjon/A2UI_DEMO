@@ -61,7 +61,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 | `volume` | `cycle_volume` | `volume` | 音量 | `{max:100}` |
 
 活文字（只在 composed 模式写）：`/climate/driver`（777,1119,30,num）、`/climate/passenger`（1075,1119,30,num）、`/climate/fan`（931,1106,26,cn）；**这三项不再画控件图标**，用文字替代图标（`hmi-composer.ts:346-350`）。2d 下三条都带 `color #22303F`。
-热区尺寸 = `max(56, box.width+16) × max(56, box.height+16)`，居中于 `assetBox(entry)`（`hmi-composer.ts:388-395`）；2d 的热区几何仍按 **3D 条目**的盒（2D 部件的 `hit` 只有 40×34，直接用会把触控缩到 56 以下）。实测 11 个热区 3d 与 2d 的「标签 + action + 几何」签名完全一致。
+热区尺寸 = `max(56, box.width+16) × max(56, box.height+16)`，居中于 `assetBox(entry)`（`hmi-composer.ts:398-405`）；2d 的热区几何仍按 **3D 条目**的盒（2D 部件的 `hit` 只有 40×34，直接用会把触控缩到 56 以下）。实测 11 个热区 3d 与 2d 的「标签 + action + 几何」签名完全一致。
 
 ## Requirements
 
@@ -76,7 +76,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 
 #### Scenario: 反例曾经存在过
 - **WHEN** `composeHud` 传 `literal: card.title/body`
-- **THEN** `textComponent` 不产生 `{path}`，卡片文字写死、`updateDataModel` 换不掉 —— 已修（`hmi-composer.ts:405-411` 无 literal）
+- **THEN** `textComponent` 不产生 `{path}`，卡片文字写死、`updateDataModel` 换不掉 —— 已修（`hmi-composer.ts:456-461` 无 literal）
 
 ### Requirement: 组装 MUST 尊重槽位容量并 MUST 把超出件丢弃而不是越界画满
 
@@ -86,7 +86,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 #### Scenario: HUD 卡高度随卡数收缩（实测）
 - **WHEN** 卡数 n = 1 / 2 / 3 / 4 / 5 / 6（`hud` rect 高 420、间距 16）
 - **THEN** 卡高 `Math.min(150, Math.floor((420 - (n-1)*16) / n))` = 150 / 150 / 129 / 93 / 71 / 56，`top = 140 + index*(height+16)`，最后一张卡底边 290 / 456 / 559 / 560 / 559 / 556，全部 ≤ 槽底边 560
-- **AND** 字号阶梯 `titleSize 34/28/26`、`bodySize 24/18/16`、`titleOffset 22/16`、`bodyOffset 68/52/42`；正文是否画出来由 `titleOffset + titleSize + 4 + bodySize + 6 <= height` 决定（`hmi-composer.ts:423`）——实测 1..5 张卡有正文，第 6 张（卡高 56）没有，并 MUST 附一条「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」告警（`hmi-composer.ts:425`）
+- **AND** 字号阶梯 `titleSize 34/28/26`、`bodySize 24/18/16`、`titleOffset 22/16`、`bodyOffset 68/52/42`；正文是否画出来由 `titleOffset + titleSize + 4 + bodySize + 6 <= height` 决定（`hmi-composer.ts:438`）——实测 1..5 张卡有正文，第 6 张（卡高 56）没有，并 MUST 附一条「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」告警（`hmi-composer.ts:440`）
 - **AND** 自检与 `check-asset-variants.mjs` 逐条核对「卡底边 ≤ 560」与「正文要么画出来、要么有那条告警」
 
 #### Scenario: 进度条整条可点
@@ -103,7 +103,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 
 ### Requirement: dash 热区 MUST 满 11 个且两变体签名一致
 
-`composeDash` MUST 产出 11 个 `HmiHotspot`（`hmi-composer.ts:388-395`），几何取 `max(56, box.width + 16) × max(56, box.height + 16)`；同一槽位在 `3d` 与 `2d` 下的「标签 + action + 几何」签名 MUST 完全相同 —— 换字形 MUST NOT 改变触控语义。
+`composeDash` MUST 产出 11 个 `HmiHotspot`（`hmi-composer.ts:102,396-416`），几何取 `max(56, box.width + 16) × max(56, box.height + 16)`；同一槽位在 `3d` 与 `2d` 下的「标签 + action + 几何」签名 MUST 完全相同 —— 换字形 MUST NOT 改变触控语义。
 
 #### Scenario: 两个变体的热区签名相同
 - **WHEN** 分别以 `3d` / `2d` 组装 `dash`，取 11 个热区的 `label|action|x|y|width|height` 拼成签名
@@ -123,7 +123,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 
 ### Requirement: 画过的素材 MUST 从地图覆盖物里排除
 
-每个 `assetComponent` MUST 把自身 asset key 加入 `ctx.hiddenAssets`（`hmi-composer.ts:53`），且 `ctx.hiddenAssets` 与块层的 `movedAssets` 是同一个 Set（`hmi-blocks.ts:657`），最终写进 `root.hiddenAssets`（`hmi-blocks.ts:811`）。
+每个 `assetComponent` MUST 把自身 asset key 加入 `ctx.hiddenAssets`（`hmi-composer.ts:54`），且 `ctx.hiddenAssets` 与块层的 `movedAssets` 是同一个 Set（`hmi-blocks.ts:690`），最终写进 `root.hiddenAssets`（`hmi-blocks.ts:813`）。
 
 #### Scenario: composed 画面必然带 hiddenAssets
 - **WHEN** 3d navigation 原型 composed 组装
@@ -152,7 +152,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 
 #### Scenario: 整块模式下活文字改由绑定层承担
 - **WHEN** `MODE 整块`
-- **THEN** 挂件本身带烘死文字，但 `hmi-blocks.ts:745-765` MUST 给所有 `HmiNavInstruction / HmiRouteInfo / HmiSpeedometer` 写 `distance/label/road/remainingDistance/remainingTime/speed` 绑定；`dash` 改画 `control-bar-<variant>` 整块且不写活文字（`options.showCompositeBar` 时 `hmi-composer.ts:331` / `:379` 跳过，panel 分支在 `hmi-composer.ts:573` 传 `{showCompositeBar: true}`）
+- **THEN** 挂件本身带烘死文字，但 `hmi-blocks.ts:780-801` MUST 给所有 `HmiNavInstruction / HmiRouteInfo / HmiSpeedometer` 写 `distance/label/road/remainingDistance/remainingTime/speed` 绑定；`dash` 改画 `control-bar-<variant>` 整块且不写活文字（`options.showCompositeBar` 时 `hmi-composer.ts:337` / `:390` 跳过，panel 分支在 `hmi-composer.ts:656` 传 `{showCompositeBar: true}`）
 
 ## 实测件数（3d navigation，composed）
 

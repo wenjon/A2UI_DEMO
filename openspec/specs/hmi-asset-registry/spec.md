@@ -55,7 +55,7 @@ slots       10 个
 
 #### Scenario: 改 JSON 后不重启不生效
 - **WHEN** 直接改 `hmi-registry.json` 但后台进程未重启
-- **THEN** 新素材不可见：`getHmiRegistry()` 只 `readFileSync` 一次并永久缓存（`hmi-registry.ts:65-71`）；必须重启 Vite / 后台 / CLI
+- **THEN** 新素材不可见：`getHmiRegistry()` 只 `readFileSync` 一次并永久缓存（`hmi-registry.ts:65-78`）；必须重启 Vite / 后台 / CLI
 
 ### Requirement: 每条素材 MUST 带定位与绘制所需字段
 
@@ -124,7 +124,7 @@ slots       10 个
 
 ### Requirement: 某变体缺地图素材时 MUST 有显式替身表
 
-`hmi-registry.ts:247-250` MUST 导出 `MAP_VARIANT_SUBSTITUTE`，`hmi-archetypes.ts` 的 `mapOverlayKey(key, variant)`（`demo/server/hmi-archetypes.ts:139-145`）与 `resolveAssetKey` MUST 共用这一张表：先试 `<stem>-<variant>`，再试替身，都没有才保留原名（`mapOverlayKey` 只换 key，不告警；解析层的替身 MUST 告警）。这张表是「某词干只剩一个变体」时的兜底，MUST NOT 被拿来替代真实素材。2D 地图组现在有 7 条：`route-path-2d 650,330 449×454`、`poi-parking-2d 308,715 116×45`、`poi-mall-2d 739,536 140×49`、`poi-pin-2d 1058,295 74×74`、`poi-garden-2d 1392,376 140×48`、`poi-flag-2d 1407,391 16×15`、`location-halo-2d 542,685 199×199`（`mapOverlayKeys('2d')` 就是这个顺序），与 3D 侧的 7 条数量对称。
+`hmi-registry.ts:247-250` MUST 导出 `MAP_VARIANT_SUBSTITUTE`，`hmi-archetypes.ts` 的 `mapOverlayKey(key, variant)`（`demo/server/hmi-archetypes.ts:157-163`）与 `resolveAssetKey` MUST 共用这一张表：先试 `<stem>-<variant>`，再试替身，都没有才保留原名（`mapOverlayKey` 只换 key，不告警；解析层的替身 MUST 告警）。这张表是「某词干只剩一个变体」时的兜底，MUST NOT 被拿来替代真实素材。2D 地图组现在有 7 条：`route-path-2d 650,330 449×454`、`poi-parking-2d 308,715 116×45`、`poi-mall-2d 739,536 140×49`、`poi-pin-2d 1058,295 74×74`、`poi-garden-2d 1392,376 140×48`、`poi-flag-2d 1407,391 16×15`、`location-halo-2d 542,685 199×199`（`mapOverlayKeys('2d')` 就是这个顺序），与 3D 侧的 7 条数量对称。
 
 #### Scenario: 原型写死的覆盖物按变体改写
 - **WHEN** `parking` 原型分别走 `3d` 与 `2d`
@@ -159,7 +159,7 @@ slots       10 个
 
 #### Scenario: 车控栏永不出容量告警
 - **WHEN** `composeDash` 放 11 个控件，`dash` capacity 12
-- **THEN** 不产生 `dash 槽位容量 N 已满，控件“key”未放置` 告警（`hmi-composer.ts:372`）；该告警只有在控件数 > 12 时才可能出现
+- **THEN** 不产生 `dash 槽位容量 N 已满，控件“key”未放置` 告警（`hmi-composer.ts:383`）；该告警只有在控件数 > 12 时才可能出现
 
 #### Scenario: HUD 卡超出容量时数据保留、画面不画
 - **WHEN** `data.cards` 有 7 张卡、`hud` capacity 6
@@ -168,11 +168,11 @@ slots       10 个
 #### Scenario: HUD 卡太矮装不下正文时必须告警
 - **WHEN** 卡数 1..6（`hud` capacity 6，槽 `600,140 1060×420`，间隔 16）
 - **THEN** 卡高依次 150 / 150 / 129 / 93 / 71 / 56，卡底边 290 / 456 / 559 / 560 / 559 / 556，都在槽内
-- **AND** 1..5 张卡的正文都画（`titleOffset + titleSize + 4 + bodySize + 6 ≤ height` 才画，`hmi-composer.ts:417-426`）；6 张卡高 56 装不下，正文 0/6 且 MUST 出现「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」告警
+- **AND** 1..5 张卡的正文都画（`titleOffset + titleSize + 4 + bodySize + 6 ≤ height` 才画，`hmi-composer.ts:432-438`）；6 张卡高 56 装不下，正文 0/6 且 MUST 出现「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」告警
 
 ### Requirement: 组件规格 MUST 与服务端校验镜像
 
-`hmiComponentSpecs()`（`hmi-registry.ts:415-514`）MUST 声明 12 个 `Hmi*` 组件及其 props / required / allowedProps，并与 `demo/src/hmi/hmi-catalog.tsx` 的实现语义一致；`getCatalog()` 把它注入同一张 specs 表（`demo/server/catalog.ts:155`）——这是 `validate.ts` 认得 `Hmi*` 组件的唯一入口。
+`hmiComponentSpecs()`（`hmi-registry.ts:415-514`）MUST 声明 12 个 `Hmi*` 组件及其 props / required / allowedProps，并与 `demo/src/hmi/hmi-catalog.tsx` 的实现语义一致；`getCatalog()` 把它注入同一张 specs 表（`demo/server/catalog.ts:150-155`）——这是 `validate.ts` 认得 `Hmi*` 组件的唯一入口。
 
 12 个组件：`HmiScreen`（`children` 必填；props 含 `variant / hiddenAssets / mapAssets / slots / assembly`）、`HmiNavInstruction`（`distance road label`）、`HmiRouteInfo`（`remainingDistance remainingTime`）、`HmiSpeedometer`（`speed`）、`HmiStatusBar`、`HmiMapButtons`、`HmiZoomControl`、`HmiRouteProgress`、`HmiControlBar`、`HmiAsset`（`asset` 必填，`x y width height anchor`）、`HmiText`（`text x y` 必填，`width size color align font bold anchor`）、`HmiHotspot`（`action` 必填，`asset label bind x y width height`）、`HmiPanel`（`x y width height` 必填，`fill radius border opacity`）。
 
@@ -197,7 +197,7 @@ slots       10 个
 3. `promptAssetText('2d')` 里看不到控件名：`controls` / `status-icons` 两组素材本身仍是 3d，被变体过滤掉，所以 json 路线的模型写不出 `2d-defrost`。composed 路线由 composer 决定字形，不依赖模型点名。
 4. `assetBox` 只 clamp 原点，不 clamp 尺寸与右下越界；`HmiText` / `HmiPanel` 的 x/y 也不做边界校验（`validate.ts:275-278, 302-303`）。`backgrounds.map-flat-2d` 的 rect 为 `-216,-221 2302×1592`（超出画布），靠渲染层裁剪。
 5. `artboard` 字段存在于 JSON 但未在 `HmiAssetEntry` 类型里声明（`hmi-registry.ts:17-37`）。
-6. `/api/hmi/assets` 只暴露 10 个字段（`key name group kind variant src rect bleed text` + `loaded`），**不暴露 `svg childCount slot hit context glyph`**（`demo/server/plugin.ts:83-90`），所以外部工具无法从该接口读出槽位、热区与字形映射。
+6. `/api/hmi/assets` 只暴露 10 个字段（`key name group kind variant src rect bleed text` + `loaded`），**不暴露 `svg childCount slot hit context glyph`**（`demo/server/plugin.ts:91-101`），所以外部工具无法从该接口读出槽位、热区与字形映射。
 7. 全库只有 2 条素材 `slot` 为 `null`：`hmi-2d-screen` / `hmi-3d-screen`（整屏原稿，不参与槽位组装）。
 8. 命名规律（写新素材时必须遵守）：`components` = `<widget>-{2d,3d}`，widget 全集 8 个（`control-bar map-buttons nav-instruction-card route-info-bar route-progress speedometer status-bar zoom-control`）；`plates` 只有 3 个 widget 有去字底板（`nav-instruction-card` / `route-info-bar` / `speedometer`）；`parts` = `<variant>-<Sketch 层名>`，含中文层名（`3d-分钟`、`2d-剩余`）与自动泛名（`2d-part-4`）；`status-glyphs` = `<语义名>-2d`（`wechat-2d / lock-2d / bluetooth-2d / cell-signal-2d`）；`map` = `<语义>-{2d,3d}`（`poi-parking / poi-mall / poi-garden / location-halo / location-arrow / route-path`），只有 2D 的是 `poi-pin-2d` 与 `poi-flag-2d`，只有 3D 的是 `location-arrow-outline-3d`。
 9. `sketch-tools/export-assets.js` 局部重跑 MUST 表明怎么处理旧清单：不带 `--merge` 也不带 `--replace` 时直接退出（实测 `node sketch-tools/export-assets.js lock-2d` → 退出码 1、打印「只重跑 1 条素材时，必须写明怎么处理旧清单」、`inventory/hmi-demo/manifest.json` 一个字节都没动）；`--merge` 读不到旧 `manifest.json` 时 MUST 退出而不是写出残缺清单。`--merge` 的保留语义实测过两次：4 条 2D 状态字形重拆那轮把 `assetCount` 从 52 推到 56，其余 52 条原样；4 条 2D 地图徽章那轮把 `assetCount` 从 56 推到 60，日志是「merge：保留原有 56 条，本次写入 4 条」。

@@ -19,7 +19,7 @@
 ## 2. 抓失败现场
 
 - [x] 2.1 真机 `adb shell input tap 313 868` → logcat：`[a2ui action] toggle_defrost ctl1` 紧跟 `[a2ui action] toggle_defrost 没有对应 surface`
-- [x] 2.2 在 `demo/src/App.tsx:337` 那行临时打印 `surfaceId`、`processor.model.surfacesMap.keys()`、`processor == null`；在 `:330` 那行临时打印实例序号
+- [x] 2.2 在 `demo/src/App.tsx:371-428` 的 `useMemo` 工厂里临时打印 `surfaceId`、`processor.model.surfacesMap.keys()`、`processor == null` 与实例序号
 - [x] 2.3 headless Edge（`--remote-debugging-port=9241`）+ CDP 脚本推场景再点 DOM：`热区=20`、`实时流 已连接`、`surfaceId="hmi"`、`手上这个 processor 的 surface=` 空、`processor 为空= false`、`[qa] 建了第 1 / 第 2 个 processor`
 
 ## 3. 改一行

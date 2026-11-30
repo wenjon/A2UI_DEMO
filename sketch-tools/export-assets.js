@@ -34,6 +34,12 @@ function applyDesignFixes(out, svg) {
   if (out === 'route-path-2d') {
     return svg.replace('width="448" height="454" viewBox="0,0,448,454"', 'width="463" height="468" viewBox="-7,-7,463,468"');
   }
+  // 2D 语义 POI：徽章几何、描边、下划线、徽章内白 P 与白色车形全部照原稿，只有名称
+  // 墨色从原稿 3D 的白 #ffffff 换成本项目 2D 浅色底口径 #22303F。
+  // 匹配范围收窄到带 Microsoft YaHei 的标签组，避免连徽章内部的白色字形一起改。
+  if (out === 'poi-parking-2d' || out === 'poi-mall-2d' || out === 'poi-garden-2d') {
+    return svg.replace(/fill="#ffffff"([^>]*font-family="Microsoft YaHei")/g, 'fill="#22303F"$1');
+  }
   if (out !== 'route-path-3d') return svg;
   const stops = [
     '<stop offset="0" stop-color="#fd8b22"></stop>',
@@ -97,6 +103,15 @@ const SPEC = [
   { id: 'wMLFcKZAlYyEkgtKCDsqo', out: 'location-arrow-3d', group: 'map', kind: 'marker' },
   { id: 'fr5t7M3dBWHyQmgg9vGz3', out: 'location-arrow-outline-3d', group: 'map', kind: 'marker' },
 
+  // 2D 语义 POI 徽章：与各自 3D 条复用同一原稿层（Group 35366 / 35367 / 35368），
+  // 只是再导一份 2D 变体，名称墨色由 applyDesignFixes 换成 #22303F。
+  // 山河花园徽章内部原稿就是 0x0 的空 Subtract，不补画字形。
+  { id: 't5dQNOwFGsXP6Oz58xjR-', out: 'poi-parking-2d', group: 'map', kind: 'poi' },
+  { id: '4WVCByNaqjSogo7d1wviw', out: 'poi-mall-2d', group: 'map', kind: 'poi' },
+  { id: 'cCjpRBzI80wLeUnucX0J9', out: 'poi-garden-2d', group: 'map', kind: 'poi' },
+  // 2D 画板上那个从没进过清单的标记：Union 15.99x14.99 @1407,390（外白内灰，原稿低对比度）。
+  { id: 'iS9S5-P_fF2oh-VaDGqQc', out: 'poi-flag-2d', group: 'map', kind: 'poi' },
+
   // ---- control bar icons (3D artboard) ----
   { id: 'StPQsz4ESf07IaVw57uuH', out: 'phone', group: 'controls', kind: 'icon-button' },
   { id: 'Eg6lhrsLmb0oik_tFuXLQ', out: 'volume', group: 'controls', kind: 'icon-button' },
@@ -116,6 +131,14 @@ const SPEC = [
   { id: 'XWJBy3uHno8d0eZWO9NeC', out: 'cell-signal', group: 'status-icons', kind: 'icon' },
   { id: 'S-LOIJTSOxZ6DZnoW61eV', out: 'wechat', group: 'status-icons', kind: 'icon' },
   { id: 'fJ6ncUTXfsJtKONj5laXa', out: 'clock', group: 'status-icons', kind: 'text' },
+
+  // ---- status icon glyphs (2D artboard, Group 29 > Group 28) ----
+  // 语义素材（status-icons / controls）只登记 3D 那一份；2D 变体用这些同名字形，
+  // 由 gen-hmi-registry.js 写成 entry.glyph['2d']。'图层 1' 就是 3D 里 wechat 的那层。
+  { id: 'cDfWfxrQYVgawnE8NLTMi', out: 'wechat-2d', group: 'status-glyphs', kind: 'icon' },
+  { id: 'xJuJWsgFlGNW681T3wQz-', out: 'lock-2d', group: 'status-glyphs', kind: 'icon' },
+  { id: 'jEVzb7RAcu9G7LRU_r22f', out: 'bluetooth-2d', group: 'status-glyphs', kind: 'icon' },
+  { id: 'fNNGuwS0mvDiGvMJ2C6-m', out: 'cell-signal-2d', group: 'status-glyphs', kind: 'icon' },
 ];
 
 function walkRaw(node, cb, parentAbs) {
@@ -190,7 +213,18 @@ function describeStyle(raw) {
 }
 
 async function main() {
-  const only = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+  const flags = process.argv.slice(2).filter(arg => arg.startsWith('--'));
+  const positional = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
+  const only = positional.length ? new Set(positional.join(',').split(',').filter(Boolean)) : null;
+  const merge = flags.includes('--merge');
+  if (only && !merge && !flags.includes('--replace')) {
+    console.error(
+      `只重跑 ${only.size} 条素材时，必须写明怎么处理旧清单：\n`
+      + '  --merge   保留没跑到的条目，只覆盖这几条（多数情况用这个）\n'
+      + '  --replace 整份清单重写（会丢掉没跑到的素材）',
+    );
+    process.exit(1);
+  }
   const sketch = await Sketch.fromFile(SKETCH_PATH);
   const index = indexSketch(sketch);
   const rawPage = await readRawPage();
@@ -266,6 +300,23 @@ async function main() {
     console.log('ok');
   }
 
+  // 只跑一部分素材时（node export-assets.js lock-2d,bluetooth-2d --merge），
+  // 旧 manifest 里没被这次跑到的素材必须保留，否则 gen-hmi-registry 会看到残缺清单。
+  let finalAssets = assets;
+  if (only && merge) {
+    let prev;
+    try {
+      prev = JSON.parse(fs.readFileSync(path.join(OUT_ROOT, 'manifest.json'), 'utf8'));
+    } catch (err) {
+      console.error(`--merge 读取旧 manifest 失败：${err.message}`);
+      console.error('要么先跑一次全量导出，要么明确用 --replace 重写整份清单。这里不写残缺清单。');
+      process.exit(1);
+    }
+    const kept = (prev.assets ?? []).filter(asset => !only.has(asset.key));
+    finalAssets = [...kept, ...assets];
+    console.log(`merge：保留原有 ${kept.length} 条，本次写入 ${assets.length} 条`);
+  }
+
   const manifest = {
     source: {
       file: SKETCH_PATH,
@@ -278,11 +329,11 @@ async function main() {
     },
     generatedAt: new Date().toISOString(),
     pngScale: SCALE,
-    assetCount: assets.length,
-    assets,
+    assetCount: finalAssets.length,
+    assets: finalAssets,
   };
   fs.writeFileSync(path.join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
-  console.log(`\nwrote ${assets.length} assets -> ${OUT_ROOT}`);
+  console.log(`\nwrote ${finalAssets.length} assets -> ${OUT_ROOT}`);
 }
 
 main().catch(err => { console.error(err); process.exit(1); });

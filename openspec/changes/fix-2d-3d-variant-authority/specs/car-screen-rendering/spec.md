@@ -13,13 +13,13 @@
 
 #### Scenario: 地图层只铺当前变体
 - **WHEN** `HmiScreen` 未点名覆盖物
-- **THEN** `hmiAssetsOfGroup('map', variant)`（`demo/src/hmi/hmi-catalog.tsx:93`）只返回该变体的 map 素材，再按 `hiddenAssets` 排除已画过的挂件
+- **THEN** `hmiAssetsOfGroup('map', variant)`（`demo/src/hmi/hmi-catalog.tsx:108`）只返回该变体的 map 素材，再按 `hiddenAssets` 排除已画过的挂件
 
 ## MODIFIED Requirements
 
 ### Requirement: 组件实现 MUST 是绝对定位图层，且 MUST 支持数据绑定
 
-引用改全路径与准确行号：缩放逻辑 `demo/src/hmi/hmi-catalog.tsx:62-79`、`VariantContext` 包层 `:148-152`、`HmiText.color` schema `:398` 与落样式 `:420`、2D 标签 class `:487`、`hmiCatalog` 组装 `:535-556`；`deleteSurface` 去重 `demo/src/App.tsx:308-314`、`applyHmiAction` `demo/src/App.tsx:140-240`。
+引用改全路径与准确行号：缩放逻辑 `demo/src/hmi/hmi-catalog.tsx:79-97`、`VariantContext` 包层 `:163-167`、`HmiText.color` schema `:413` 与落样式 `:435`、2D 标签 class `:485`、`hmiCatalog` 组装 `:550-571`；`deleteSurface` 去重 `demo/src/App.tsx:457-459`、`applyHmiAction` `demo/src/App.tsx:211-313`。
 
 #### Scenario: 文档引用可核对
 - **WHEN** 跑 `node sketch-tools/check-spec-refs.mjs`

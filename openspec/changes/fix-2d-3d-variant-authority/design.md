@@ -48,12 +48,12 @@
 块层四个入口 MUST 先 `warnings.push(resolved.warning)` 再判 `!resolved.key`：`hmi-blocks.ts:385`（ICON）、`:444`（POI）、`:491-492`（MAP）、`:548`（CONTROL）。
 `MAP` 当时是「先判 key，再在失败分支里塞告警」，替身成功的那条路径把告警整条丢掉。
 
-重试口径不变：只有 `compileHmiResult.ok === false` 或 `normalizeResult.errors` 会触发重问模型（`demo/server/hmi-cli.ts:103-111`）。因此替身告警永远不会把一次正常生成打成失败 —— 这条边界 MUST 保持，否则 2D 场景会因为「合法但用了替身」白白重试。
+重试口径不变：只有 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空 会触发重问模型（`demo/server/generate.ts:320-333`）。因此替身告警永远不会把一次正常生成打成失败 —— 这条边界 MUST 保持，否则 2D 场景会因为「合法但用了替身」白白重试。
 
 ## 6. HUD 正文：装不下就说装不下
 
-卡高 `height = Math.min(150, Math.floor((rect.height - (budget-1)*gap) / budget))`（`demo/server/hmi-composer.ts:413-427`）。1..6 张卡实测 150 / 150 / 129 / 93 / 71 / 56，卡底边 290 / 456 / 559 / 560 / 559 / 556，都在槽 `600,140 1060×420` 内。
-`showBody = titleOffset + titleSize + 4 + bodySize + 6 <= height`（`:423`）不成立时 MUST 只画标题并 push 一条「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」，MUST NOT 静默裁掉文字。
+卡高 `height = Math.min(150, Math.floor((rect.height - (budget-1)*gap) / budget))`（`demo/server/hmi-composer.ts:428-431`）。1..6 张卡实测 150 / 150 / 129 / 93 / 71 / 56，卡底边 290 / 456 / 559 / 560 / 559 / 556，都在槽 `600,140 1060×420` 内。
+`showBody = titleOffset + titleSize + 4 + bodySize + 6 <= height`（`:438`）不成立时 MUST 只画标题并 push 一条「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」，MUST NOT 静默裁掉文字。
 
 ## 7. 门禁而不是断言
 

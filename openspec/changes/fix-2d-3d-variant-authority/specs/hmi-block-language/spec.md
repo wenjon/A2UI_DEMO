@@ -8,7 +8,7 @@
 - 走替身：`“X”在 <变体> 画面没有同名素材，已改用变体替身 <key>`
 - 无可画孪生：`“X”（<key>）只有 <另一变体> 素材，<当前变体> 画面没有可画的对应图层，已跳过`
 
-块 MUST NOT 因为「至少画出了点什么」就丢掉这两类说明；`warnings` 只用于告知，MUST NOT 参与重试判定（重试只看 `compileHmiResult.ok === false` 或 `normalizeResult.errors`，`demo/server/hmi-cli.ts:103-111`）。
+块 MUST NOT 因为「至少画出了点什么」就丢掉这两类说明；`warnings` 只用于告知，MUST NOT 参与重试判定（重试只看 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空，`demo/server/generate.ts:320-333`）。
 
 #### Scenario: 2D 屏写 MAP 停车场会得到替身告警
 - **WHEN** 变体 `2d` + `POI 停车场 800 400`

@@ -23,13 +23,13 @@
 | `processor == null` | `false` ——实例在，只是不是那个 |
 | `[qa]` 计数（临时打印在 `demo/src/App.tsx:285` 那行） | `建了第 1 个 processor`、`建了第 2 个 processor` |
 
-两个实例的来源：`demo/src/main.tsx:6-9` 的 `<React.StrictMode>` 让开发构建里的 `useMemo` 工厂多跑一遍（`demo/src/App.tsx:274-289`）。`ingest` 与渲染用的是其中一个实例，`processorRef.current` 被后一次工厂覆盖成另一个。于是 `getSurface("hmi")` 落在没有 surface 的实例上，`applyHmiAction` 直接 return。
+两个实例的来源：`demo/src/main.tsx:20` 的 `<React.StrictMode>` 让开发构建里的 `useMemo` 工厂多跑一遍（`demo/src/App.tsx:371`）。`ingest` 与渲染用的是其中一个实例，`processorRef.current` 被后一次工厂覆盖成另一个。于是 `getSurface("hmi")` 落在没有 surface 的实例上，`applyHmiAction` 直接 return。
 
 ## 修法与为什么不修别处
 
 - 修：action 回调闭包引用自己那个 `instance` —— 派发方与查找方从此必然是同一个对象，与 StrictMode 跑几遍无关。
 - 不修 StrictMode：`React.StrictMode` 是 dev 期故意让工厂多跑一遍来暴露不纯，去掉它只是把问题藏到生产构建里。
-- 不修 `processorRef`：它现在只有 `demo/src/App.tsx:282` 一个使用点，改成 `instance` 之后它不再参与 action 路径；留着不挡路，等真有第二处需要再说。
+- 不修 `processorRef`：`processorRef` 已无任何引用（`rg processorRef demo/src/App.tsx` 零命中），`applyHmiAction` 现在直接用闭包里的 `instance`；无需再动。
 - 症状式的替代方案（在 `applyHmiAction` 里遍历所有已知实例找 surface）被否：那是在错的间接层打补丁，两个实例仍然并存。
 
 ## 附带量到的事与它的处理

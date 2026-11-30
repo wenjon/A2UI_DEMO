@@ -26,7 +26,7 @@ HmiViewerActivity（WebView，screenOrientation=landscape，FLAG_KEEP_SCREEN_ON�
 
 ### Requirement: 画面 MUST 按 1920×1200 设计稿等比缩放
 
-`demo/shared/hmi-registry.json` 的 `design` 是几何唯一来源。`?fit=1` 时 `scale = min(innerWidth/1920, innerHeight/1200)`，否则 `scale = host.clientWidth/1920`（`demo/src/hmi/hmi-catalog.tsx:62-79`），用 `ResizeObserver` + `resize` 重测；`.hmi-stage` 固定 `1920×1200`、`transform-origin: top left`（`demo/src/hmi/hmi.css:12-19`）。
+`demo/shared/hmi-registry.json` 的 `design` 是几何唯一来源。`?fit=1` 时 `scale = min(innerWidth/1920, innerHeight/1200)`，否则 `scale = host.clientWidth/1920`（`demo/src/hmi/hmi-catalog.tsx:79-97`），用 `ResizeObserver` + `resize` 重测；`.hmi-stage` 固定 `1920×1200`、`transform-origin: top left`（`demo/src/hmi/hmi.css:12-19`）。
 
 `?fit=1` 还 MUST 把页面切成纯画布（`demo/src/App.tsx:995` `app kiosk`，CSS 隐藏 sidebar/topbar/composer/panels），`wide` 强制为真（`demo/src/App.tsx:333`）。
 
@@ -41,7 +41,7 @@ APK `assets/` 里只有三个示例 JSON，没有 HTML/JS/SVG；WebView `allowFi
 
 ### Requirement: 车机端 MUST 只渲染 HMI catalog 的场景，通用场景 MUST 整场忽略并提示
 
-`?fit=1` 的车机端只认 `https://luckplusone.cfifa.com/a2ui/hmi/catalog.json`。`createSurface.catalogId` 不是它的场景（控制台「通用界面」/ 模型给的执行计划卡，即 basic catalog 的 `Column / Card / List / Button`），`ingest`（`demo/src/App.tsx:479`）MUST 把同一 surfaceId 的后续消息一起丢掉（按 surfaceId 记在 `ignoredRef`，`demo/src/App.tsx:497`），MUST NOT 换屏、MUST NOT 把通用卡片画成车机画面；当前车机画面保持不变，并挂一条 `通用场景已忽略 · 非车机界面` 角标（`demo/src/App.tsx:1204`，样式 `demo/src/App.css:661`）。HMI 场景到达后提示自动消失。桌面预览（没有 `?fit=1`）不受这条限制。
+`?fit=1` 的车机端只认 `https://luckplusone.cfifa.com/a2ui/hmi/catalog.json`。`createSurface.catalogId` 不是它的场景（控制台「通用界面」/ 模型给的执行计划卡，即 basic catalog 的 `Column / Card / List / Button`），`ingest`（`demo/src/App.tsx:479`）MUST 把同一 surfaceId 的后续消息一起丢掉（按 surfaceId 记在 `ignoredRef`，`demo/src/App.tsx:499`），MUST NOT 换屏、MUST NOT 把通用卡片画成车机画面；当前车机画面保持不变，并挂一条 `通用场景已忽略 · 非车机界面` 角标（`demo/src/App.tsx:1204`，样式 `demo/src/App.css:661`）。HMI 场景到达后提示自动消失。桌面预览（没有 `?fit=1`）不受这条限制。
 
 #### Scenario: 把「执行计划卡」推进车机，画面不变
 - **WHEN** 车机端已显示一张 HMI 场景，控制台推来一份 basic catalog 场景（`catalogId=https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json`）
@@ -76,8 +76,8 @@ APK `assets/` 里只有三个示例 JSON，没有 HTML/JS/SVG；WebView `allowFi
 
 ### Requirement: 「听音乐」这类请求 MUST 生成整屏播放器，而不是地图上的媒体卡
 
-`archetypeFromRequest`（`demo/server/hmi-archetypes.ts:313`）把 `音乐 / 播放器 / music / player` 路由到 `music` 原型（`demo/server/hmi-archetypes.ts:203`）；`media` 原型仍留给 `媒体 / 电台 / 收音机`（地图 + 媒体卡）。
-`music` 的槽位是 `player / status / dash`。`player` 槽（`demo/server/hmi-composer.ts:470` `composePlayer`）MUST 先用一块 `0,0,1920×1200` 的不透明 `HmiPanel` 铺满整屏，把 `HmiScreen` 的导航地图整个盖住，再画：封面（圆角底板 + 黑胶圆 + `♪`）、曲目与歌手（绑 `/media/title` `/media/artist`）、进度条与时间（绑 `/media/position`）、`上一首 / 播放 / 下一首` 圆形按钮（热区动作 `prev_track / toggle_play / next_track`，就地读数、不换界面）、三行播放列表（绑 `/media/playlist/{i}/title|artist|duration`）。状态栏与车控栏由各自槽位照旧画在最上层。
+`archetypeFromRequest`（`demo/server/hmi-archetypes.ts:409`）把 `音乐 / 播放器 / music / player` 路由到 `music` 原型（`demo/server/hmi-archetypes.ts:214`）；`media` 原型仍留给 `媒体 / 电台 / 收音机`（地图 + 媒体卡）。
+`music` 的槽位是 `player / status / dash`。`player` 槽（`demo/server/hmi-composer.ts:484` `composePlayer`）MUST 先用一块 `0,0,1920×1200` 的不透明 `HmiPanel` 铺满整屏，把 `HmiScreen` 的导航地图整个盖住，再画：封面（圆角底板 + 黑胶圆 + `♪`）、曲目与歌手（绑 `/media/title` `/media/artist`）、进度条与时间（绑 `/media/position`）、`上一首 / 播放 / 下一首` 圆形按钮（热区动作 `prev_track / toggle_play / next_track`，就地读数、不换界面）、三行播放列表（绑 `/media/playlist/{i}/title|artist|duration`）。状态栏与车控栏由各自槽位照旧画在最上层。
 `MEDIA` 块只写了一个泛化词（`音乐 / 播放器 / 歌`）时 MUST 退回原型自带的曲目，不把这个词当歌名（`demo/server/hmi-blocks.ts:621`）。
 
 #### Scenario: 「我要听音乐」→ 整屏播放器（3D / 2D 都有）
@@ -88,9 +88,9 @@ APK `assets/` 里只有三个示例 JSON，没有 HTML/JS/SVG；WebView `allowFi
 
 ### Requirement: 端上 MUST 尊重服务端给的墨色，并 MUST 按变体换热区标签颜色
 
-`HmiText` 的 `color` MUST 落进内联样式（`demo/src/hmi/hmi-catalog.tsx:398`、`:420`，缺省 `#ffffff`）；composer 不传 `color` 时产物里就没有这个字段，渲染结果与加这条规则之前一致。
-`HmiHotspot` 的标签在变体 `2d` 时 MUST 带 `.hmi-hotspot-label--2d`（`color #22303F` + 浅投影，`demo/src/hmi/hmi.css:144-146`；class 拼接在 `demo/src/hmi/hmi-catalog.tsx:487`），`3d` 时仍是 `rgba(255,255,255,0.82)`（`demo/src/hmi/hmi.css:132-143`）。
-变体取自 `VariantContext`（`HmiScreen` 把子组件包进 Provider，`demo/src/hmi/hmi-catalog.tsx:148-152`），组件自己的 `variant` prop 只是兜底。
+`HmiText` 的 `color` MUST 落进内联样式（`demo/src/hmi/hmi-catalog.tsx:413`、`:435`，缺省 `#ffffff`）；composer 不传 `color` 时产物里就没有这个字段，渲染结果与加这条规则之前一致。
+`HmiHotspot` 的标签在变体 `2d` 时 MUST 带 `.hmi-hotspot-label--2d`（`color #22303F` + 浅投影，`demo/src/hmi/hmi.css:144-146`；class 拼接在 `demo/src/hmi/hmi-catalog.tsx:485-489`），`3d` 时仍是 `rgba(255,255,255,0.82)`（`demo/src/hmi/hmi.css:132-143`）。
+变体取自 `VariantContext`（`HmiScreen` 把子组件包进 Provider，`demo/src/hmi/hmi-catalog.tsx:74,163-167`），组件自己的 `variant` prop 只是兜底。
 
 #### Scenario: 2D 白色控制栏上的标签仍然可读
 - **WHEN** 变体 `2d` 的 `dash` 槽（面板 `rgba(250,251,253,0.94)`）
@@ -114,7 +114,7 @@ APK `assets/` 里只有三个示例 JSON，没有 HTML/JS/SVG；WebView `allowFi
 `applyHmiAction`（`demo/src/App.tsx:211-313`）内置状态机：`next_instruction` 循环 `NAV_STEPS` 并写 `/state/step`、`/nav/distance|label|road`；`open_media|open_phone|exit_navigation` → `write(/state/<name>, true)`；`toggle_*` → 翻转 `/state/<suffix>`；其余 action 只 `console.log('[a2ui action]', name, '没有内置状态机，只记录 action 本体')`。
 **没有任何 action 通过 HTTP 回到后台。**
 
-action 回调 MUST 把**派发这条 action 的那个 `MessageProcessor` 实例**交给状态机（`demo/src/App.tsx:373` 用闭包里的 `instance`），MUST NOT 经由可变 ref 取实例：`<React.StrictMode>`（`demo/src/main.tsx:6-9`）下开发构建里 `useMemo` 工厂跑两遍会建出两个 `MessageProcessor`（`demo/src/App.tsx:329-379`），ref 只留最后那个，而真正 ingest 推送、真正被渲染的是另一个 —— 拿它 `getSurface(action.surfaceId)` 查到的是空实例（实测打印是 `surfaceId="hmi"` 对、`surfacesMap` 空），状态机就地失效。
+action 回调 MUST 把**派发这条 action 的那个 `MessageProcessor` 实例**交给状态机（`demo/src/App.tsx:373` 用闭包里的 `instance`），MUST NOT 经由可变 ref 取实例：`<React.StrictMode>`（`demo/src/main.tsx:20`）下开发构建里 `useMemo` 工厂跑两遍会建出两个 `MessageProcessor`（`demo/src/App.tsx:329-379`），ref 只留最后那个，而真正 ingest 推送、真正被渲染的是另一个 —— 拿它 `getSurface(action.surfaceId)` 查到的是空实例（实测打印是 `surfaceId="hmi"` 对、`surfacesMap` 空），状态机就地失效。
 
 #### Scenario: 观测通道只有 logcat
 - **WHEN** 在 MuMu 里点热区
@@ -122,7 +122,7 @@ action 回调 MUST 把**派发这条 action 的那个 `MessageProcessor` 实例*
 
 #### Scenario: 实时流页面上点开关，数据模型与高亮真的跟着变
 - **WHEN** MuMu 上 `?fit=1&live=1&console=http://127.0.0.1:8787` 收到后台推来的 2D 导航场景（56 个组件 / 20 个热区），按「设计坐标 ×0.75、x 加 80」点 `除霜`（`hot32`，设计 `302,1107 66×66` → 屏幕 `331,855`）
-- **THEN** logcat 给出 `toggle_defrost hot32` 紧跟 `toggle_defrost /state/defrost true`，再点一次给 `false`；该元素 `aria-pressed=true` 且 class 多出 `hmi-hotspot--on`（`demo/src/hmi/hmi-catalog.tsx:470`、样式 `demo/src/App.css:559-577`），画面上是绿框加左上角绿点
+- **THEN** logcat 给出 `toggle_defrost hot32` 紧跟 `toggle_defrost /state/defrost true`，再点一次给 `false`；该元素 `aria-pressed=true` 且 class 多出 `hmi-hotspot--on`（`demo/src/hmi/hmi-catalog.tsx:485-489`、样式 `demo/src/App.css:559-577`），画面上是绿框加左上角绿点
 
 #### Scenario: 点导航卡换下一条引导，绑定文字就地改写
 - **WHEN** 同一场景里连点两次 `下一条引导`（`hot6`）
@@ -132,13 +132,13 @@ action 回调 MUST 把**派发这条 action 的那个 `MessageProcessor` 实例*
 
 服务端把「点了会换界面」的热区登记成 `root.childScenes`（清单由 `demo/server/hmi-children.ts` 产出，`demo/server/hmi-blocks.ts:779` 挂到 root；动作分两类：`open_media / open_phone / open_vehicle_menu / select_card / focus_route / exit_navigation` 归 `OPENS_SCREEN`，其余开关 / 调温 / 缩放 / 下一条引导归 `IN_PLACE`）。清单每条带 `key / label / actions / hotspots / prompt / script`，端上据此在**主界面渲染完之后**逐条预取。
 
-端上的时序 MUST 是「主界面先出 → 子界面后台顺序预取」：`demo/src/App.tsx:783` `startPrefetch` 只在 `ingest`（`demo/src/App.tsx:539`）与示例加载 / 生成之后被调，一次只跑一条 `fetch(console + '/api/hmi/scene?prompt&script')`（队列 `runQueue` `demo/src/App.tsx:747`，单条 `fetchScene` `demo/src/App.tsx:680`），MUST NOT 并发；同一场戏（同 surfaceId + 同清单）只开一次工（签名 `prefetchRef`），旧场次在飞的请求按代号丢弃。取回的消息 MUST 把 `surfaceId` 改写成子界面自己的 `<父 surfaceId>#<key>`（控制台那条 GET 不带 `--surface`，消息里是默认 `hmi`；改名逻辑 `demo/src/App.tsx:130-144`），再 `processMessages` 建成 surface —— **建成但不显示**。
+端上的时序 MUST 是「主界面先出 → 子界面后台顺序预取」：`demo/src/App.tsx:783` `startPrefetch` 只在 `ingest`（`demo/src/App.tsx:479-539`）与示例加载 / 生成之后被调，一次只跑一条 `fetch(console + '/api/hmi/scene?prompt&script')`（队列 `runQueue` `demo/src/App.tsx:747`，单条 `fetchScene` `demo/src/App.tsx:680`），MUST NOT 并发；同一场戏（同 surfaceId + 同清单）只开一次工（签名 `prefetchRef`），旧场次在飞的请求按代号丢弃。取回的消息 MUST 把 `surfaceId` 改写成子界面自己的 `<父 surfaceId>#<key>`（控制台那条 GET 不带 `--surface`，消息里是默认 `hmi`；改名逻辑 `demo/src/App.tsx:130-144`），再 `processMessages` 建成 surface —— **建成但不显示**。
 渲染 MUST 只显示「当前这一屏」（`demo/src/App.tsx` 预览区：`activeId ? surfaces.filter(id === activeId) : surfaces`，`[a2ui view]` 日志在 `demo/src/App.tsx:643`），否则预取回来的子界面会盖在主界面上。
 点热区时 MUST 先判「这个热区/动作是不是某个子界面的触发热区」：先查**当前这一屏**自己那份清单（`screensRef`），再退到主界面的一级清单（`demo/src/App.tsx:384`）；已就绪就 `show`（`demo/src/App.tsx:653`）立刻切（实测点按到换屏 8–10 ms），还在预取就等那一条 promise（`pendingRef`）再切，MUST NOT 什么都不发生；子界面上的 `← 返回主界面` / `← 返回上一级` 角标（`.back-chip`，`demo/src/App.css:667`）走 `goBack`（`demo/src/App.tsx:662`）。
 子界面之间是**同级**关系：子界面车控栏里再点媒体 / 电话 / 车辆，切到主界面已预取好的另一张（同一个 surface），不再新起一层。
-子界面自己的 HUD 卡是另一种局部按钮：服务端编译子界面时同样会给它一份自己的 `root.childScenes`（实测 `home` / `vehicle` / `media` / `phone` 子界面各带 `card-0` / `card-1`，`route` 子界面是地图、没有卡所以是 0 条），端上在**一级子界面之后**继续串行预取这些「只在这一层才出现」的 key（`fetchScene` `demo/src/App.tsx:682-704`，二级 id = `<父 surfaceId>#<key>`，如 `hmi-navigation#media#card-0`），深度上限 2 —— 二级界面里的清单 MUST NOT 再下钻。返回是**逐级**的（历史栈 `historyRef`）：二级回它的一级父界面，一级回主界面；`navigate_back` 与左上角角标同义（角标文案按深度给：一级 `← 返回主界面`、二级 `← 返回上一级`）。
+子界面自己的 HUD 卡是另一种局部按钮：服务端编译子界面时同样会给它一份自己的 `root.childScenes`（实测 `home` / `vehicle` / `media` / `phone` 子界面各带 `card-0` / `card-1`，`route` 子界面是地图、没有卡所以是 0 条），端上在**一级子界面之后**继续串行预取这些「只在这一层才出现」的 key（`fetchScene` `demo/src/App.tsx:680-738`，二级 id = `<父 surfaceId>#<key>`，如 `hmi-navigation#media#card-0`），深度上限 2 —— 二级界面里的清单 MUST NOT 再下钻。返回是**逐级**的（历史栈 `historyRef`）：二级回它的一级父界面，一级回主界面；`navigate_back` 与左上角角标同义（角标文案按深度给：一级 `← 返回主界面`、二级 `← 返回上一级`）。
 
-预取失败 MUST 看得见、可重试：每条失败 `console.warn('[a2ui prefetch] <key> 没能预生成：…')` 并计入角标的 `失败 k`，角标（`.prefetch-chip`）MUST 是**可点的按钮**（点一次只重取失败的那几条、仍然顺序执行，成功后又接着补它们的二级界面）；点到一张既没就绪、也没有在飞任务的子界面时 MUST 现场补取一次并等它（`ensureScene` `demo/src/App.tsx:796`），补取也失败才落回就地读数（`applyHmiAction` `demo/src/App.tsx:426`），MUST NOT 出现空白屏。
+预取失败 MUST 看得见、可重试：每条失败 `console.warn('[a2ui prefetch] <key> 没能预生成：…')` 并计入角标的 `失败 k`，角标（`.prefetch-chip`）MUST 是**可点的按钮**（点一次只重取失败的那几条、仍然顺序执行，成功后又接着补它们的二级界面）；点到一张既没就绪、也没有在飞任务的子界面时 MUST 现场补取一次并等它（`ensureScene` `demo/src/App.tsx:829`），补取也失败才落回就地读数（`applyHmiAction` `demo/src/App.tsx:426`），MUST NOT 出现空白屏。
 
 #### Scenario: 主界面先出来，13 张子界面在约 2 秒内后台备好（MuMu 真机）
 - **WHEN** MuMu（`127.0.0.1:16384`）打开 `?fit=1&example=40_hmi-navigation.json`（56 组件 / 20 热区 / 5 条一级子界面）

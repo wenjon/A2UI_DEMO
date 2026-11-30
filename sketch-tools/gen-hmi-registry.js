@@ -72,6 +72,7 @@ const COMPONENT_SLOT = [
 // Groups that map straight onto a slot regardless of the key.
 const GROUP_SLOT = {
   'status-icons': 'status',
+  'status-glyphs': 'status',
   controls: 'dash',
   map: 'map',
   backgrounds: 'map',
@@ -112,10 +113,12 @@ function assetMetrics(svgPath, rect) {
 }
 
 function variantOf(asset) {
-  if (typeof asset.artboard === 'string' && /_2D$/.test(asset.artboard)) return '2d';
-  if (typeof asset.artboard === 'string' && /_3D$/.test(asset.artboard)) return '3d';
+  // 键上的变体后缀优先：同一原稿层可以只导一份 2D 变体（poi-parking-2d 用的就是 3D 画板上的
+  // Group 35366），这时 artboard 说 3D、键说 2D，素材实际是给 2D 画面用的。
   if (/-2d\b/.test(asset.key)) return '2d';
   if (/-3d\b/.test(asset.key)) return '3d';
+  if (typeof asset.artboard === 'string' && /_2D$/.test(asset.artboard)) return '2d';
+  if (typeof asset.artboard === 'string' && /_3D$/.test(asset.artboard)) return '3d';
   return null;
 }
 
@@ -321,6 +324,21 @@ function main() {
     if (entry.group === 'plates') entry.slot = slotOf(entry, byKey, slots);
   }
 
+  // 变体字形：语义控件（controls / status-icons）在不同变体下该画哪个素材。
+  // 3D 一律用这条素材自己（3D 画面产物逐字节不变）；2D 先找新导出的 status-glyphs
+  // （<base>-2d），再找拆解部件（2d-<base>）；都没有就沿用 3D 那份并在这里报出来。
+  const GLYPH_ALIAS = {
+    'vehicle-model3': 'vehicle-model', // 2D 原稿里这一层叫 model3-icon
+  };
+  const glyphFallbacks = [];
+  for (const entry of entries) {
+    if (entry.group !== 'controls' && entry.group !== 'status-icons') continue;
+    const base = GLYPH_ALIAS[entry.key] ?? entry.key.replace(/-(2|3)d$/, '');
+    const glyph2d = [`${base}-2d`, `2d-${base}`].map(key => byKey.get(key)).find(Boolean);
+    entry.glyph = {'3d': entry.key, '2d': glyph2d ? glyph2d.key : entry.key};
+    if (!glyph2d) glyphFallbacks.push(entry.key);
+  }
+
   const slotCounts = {};
   let unslotted = 0;
   for (const entry of entries) {
@@ -360,6 +378,11 @@ function main() {
     );
   }
   console.log('slots:', JSON.stringify(slots));
+  console.log(
+    glyphFallbacks.length
+      ? `2D 沿用 3D 字形的语义控件（${glyphFallbacks.length}）: ${glyphFallbacks.join(', ')}`
+      : '2D 字形：所有 controls/status-icons 都找到了 2D 变体',
+  );
   if (missingPublic.length) {
     console.log(`not yet in demo/public/hmi (${missingPublic.length}): ${missingPublic.join(', ')}`);
     console.log('run: node sketch-tools/sync-demo-assets.js');

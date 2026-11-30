@@ -13,8 +13,8 @@ action 派发出来了（`name` 与 `sourceComponentId` 都对），数据模型
 
 ## What Changes
 
-- **改一行**：`applyHmiAction` 改用**派发这条 action 的那个 `MessageProcessor` 实例**（闭包里的 `instance`），不再用 `processorRef.current`（`demo/src/App.tsx:282`）。
-- 根因（实测，不是猜）：`demo/src/main.tsx:6-9` 包了 `React.StrictMode`，开发构建里 `useMemo` 工厂会跑两遍，于是建了**两个** `MessageProcessor`（`demo/src/App.tsx:274-289`），`processorRef.current` 只留最后那个；真正 ingest 推送消息、真正被渲染的那个实例不是它。探针实测：`[qa] 建了第 1 个 processor` / `建了第 2 个 processor`；失败现场打印 `surfaceId="hmi"`、`手上这个 processor 的 surface=`（空）、`processor 为空= false` —— 手里这个实例一个 surface 都没有，而页面上明明画着 20 个热区。
+- **改一行**：`demo/src/App.tsx:426` 现在是 `applyHmiAction(instance, action)` —— 用**派发这条 action 的那个 `MessageProcessor` 实例**（闭包里的 `instance`），不再经过 `processorRef.current`。
+- 根因（实测，不是猜）：`demo/src/main.tsx:20` 包了 `React.StrictMode`，开发构建里 `useMemo` 工厂会跑两遍，于是建了**两个** `MessageProcessor`（`demo/src/App.tsx:371-373`），`processorRef.current` 只留最后那个；真正 ingest 推送消息、真正被渲染的那个实例不是它。探针实测：`[qa] 建了第 1 个 processor` / `建了第 2 个 processor`；失败现场打印 `surfaceId="hmi"`、`手上这个 processor 的 surface=`（空）、`processor 为空= false` —— 手里这个实例一个 surface 都没有，而页面上明明画着 20 个热区。
 - 附带量到的事实：`demo/public/examples/` 里 `40_hmi-navigation.json` 与 `41_hmi-navigation-2d.json` 是手写的整块槽位快照（各 9 个组件、0 个热区），用 `?example=41_…` 打开的画面没有任何可点热区。**本轮收尾时已把它们并入 `gen-example-hmi.ts`**，两份各 56 组件 / 20 热区，其余 49 份快照逐字节没动（见 tasks 第 7 节）。
 
 ## Impact

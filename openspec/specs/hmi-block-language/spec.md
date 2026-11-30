@@ -119,7 +119,7 @@
 `ICON` / `POI` / `MAP` / `CONTROL` 四个拿素材的块 MUST 先把 `resolveAssetKey` 的 `warning` 推进 `warnings`，再判 `key` 是否存在（`hmi-blocks.ts:385`、`:444`、`:491-492`、`:548`）。两类告警各有固定措辞：
 - 走替身：`“X”在 <变体> 画面没有同名素材，已改用变体替身 <key>`
 - 无可画孪生：`“X”（<key>）只有 <另一变体> 素材，<当前变体> 画面没有可画的对应图层，已跳过`
-块 MUST NOT 因为「至少画出了点什么」就丢掉这两类说明；`warnings` 只用于告知，MUST NOT 参与重试判定（重试只看 `compileHmiResult.ok === false` 或 `normalizeResult.errors`，`demo/server/hmi-cli.ts:103-111`）。
+块 MUST NOT 因为「至少画出了点什么」就丢掉这两类说明；`warnings` 只用于告知，MUST NOT 参与重试判定（重试只看 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空，`demo/server/generate.ts:320-333`）。
 
 #### Scenario: 2D 屏写 POI 停车场用的是自己的 2D 徽章
 - **WHEN** `SCREEN 2d` + `POI 停车场 800 400`
@@ -133,7 +133,7 @@
 ## 已知边界
 
 1. `NAV` 的两段中文写法会丢路名：`args[0]` 含 CJK 且不含数字时按「动作词开头」分支处理，`NAV 进入 世纪大道西辅路` 会退回默认路名（`hmi-blocks.ts:400-404`）。安全写法是三段：`NAV 268 米后 进入 世纪大道西辅路`。
-2. `hmi-blocks.ts` 里的死代码：`statusIcons()`（`:260`）、`hmiMessagesHeader()`（`:828`）、`assetEntriesForPrompt()`（`:839`）全库无调用。
-3. `archetypeExplicit` 变量被赋值但无人读取（`:298`）；`ctx.states`、`ctx.usedSlots`、`extraIcons[].slot` 同样未被下游消费（`extraIcons` 本身在 `:709` 被消费，只有 `.slot` 这一路没人用）。
-4. `data.state` 默认值只覆盖 composed 模式下带 `bind` 的热区；`CONTROL` 生成的热区没有 `bind`，因此不产生 `/state/*` 条目（`hmi-blocks.ts:696-704`）。
+2. `hmi-blocks.ts` 里的死代码：`statusIcons()`（`:262`）、`hmiMessagesHeader()`（`:869`）、`assetEntriesForPrompt()`（`:880`）全库无调用。
+3. `archetypeExplicit` 变量被赋值但无人读取（`:300`）；`ctx.states`、`ctx.usedSlots`、`extraIcons[].slot` 同样未被下游消费（`extraIcons` 本身在 `:742` 被消费，只有 `.slot` 这一路没人用）。
+4. `data.state` 默认值只覆盖 composed 模式下带 `bind` 的热区；`CONTROL` 生成的热区没有 `bind`，因此不产生 `/state/*` 条目（`hmi-blocks.ts:563-590`）。
 5. 地标类中文词（`地标`、`万达广场`）没进 `ASSET_ALIASES`，`POI 地标` 会给出「未知素材」告警，只靠原型默认覆盖物兜底。

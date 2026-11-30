@@ -6,7 +6,7 @@
 
 `HmiText` 的 `color` MUST 落进内联样式（`hmi-catalog.tsx:398-421`，缺省 `#ffffff`）；composer 不传 `color` 时产物里就没有这个字段，渲染结果与改前一致。
 `HmiHotspot` 的标签在变体 `2d` 时 MUST 带 `.hmi-hotspot-label--2d`（`color #22303F`、浅投影），`3d` 时仍是 `rgba(255,255,255,0.82)`（`hmi.css:132-146`）。
-变体取自 `VariantContext`（`HmiScreen` 把子组件包进 Provider，`hmi-catalog.tsx:148`），组件自己的 `variant` prop 只是兜底。
+变体取自 `VariantContext`（`HmiScreen` 把子组件包进 Provider，`hmi-catalog.tsx:74,163-167`），组件自己的 `variant` prop 只是兜底。
 
 #### Scenario: 2D 白色控制栏上的标签仍然可读
 - **WHEN** 变体 `2d` 的 `dash` 槽（面板 `rgba(250,251,253,0.94)`）

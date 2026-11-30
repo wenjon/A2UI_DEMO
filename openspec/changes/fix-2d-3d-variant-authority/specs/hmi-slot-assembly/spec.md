@@ -11,11 +11,11 @@ HUD 卡高 MUST 按**实际要画的卡数**均分（原来分母夹在 3，卡�
 #### Scenario: HUD 卡高度随卡数收缩（实测）
 - **WHEN** 卡数 n = 1 / 2 / 3 / 4 / 5 / 6（`hud` rect 高 420、间距 16）
 - **THEN** 卡高 `Math.min(150, Math.floor((420 - (n-1)*16) / n))` = 150 / 150 / 129 / 93 / 71 / 56，最后一张卡底边 290 / 456 / 559 / 560 / 559 / 556，全部 ≤ 槽底 560（`hmi-composer.ts:413-416`）
-- **AND** 正文画不画由 `titleOffset + titleSize + 4 + bodySize + 6 <= height` 决定（`:423`）：1..5 张卡有正文，第 6 张没有且 MUST 附「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」（`:425`）。旧口径「height ≥ 80 才画正文」被废弃，因为它把 71 高、其实装得下的正文无声丢掉
+- **AND** 正文画不画由 `titleOffset + titleSize + 4 + bodySize + 6 <= height` 决定（`:438`）：1..5 张卡有正文，第 6 张没有且 MUST 附「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」（`:440`）。旧口径「height ≥ 80 才画正文」被废弃，因为它把 71 高、其实装得下的正文无声丢掉
 
 ### Requirement: 画过的素材 MUST 从地图覆盖物里排除
 
-每个 `assetComponent` MUST 把自身 asset key 加入 `ctx.hiddenAssets`（`hmi-composer.ts:53`），`ctx.hiddenAssets` 与块层 `movedAssets` 是同一个 Set（`hmi-blocks.ts:657`），最终写进 `root.hiddenAssets`（`hmi-blocks.ts:811`）。新增约束：`root.hiddenAssets` 里的每个 key MUST 与当前变体一致（2D 屏不得出现 3D key）。
+每个 `assetComponent` MUST 把自身 asset key 加入 `ctx.hiddenAssets`（`hmi-composer.ts:54`），`ctx.hiddenAssets` 与块层 `movedAssets` 是同一个 Set（`hmi-blocks.ts:690`），最终写进 `root.hiddenAssets`（`hmi-blocks.ts:813`）。新增约束：`root.hiddenAssets` 里的每个 key MUST 与当前变体一致（2D 屏不得出现 3D key）。
 
 #### Scenario: composed 画面必然带 hiddenAssets
 - **WHEN** 3d navigation 原型 composed 组装
@@ -29,7 +29,7 @@ HUD 卡高 MUST 按**实际要画的卡数**均分（原来分母夹在 3，卡�
 
 ### Requirement: dash 热区 MUST 满 11 个且两变体签名一致
 
-`composeDash` MUST 产出 11 个热区（`hmi-composer.ts:388-395`），几何取 `max(56, box.width + 16) × max(56, box.height + 16)`；同一槽位在 `3d` 与 `2d` 下的「标签 + action + 几何」签名 MUST 完全相同 —— 换字形 MUST NOT 改变触控语义。
+`composeDash` MUST 产出 11 个热区（`hmi-composer.ts:337,396-416`），几何取 `max(56, box.width + 16) × max(56, box.height + 16)`；同一槽位在 `3d` 与 `2d` 下的「标签 + action + 几何」签名 MUST 完全相同 —— 换字形 MUST NOT 改变触控语义。
 
 #### Scenario: 两个变体的热区签名相同
 - **WHEN** 分别以 `3d` / `2d` 组装 `dash`，取 11 个 `HmiHotspot` 的 `label|action|x|y|width|height` 拼成签名
