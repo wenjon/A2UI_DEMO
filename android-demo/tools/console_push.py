@@ -164,7 +164,8 @@ def main():
         messages = gen.get('messages') or []
         title = args.title or gen.get('title') or args.prompt
         provider = str(gen.get('provider') or '')
-        hmi = hmi or provider == 'hmi-composer' or provider.startswith('model')
+        hmi = (hmi or provider in ('hmi-composer', 'intent-compiler', 'scene-spec-compiler')
+              or provider.startswith('model'))
         print(f"生成：{provider or '?'} / {len(messages)} 条消息 / {gen.get('componentCount', '?')} 个组件 / {gen.get('elapsedMs', '?')} ms")
         if provider.startswith('model'):
             attempts = gen.get('attempts') or []
@@ -179,6 +180,16 @@ def main():
                 print('  · 模型没有回传块脚本（modelScript 为空）')
             for err in list(gen.get('modelErrors') or [])[:2]:
                 print('   !', err)
+        intent = gen.get('intent') if isinstance(gen.get('intent'), dict) else None
+        if intent:
+            evidence = intent.get('evidence') if isinstance(intent.get('evidence'), list) else []
+            geometry = gen.get('geometry') if isinstance(gen.get('geometry'), dict) else {}
+            g_errors = len(geometry.get('errors') or [])
+            g_warnings = len(geometry.get('warnings') or [])
+            print(f"  · 意图层：置信度 {intent.get('confidence', '?')} · 证据 {len(evidence)} 条"
+                  f" · 几何 {'通过' if geometry.get('ok') else '未通过'}（错误 {g_errors} / 提示 {g_warnings}）")
+            for line in evidence[:4]:
+                print('      ', line)
         for note in (gen.get('notes') or [])[:5]:
             print('  ·', note)
         if hmi:

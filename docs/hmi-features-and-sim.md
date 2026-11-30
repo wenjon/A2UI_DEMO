@@ -412,6 +412,11 @@ node demo/server/hmi-cli.ts --intent --prompt "找附近的停车场" \
 返回里多了 `sceneSpec`、`intent`（confidence / evidence / warnings）、`sceneIssues`、`geometry` 四个字段；
 不带 `--intent` / `--scene-spec` 时，旧路径的返回字段与以前一致。
 
+控制台（`android-demo/console`）在车机模式下默认打开「意图模式」：纯自然语言
+`POST /api/generate {"surfaceKind":"hmi","intent":true}` 会让后台追加 `--intent`，
+右栏直接显示置信度、证据链和几何结果。带 `script` 或 `useModel:true` 时后台不会追加 `--intent`，
+保持块脚本 / 模型写块的旧路径；取消勾选「意图模式」也能显式回到旧的 `hmi-composer`。
+
 ### 9.4 已覆盖的原型
 
 `navigation` / `parking` / `climate` / `media` / `music` / `arrival`（原有）
@@ -422,3 +427,6 @@ node demo/server/hmi-cli.ts --intent --prompt "找附近的停车场" \
 - `npm run selftest:hmi` 第 20 节：8 个原型各跑一遍「意图 → 编译 → 几何」，并检查同一 SceneSpec 两次编译逐字节一致。
 - 几何闸会拦住：越界、热区 < 44×44、文本溢出、热区重叠 > 25%。
 - 外部数据超范围（如车速 500）会夹到 300，并在 `warnings` 里说明来源与上限。
+- 控制台端到端（无头 Chrome 实测）：输入「小憩 30 分钟」→ `provider=意图编译 · SceneSpec`、原型 `rest`、
+  置信度 `0.79`、证据 3 条、几何 0 错误 / 0 提示；同一请求直接 curl 得到 `intent-compiler` + `sceneSpec` + `geometry.ok:true`。
+- 旧路径对照：`intent:false` 与带 `script` 的请求仍是 `hmi-composer`；`useModel:true` 仍是 `model:qwen3.8-flash-next`，没有 `sceneSpec`。

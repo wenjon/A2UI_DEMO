@@ -14,8 +14,8 @@ Endpoints
     GET  /api/status      server / model / client state
     GET  /api/messages    last pushed scene as a JSON array
     GET  /health          probe
-    POST /api/generate    {prompt, preferLlm, surfaceKind, script, useModel} -> scene
-    GET  /api/hmi/scene   ?prompt=...&script=...&model=1[&sim=jam&sim_at=2520&seed=7] -> generate with surfaceKind=hmi
+    POST /api/generate    {prompt, preferLlm, surfaceKind, script, useModel, intent} -> scene
+    GET  /api/hmi/scene   ?prompt=...&script=...&model=1&intent=0[&sim=jam&sim_at=2520&seed=7] -> generate with surfaceKind=hmi
     GET  /api/sim/presets                -> 车辆状态模拟器的预设清单（来自 demo/server/hmi-sim.ts --list --json）
     GET  /api/sim/state     ?preset=jam&at=2520[&seed=7] -> 某个时刻的模拟快照
     POST /api/sim/control   {preset, at, actions:[{"domain":"climate","key":"driverSetC","value":27}]} -> 发一次车控指令后的快照
@@ -31,7 +31,7 @@ Endpoints
 
 Two scene kinds share the same SSE channel:
     surfaceKind="basic" (默认) -> a2ui_generator.generate_scene（Basic Catalog，原逻辑不变）
-    surfaceKind="hmi"          -> node demo/server/hmi-cli.ts（车机 1920×1200 组装）
+    surfaceKind="hmi"          -> node demo/server/hmi-cli.ts（纯自然语言默认 --intent；带 script/useModel 走旧路径）
                                    默认仍是服务端确定性组装；useModel / model=1 时加 --model，
                                    让本地模型写块、服务端 compileHmiBlocks 纠偏（失败自动回退）。
 
@@ -502,12 +502,18 @@ def probe_llm(timeout=3.0):
     return {"ready": True, "url": url, "models": names, "match": matched, "error": None}
 
 
-def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None):
-    """跑 demo/server/hmi-cli.ts。sim / sim_at / seed 不传时 argv 与原来一字不差。"""
+def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None, intent=False):
+    """跑 demo/server/hmi-cli.ts。sim / sim_at / seed 不传时 argv 与原来一字不差。
+
+    intent=True：纯自然语言且没有 script / use_model 时追加 --intent，
+    走「意图 → SceneSpec → 确定性编译」；带 script 或模型写块时保持旧路径。
+    """
     node = find_node()
     if not os.path.isfile(HMI_CLI):
         raise HmiError("找不到车机生成入口：" + HMI_CLI)
     argv = [node, HMI_CLI, "--prompt", prompt]
+    if intent and not use_model and not script:
+        argv.append("--intent")
     if script:
         argv += ["--script", script]
     if sim:
@@ -555,17 +561,19 @@ def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, see
     return payload
 
 
-def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None):
+def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None, intent=False):
     """车机 HMI 场景：字段与 generate(basic) 对齐，另外带原型 / 槽位 / 地图素材。
 
-    use_model=False（默认）：服务端确定性组装，provider = hmi-composer（与之前完全一致）。
+    intent=True（默认由路由传入）：纯自然语言走 --intent，provider = intent-compiler，
+    并把 sceneSpec / intent（含 confidence + evidence）/ geometry / sceneIssues 透传给前端。
+    use_model=False 且 intent=False：服务端确定性组装，provider = hmi-composer（旧路径）。
     use_model=True：hmi-cli.ts --model，provider = model:<模型名>（失败时 model→fallback），
-    并透传 model / modelScript / attempts / totalMs / usage 给前端。
-    sim/sim_at/seed：带模拟车况时多传 --sim/--sim-at/--seed，并在响应里多一个原样透传的 sim 摘要；
-    不传 sim 时响应字段与改动前完全一致。
+    并透传 model / modelScript / attempts / totalMs / usage 给前端；模型路径不套意图层。
+    sim/sim_at/seed：带模拟车况时多传 --sim/--sim-at/--seed，并在响应里多一个原样透传的 sim 摘要。
     """
     started = time.time()
-    payload = run_hmi_cli(prompt, script, use_model, sim, sim_at, seed)
+    use_intent = bool(intent) and not use_model and not bool(script)
+    payload = run_hmi_cli(prompt, script, use_model, sim, sim_at, seed, intent)
     messages = payload["messages"]
     archetype = str(payload.get("archetype") or "").strip()
     name = str(payload.get("archetypeName") or "").strip() or archetype or "车机场景"
@@ -597,6 +605,15 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
                      + (" · 已并进画面" if sim_summary is not None else " · 模拟器未就绪，只拼了 CLI 参数"))
     if provider == "hmi-composer":
         notes.append("生成方式：服务端直接组装（demo/server/hmi-cli.ts 确定性块）")
+    elif provider == "intent-compiler":
+        intent_info = payload.get("intent") if isinstance(payload.get("intent"), dict) else {}
+        confidence = intent_info.get("confidence")
+        evidence = intent_info.get("evidence") if isinstance(intent_info.get("evidence"), list) else []
+        notes.append("生成方式：意图层（自然语言 → SceneSpec）+ 确定性编译"
+                     + (" · 置信度 " + str(confidence) if confidence is not None else "")
+                     + (" · 证据 " + str(len(evidence)) + " 条" if evidence else ""))
+    elif provider == "scene-spec-compiler":
+        notes.append("生成方式：SceneSpec 确定性编译（跳过自然语言猜测）")
     else:
         model_name = str(payload.get("model") or LLM_SETTINGS["model"])
         attempts = payload.get("attempts")
@@ -625,6 +642,11 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
         "hmi": True,
         "useModel": bool(use_model),
     }
+    if use_intent:
+        data["useIntent"] = True
+    for key in ("sceneSpec", "intent", "sceneIssues", "geometry"):
+        if payload.get(key) is not None:
+            data[key] = payload[key]                  # 意图 / SceneSpec 链路原样透传，字段不改名
     if sim_summary is not None:
         data["sim"] = sim_summary                     # hmi-cli.ts 的 sim 摘要原样透传，字段不改名
     if sim_wanted:
@@ -1079,17 +1101,19 @@ class Handler(BaseHTTPRequestHandler):
                 return
             script = (query.get("script") or [""])[0].strip() or None
             use_model = _truthy((query.get("model") or query.get("useModel") or [None])[0], False)
+            intent = _truthy((query.get("intent") or [None])[0], True)
             try:
                 sim_opt = parse_sim_query(query)
             except ValueError as exc:
                 self.send_json({"error": str(exc)}, status=400)
                 return
             sim, sim_at, seed = sim_opt if sim_opt else (None, None, None)
-            print("[console] hmi scene (" + ("model" if use_model else "composer") + ")"
+            mode = "model" if use_model else ("intent" if intent and not script else "composer")
+            print("[console] hmi scene (" + mode + ")"
                   + (" sim=" + sim if sim else "") + ": "
                   + prompt[:40].replace("\n", " "), flush=True)
             try:
-                data = hmi_scene(prompt, script, use_model, sim, sim_at, seed)
+                data = hmi_scene(prompt, script, use_model, sim, sim_at, seed, intent)
             except HmiError as exc:
                 self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=HMI_ERROR_STATUS)
                 return
@@ -1231,17 +1255,19 @@ class Handler(BaseHTTPRequestHandler):
                 script = payload.get("script")
                 script = str(script).strip() if isinstance(script, str) else None
                 use_model = _truthy(payload.get("useModel"), False)
+                intent = _truthy(payload.get("intent"), True)
                 try:
                     sim_opt = parse_sim_option(payload)      # 可选："sim":"jam" 或 {"preset":"jam","at":2520,"seed":7}
                 except ValueError as exc:
                     self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=400)
                     return
                 sim, sim_at, seed = sim_opt if sim_opt else (None, None, None)
-                print("[console] hmi generate (" + ("model" if use_model else "composer") + ")"
+                mode = "model" if use_model else ("intent" if intent and not script else "composer")
+                print("[console] hmi generate (" + mode + ")"
                       + (" sim=" + sim if sim else "") + ": "
                       + prompt[:40].replace("\n", " "), flush=True)
                 try:
-                    data = hmi_scene(prompt, script, use_model, sim, sim_at, seed)
+                    data = hmi_scene(prompt, script, use_model, sim, sim_at, seed, intent)
                 except HmiError as exc:
                     self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=HMI_ERROR_STATUS)
                     return

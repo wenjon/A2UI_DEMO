@@ -84,7 +84,7 @@ POST /api/agent/clear
 | 模式 | 生成入口 | catalog | App 承接方 |
 | --- | --- | --- | --- |
 | 通用界面（默认 `surfaceKind:"basic"`） | `server/a2ui_generator.py`（AI / 本地规则） | Basic Catalog | Compose 渲染器（MainActivity → 实时流） |
-| 车机 HMI（`surfaceKind:"hmi"`，1920×1200 组装） | `node demo/server/hmi-cli.ts`（确定性组装，不用模型） | HMI catalog | **`HmiViewerActivity`（WebView）** |
+| 车机 HMI（`surfaceKind:"hmi"`，1920×1200 组装） | `node demo/server/hmi-cli.ts --intent`（意图 → SceneSpec 确定性编译，默认） | HMI catalog | **`HmiViewerActivity`（WebView）** |
 
 两条推送路线（同一后台、同一通道）：
 
@@ -97,8 +97,10 @@ POST /api/agent/clear
 
 - `POST /api/generate` 新增可选字段 `surfaceKind`（默认 `basic`，原流程一字未改）；
   `hmi` 时用 `subprocess` 调 `node demo/server/hmi-cli.ts --prompt ...`（`encoding='utf-8'`，超时 60s）。
-- `hmi` 响应里 `provider = hmi-composer`，并额外带 `archetype` / `archetypeName` / `variant` / `slots` / `mapAssets` / `notes` / `hmi`；
-  原有 `title` / `summary` / `messages` / `warnings` / `surfaceId` / `elapsedMs` / `messageCount` / `componentCount` 字段保持不变。
+- 纯自然语言默认 `provider = intent-compiler`：后台追加 `--intent`，响应额外带 `sceneSpec` / `intent`（置信度 + 证据链）/ `geometry` / `sceneIssues`，
+  以及原有的 `archetype` / `archetypeName` / `variant` / `slots` / `mapAssets` / `notes` / `hmi`；
+  `title` / `summary` / `messages` / `warnings` / `surfaceId` / `elapsedMs` / `messageCount` / `componentCount` 不变。
+- 带 `script` 或 `useModel:true` 时**不追加** `--intent`，provider 回到 `hmi-composer` / `model:*`，块脚本与模型写块的旧行为一字未改。
 - `GET /api/hmi/scene?prompt=...&script=...`：等价于 `generate(surfaceKind=hmi)`，方便脚本直接调用。
 - `POST /api/push` 逻辑不变（还是 `hub.push`）；只是校验按消息类型分流：Basic 走原 `validate_messages`，
   HMI 走 HMI 规则（HMI 组件白名单 + 结构检查），否则车机消息会被 Basic 规则误判成「不支持的组件」。
@@ -111,8 +113,9 @@ POST /api/agent/clear
   超时放宽到 240s。不传 `useModel` 时命令与超时跟以前一字不差。
   后台默认 `--llm-base http://127.0.0.1:8090`（本机 Strata 的 qwen3.8-flash-next）、`--llm-model qwen3.8-flash-next`，
   也可用环境变量 `A2UI_LLM_BASE` / `A2UI_LLM_MODEL`（ollama 是 `http://127.0.0.1:11434`）。
-- 前端在车机模式下多一个「模型写块（本地小模型）」勾选：勾上时预览区显示 provider、模型名、模型写了哪几行、用时；
-  不勾时界面与请求行为跟以前完全一样。通用（Basic）流程一字未改。
+- 前端在车机模式下默认勾选「意图模式（自然语言 → SceneSpec）」：请求带 `intent:true`，右栏显示置信度、证据链和几何结果；
+  取消勾选即回到旧的 `hmi-composer` 直接组装。勾上「模型写块」时意图模式自动让位（后台不追加 `--intent`）。
+- 「模型写块（本地小模型）」勾选仍在：勾上时预览区显示 provider、模型名、模型写了哪几行、用时。通用（Basic）流程一字未改。
 
 命令行用法：
 

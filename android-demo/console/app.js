@@ -30,10 +30,12 @@ var ui = {
   surfaceBasic: $('surfaceBasic'), surfaceHmi: $('surfaceHmi'), surfaceHint: $('surfaceHint'),
   chips: $('chips'), chipsHmi: $('chipsHmi'),
   hmiModelRow: $('hmiModelRow'), hmiUseModel: $('hmiUseModel'),
+  hmiIntentRow: $('hmiIntentRow'), hmiIntent: $('hmiIntent'),
   simRow: $('simRow'), simPreset: $('simPreset'),
   hmiBar: $('hmiBar'), hmiArch: $('hmiArch'), hmiSlots: $('hmiSlots'), hmiNote: $('hmiNote'),
   hmiModelInfo: $('hmiModelInfo'), hmiModelHead: $('hmiModelHead'), hmiModelLines: $('hmiModelLines'),
   hmiModelMore: $('hmiModelMore'),
+  hmiIntentInfo: $('hmiIntentInfo'), hmiIntentHead: $('hmiIntentHead'), hmiIntentEvidence: $('hmiIntentEvidence'),
   agentBox: $('agentBox'), agentRequest: $('agentRequest'), agentClear: $('agentClear'),
   agentCount: $('agentCount'), agentList: $('agentList'),
   editorKind: $('editorKind'), pushNote: $('pushNote'), hmiViewerRow: $('hmiViewerRow'),
@@ -65,6 +67,7 @@ var state = {
   mode: 'ai',
   surfaceKind: 'basic',
   useModel: false,
+  intentMode: true,
   simPreset: '',
   simPresetsLoaded: false,
   hmi: null,
@@ -930,6 +933,11 @@ function hmiInfo() {
     modelScript: typeof stored.modelScript === 'string' ? stored.modelScript : '',
     attempts: Array.isArray(stored.attempts) ? stored.attempts : null,
     totalMs: Number(stored.totalMs) || 0,
+    useIntent: !!stored.useIntent || (!stored.useModel && isObj(stored.intent)),
+    intent: isObj(stored.intent) ? stored.intent : null,
+    sceneSpec: isObj(stored.sceneSpec) ? stored.sceneSpec : null,
+    geometry: isObj(stored.geometry) ? stored.geometry : null,
+    sceneIssues: Array.isArray(stored.sceneIssues) ? stored.sceneIssues : null,
     sim: isObj(stored.sim) ? stored.sim : null,
     simRequested: String(stored.simRequested || '')
   };
@@ -998,6 +1006,44 @@ function simSummaryText(info) {
     + ' · 卡片 +' + simNumber(sim.cardsAdded, '');
 }
 
+function renderHmiIntent(info) {
+  if (!ui.hmiIntentInfo) return;
+  var intent = info.intent;
+  if (!intent) {
+    ui.hmiIntentInfo.hidden = true;
+    if (ui.hmiIntentHead) ui.hmiIntentHead.textContent = '';
+    if (ui.hmiIntentEvidence) clearNode(ui.hmiIntentEvidence);
+    return;
+  }
+  var confidence = Number(intent.confidence);
+  var evidence = Array.isArray(intent.evidence)
+    ? intent.evidence.map(function (item) { return String(item); })
+    : [];
+  var geometry = info.geometry || {};
+  var geometryErrors = Array.isArray(geometry.errors) ? geometry.errors.length : 0;
+  var geometryWarnings = Array.isArray(geometry.warnings) ? geometry.warnings.length : 0;
+  if (ui.hmiIntentHead) {
+    ui.hmiIntentHead.textContent = '意图置信度 ' + (isFinite(confidence) ? confidence.toFixed(2) : '—')
+      + ' · 证据 ' + evidence.length + ' 条'
+      + ' · 几何 ' + (geometry.ok === false ? '未通过' : '通过')
+      + '（错误 ' + geometryErrors + ' / 提示 ' + geometryWarnings + '）';
+  }
+  if (ui.hmiIntentEvidence) {
+    clearNode(ui.hmiIntentEvidence);
+    if (!evidence.length) {
+      ui.hmiIntentEvidence.appendChild(make('div', 'hmi-intent-line', '没有命中证据：按原型默认值出画面'));
+    } else {
+      evidence.slice(0, 6).forEach(function (line) {
+        ui.hmiIntentEvidence.appendChild(make('div', 'hmi-intent-line', line));
+      });
+      if (evidence.length > 6) {
+        ui.hmiIntentEvidence.appendChild(make('div', 'hmi-intent-line more', '还有 ' + (evidence.length - 6) + ' 条证据未显示'));
+      }
+    }
+  }
+  ui.hmiIntentInfo.hidden = false;
+}
+
 function renderHmiBar() {
   if (!ui.hmiBar) return;
   var isHmi = detectKind(state.messages) === 'hmi';
@@ -1005,6 +1051,7 @@ function renderHmiBar() {
   if (!isHmi) {
     state.hmi = null;
     if (ui.hmiModelInfo) ui.hmiModelInfo.hidden = true;
+    if (ui.hmiIntentInfo) ui.hmiIntentInfo.hidden = true;
     return;
   }
   var info = hmiInfo();
@@ -1029,12 +1076,15 @@ function renderHmiBar() {
       ? (info.provider === 'model→fallback' ? '模型写块失败 · 服务端纠偏 ' : '模型写块 ')
         + (info.model || '未知模型') + ' · ' + (info.totalMs || 0) + ' ms'
       : '服务端直接组装（hmi-composer）';
+    if (info.provider === 'intent-compiler') source = '意图层 → SceneSpec 确定性编译';
+    else if (info.provider === 'scene-spec-compiler') source = 'SceneSpec 确定性编译';
     ui.hmiNote.textContent = '原型 ' + (info.archetype || '—') + ' · 变体 ' + (info.variant || '—')
       + ' · ' + info.components + ' 个组件 · ' + state.messages.length + ' 条消息'
       + ' · ' + source
       + ' · App 端由 HmiViewerActivity（WebView）承接画面';
   }
   renderHmiModel(info);
+  renderHmiIntent(info);
 }
 
 // ---------------------------------------------------------------- 车机真画面预览
@@ -1661,6 +1711,12 @@ function providerInfo(provider) {
   if (full === 'local-rules') {
     return { cls: 'local', label: '本地规则', full: full };
   }
+  if (full === 'intent-compiler') {
+    return { cls: 'local', label: '意图编译 · SceneSpec', full: full };
+  }
+  if (full === 'scene-spec-compiler') {
+    return { cls: 'local', label: 'SceneSpec · 直接编译', full: full };
+  }
   if (full === 'hmi-composer') {
     return { cls: 'local', label: '车机组装 · hmi-cli', full: full };
   }
@@ -1747,6 +1803,11 @@ function setSurfaceMode(kind, quiet) {
   if (ui.chips) ui.chips.hidden = hmi;
   if (ui.chipsHmi) ui.chipsHmi.hidden = !hmi;
   if (ui.hmiModelRow) ui.hmiModelRow.hidden = !hmi;
+  if (ui.hmiIntentRow) ui.hmiIntentRow.hidden = !hmi;
+  if (ui.hmiIntent) {
+    ui.hmiIntent.checked = !!state.intentMode;
+    ui.hmiIntent.disabled = hmi && !!state.useModel;
+  }
   if (ui.simRow) ui.simRow.hidden = !hmi;            // 「模拟车况」下拉只在车机模式出现
   if (ui.simPreset) ui.simPreset.disabled = !hmi;
   if (hmi) loadSimPresets();                         // 预设清单以模拟器为准（失败就用 docs 里那 8 个）
@@ -1832,6 +1893,11 @@ function applyGenerated(payload, prompt) {
       modelScript: typeof payload.modelScript === 'string' ? payload.modelScript : '',
       attempts: Array.isArray(payload.attempts) ? payload.attempts : null,
       totalMs: Number(payload.totalMs) || 0,
+      useIntent: !!payload.useIntent || (!payload.useModel && isObj(payload.intent)),
+      intent: isObj(payload.intent) ? clone(payload.intent) : null,
+      sceneSpec: isObj(payload.sceneSpec) ? clone(payload.sceneSpec) : null,
+      geometry: isObj(payload.geometry) ? clone(payload.geometry) : null,
+      sceneIssues: Array.isArray(payload.sceneIssues) ? clone(payload.sceneIssues) : null,
       sim: isObj(payload.sim) ? clone(payload.sim) : null,
       simRequested: (isObj(payload.simRequest) && String(payload.simRequest.preset || ''))
         || (isObj(payload.sim) ? String(payload.sim.preset || '') : '') || state.simPreset || ''
@@ -1899,7 +1965,10 @@ function renderHistory() {
 }
 
 function genLabelText() {
-  if (state.surfaceKind === 'hmi') return state.useModel ? '让模型写车机场景' : '组装车机场景';
+  if (state.surfaceKind === 'hmi') {
+    if (state.useModel) return '让模型写车机场景';
+    return state.intentMode ? '意图编译车机场景' : '组装车机场景';
+  }
   return state.mode === 'ai' ? 'AI 生成界面' : '本地规则生成';
 }
 
@@ -1911,7 +1980,8 @@ function setGenerating(active) {
   if (active) {
     if (ui.genText) {
       ui.genText.textContent = state.surfaceKind === 'hmi'
-        ? (state.useModel ? '本地模型正在写车机块，服务端纠偏编译…（可能要几十秒）' : '正在组装车机 1920×1200 场景…')
+        ? (state.useModel ? '本地模型正在写车机块，服务端纠偏编译…（可能要几十秒）'
+          : (state.intentMode ? '正在解析意图并确定性编译…' : '正在组装车机 1920×1200 场景…'))
         : (state.mode === 'ai' ? '正在调用模型并校验…' : '正在套用本地规则…');
     }
     if (ui.genTimer) ui.genTimer.textContent = '0.0s';
@@ -1920,7 +1990,7 @@ function setGenerating(active) {
 
 function generatePromptPlaceholder() {
   return state.surfaceKind === 'hmi'
-    ? '例如：找附近的停车场，时速 60（可加「时速 / 剩余 / 隐藏 / 卡片 / 按钮」这类车机词）'
+    ? '例如：小憩 30 分钟 / 游戏暂停 / 找附近的停车场，时速 60（默认走意图层：数字、槽位、隐藏都能识别）'
     : '例如：咖啡会员首页，积分、优惠券、升级按钮';
 }
 
@@ -1935,7 +2005,7 @@ async function generateScene() {
   var hmi = state.surfaceKind === 'hmi';
   var useModel = hmi && !!state.useModel;
   var body = hmi
-    ? { prompt: prompt, surfaceKind: 'hmi' }
+    ? { prompt: prompt, surfaceKind: 'hmi', intent: !useModel && !!state.intentMode }
     : { prompt: prompt, preferLlm: state.mode === 'ai' };
   if (useModel) body.useModel = true;
   var simPreset = hmi ? readSimPreset() : '';        // 只有车机模式会多这个字段，Basic 的请求体一字不变
@@ -1959,7 +2029,10 @@ async function generateScene() {
       var viaModel = isModelProvider(payload.provider);
       var modelLines = modelScriptLines(payload.modelScript).length;
       var attempts = Array.isArray(payload.attempts) ? payload.attempts.length : 0;
-      if (payload.provider !== 'hmi-composer' && !viaModel) {
+      var deterministic = payload.provider === 'hmi-composer'
+        || payload.provider === 'intent-compiler'
+        || payload.provider === 'scene-spec-compiler';
+      if (!deterministic && !viaModel) {
         toast('warn', '后台还是旧进程，没走车机模式',
           '返回的是 ' + (payload.provider || '未知') + '：重启控制台才会启用 surfaceKind=hmi'
           + '（python -u android-demo/server/a2ui_console_server.py --port 8787）');
@@ -1971,6 +2044,21 @@ async function generateScene() {
         toast('success', '模型写块完成「' + shortText(payload.archetypeName || payload.title || '车机', 22) + '」',
           (payload.model || '本地模型') + ' · ' + (payload.componentCount || 0) + ' 个组件 · 模型写了 ' + modelLines
           + ' 行 · ' + (payload.totalMs || 0) + ' ms' + (attempts ? ' · 尝试 ' + attempts + ' 次' : ''));
+      } else if (payload.provider === 'intent-compiler') {
+        var intentInfo = isObj(payload.intent) ? payload.intent : {};
+        var evidence = Array.isArray(intentInfo.evidence) ? intentInfo.evidence : [];
+        var geometry = isObj(payload.geometry) ? payload.geometry : {};
+        var confidence = Number(intentInfo.confidence);
+        var geometryErrors = Array.isArray(geometry.errors) ? geometry.errors.length : 0;
+        var geometryWarnings = Array.isArray(geometry.warnings) ? geometry.warnings.length : 0;
+        toast('success', '意图编译完成「' + shortText(payload.archetypeName || payload.title || '车机', 22) + '」',
+          '置信度 ' + (isFinite(confidence) ? confidence.toFixed(2) : '—')
+          + ' · 证据 ' + evidence.length + ' 条 · ' + (payload.componentCount || 0) + ' 个组件'
+          + ' · 几何 ' + (geometry.ok === false ? '未通过' : '通过')
+          + '（错误 ' + geometryErrors + ' / 提示 ' + geometryWarnings + '）');
+      } else if (payload.provider === 'scene-spec-compiler') {
+        toast('success', 'SceneSpec 编译完成「' + shortText(payload.archetypeName || payload.title || '车机', 22) + '」',
+          (payload.componentCount || 0) + ' 个组件 · 槽位 ' + ((payload.slots || []).join('/') || '无'));
       } else {
         toast('success', '已组装车机场景「' + shortText(payload.archetypeName || payload.title || '车机', 22) + '」',
           (payload.variant === '2d' ? '2D 平面' : '3D 实景') + ' · ' + (payload.componentCount || 0)
@@ -2301,10 +2389,19 @@ function bindEvents() {
 
   if (ui.hmiUseModel) ui.hmiUseModel.addEventListener('change', function () {
     state.useModel = !!ui.hmiUseModel.checked;
+    if (ui.hmiIntent) ui.hmiIntent.disabled = state.useModel;
     if (ui.generateLabel && !state.generating) ui.generateLabel.textContent = genLabelText();
     toast('info', state.useModel ? '已开启「模型写块」' : '已关闭「模型写块」',
-      state.useModel ? '车机块改由本地模型写、服务端 compileHmiBlocks 纠偏（可能要几十秒）'
-                     : '车机场景回到服务端直接组装（默认流程）');
+      state.useModel ? '车机块改由本地模型写、服务端 compileHmiBlocks 纠偏（可能要几十秒）；意图模式自动让位'
+                     : '车机场景回到意图层（纯自然语言 → SceneSpec）或旧的服务端直接组装');
+  });
+
+  if (ui.hmiIntent) ui.hmiIntent.addEventListener('change', function () {
+    state.intentMode = !!ui.hmiIntent.checked;
+    if (ui.generateLabel && !state.generating) ui.generateLabel.textContent = genLabelText();
+    toast('info', state.intentMode ? '已开启意图模式' : '已关闭意图模式',
+      state.intentMode ? '自然语言先解析成 SceneSpec，再确定性编译；画面上会显示置信度和证据链'
+                       : '回到旧的 hmi-composer 直接组装（不再解析意图）');
   });
 
   if (ui.generate) ui.generate.addEventListener('click', generateScene);
@@ -2395,6 +2492,7 @@ function init() {
   updatePromptCount();
   updatePhoneTime();
   setMode(state.mode, true);
+  if (ui.hmiIntent) state.intentMode = !!ui.hmiIntent.checked;
   setSurfaceMode(state.surfaceKind, true);
   setClients(0);
   loadDemo(true);

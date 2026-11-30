@@ -517,6 +517,10 @@ button{cursor:pointer}
 .hmi-model-head{font-family:var(--mono);font-size:9px;letter-spacing:.3px;color:#a5b4fc}
 .hmi-model-lines{font-family:var(--mono);font-size:9.5px;line-height:1.6;color:#8fb6ad;white-space:pre-wrap;word-break:break-word;background:rgba(8,11,17,.55);border:1px solid rgba(45,212,191,.16);border-radius:7px;padding:5px 7px}
 .hmi-model-more{font-family:var(--mono);font-size:9px;color:#5b6b81}
+.hmi-intent{display:flex;flex-direction:column;gap:4px;border-top:1px dashed rgba(148,163,184,.16);padding-top:6px}
+.hmi-intent-head{font-family:var(--mono);font-size:9px;letter-spacing:.3px;color:#7dd3fc}
+.hmi-intent-list{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:9.5px;line-height:1.6;color:#8fb6ad;white-space:pre-wrap;word-break:break-word;background:rgba(8,11,17,.55);border:1px solid rgba(56,189,248,.16);border-radius:7px;padding:5px 7px}
+.hmi-intent-line.more{color:#5b6b81}
 .hmi-bar{
   flex:none;margin:0 0 8px;border:1px solid rgba(45,212,191,.22);border-radius:10px;padding:8px 10px 9px;
   background:linear-gradient(135deg,rgba(45,212,191,.09),rgba(129,140,248,.07));
@@ -706,6 +710,11 @@ button{cursor:pointer}
         <button class="chip" data-prompt="空调调到 22 度，开启除霜和座椅加热，音量 8">车控面板</button>
         <button class="chip" data-prompt="2D 平面地图找车位，隐藏缩放控件">2D 找车位</button>
       </div>
+      <label class="opt-check" id="hmiIntentRow" hidden>
+        <input type="checkbox" id="hmiIntent" checked>
+        <b>意图模式（自然语言 → SceneSpec）</b>
+        <span>默认开启：先识别场景、槽位和数字，再确定性编译，结果可解释；勾「模型写块」时自动让位。</span>
+      </label>
       <label class="opt-check" id="hmiModelRow" hidden>
         <input type="checkbox" id="hmiUseModel">
         <b>模型写块（本地小模型）</b>
@@ -823,6 +832,10 @@ button{cursor:pointer}
       </div>
       <div class="hmi-slots" id="hmiSlots"></div>
       <div class="hmi-note" id="hmiNote"></div>
+      <div class="hmi-intent" id="hmiIntentInfo" hidden>
+        <span class="hmi-intent-head" id="hmiIntentHead">意图编译</span>
+        <div class="hmi-intent-list" id="hmiIntentEvidence"></div>
+      </div>
       <div class="hmi-model" id="hmiModelInfo" hidden>
         <span class="hmi-model-head" id="hmiModelHead">模型写块</span>
         <div class="hmi-model-lines" id="hmiModelLines"></div>
