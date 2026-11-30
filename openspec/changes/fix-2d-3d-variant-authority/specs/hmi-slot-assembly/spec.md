@@ -4,7 +4,7 @@
 
 ### Requirement: 组装 MUST 尊重槽位容量并 MUST 把超出件丢弃而不是越界画满
 
-每个 emitter MUST 用 `capacityOf(slot, requested)`（`demo/server/hmi-composer.ts:136-142`）限制件数：`buttons` 3、`zoom` 2、`dash` 11（capacity 12）、`hud` 6（capacity 6）、`status` 图标 4 + 1 文字。超出时 `dash` MUST 告警、`hud` 静默截断（`cards.slice(0, budget)`，`hmi-composer.ts:427`）。
+每个 emitter MUST 用 `capacityOf(slot, requested)`（`demo/server/hmi-composer.ts:136-142`）限制件数：`buttons` 3、`zoom` 2、`dash` 11（capacity 12）、`hud` 6（capacity 6）、`status` 图标 4 + 1 文字。超出时 `dash` MUST 告警、`hud` 静默截断（`cards.slice(0, budget)`，`hmi-composer.ts:442`）。
 
 HUD 卡高 MUST 按**实际要画的卡数**均分（原来分母夹在 3，卡数 ≥ 4 时高度不缩，卡片排到槽外）：
 

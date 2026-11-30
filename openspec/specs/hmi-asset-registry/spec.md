@@ -163,7 +163,7 @@ slots       10 个
 
 #### Scenario: HUD 卡超出容量时数据保留、画面不画
 - **WHEN** `data.cards` 有 7 张卡、`hud` capacity 6
-- **THEN** 只画 6 张（`hmi-composer.ts:427`），`data.cards` 仍保留 7 条，且不告警（静默丢弃）
+- **THEN** 只画 6 张（`hmi-composer.ts:442`），`data.cards` 仍保留 7 条，且不告警（静默丢弃）
 
 #### Scenario: HUD 卡太矮装不下正文时必须告警
 - **WHEN** 卡数 1..6（`hud` capacity 6，槽 `600,140 1060×420`，间隔 16）

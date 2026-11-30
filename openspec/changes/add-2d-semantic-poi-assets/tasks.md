@@ -45,7 +45,7 @@
 - [x] 5.3 全绿：`check-asset-variants.mjs` 10 段 95 条断言 0 失败；`selftest-hmi.ts` 18 节 177 条断言 0 失败
   - 中途 3 条 FAIL 全是旧期望（还认定 2D 只有图钉）而不是回归：改掉旧期望后才全绿
 - [x] 5.4 `node sketch-tools/check-spec-refs.mjs` 全绿：177 条 `file:line` 引用「引用全部指得准」
-  - 中途 2 条 FAIL：live 规格里指向自检的那条引用成了空行（自检第 11 节的改动把断言往下推了三行）→ 修行号为 `demo/server/selftest-hmi.ts:499`；本文件早期版本写短路径 `specs/.../spec.md` 撞名 → 全部改成全路径。没改代码迁就行号
+  - 中途 2 条 FAIL：live 规格里指向自检的那条引用成了空行（自检第 11 节的改动把断言往下推了三行）→ 修行号为 `demo/server/selftest-hmi.ts:502`（当时修到 499，此后断言又下移三行）；本文件早期版本写短路径 `specs/.../spec.md` 撞名 → 全部改成全路径。没改代码迁就行号
   - `demo/server/hmi-registry.ts` 的注释改动刻意保持行数不变，`toVariant` / `resolveAssetKey` / `assetBox` / `promptAssetText` / `hmiComponentSpecs` 的行号引用因此没漂
 
 ## 6. 例快照

@@ -72,7 +72,7 @@ panelComponent   → {id, component:'HmiPanel',   variant, x, y, width, height, 
 
 #### Scenario: 一条 updateDataModel 换掉卡片内容
 - **WHEN** 端上收到 `updateDataModel`，把 `/cards/1/body` 改成新文案
-- **THEN** 卡片正文立即变化（绑定生效）；此行为由自检项「注入的 CARD 真的开出了 HUD 绑定」守住（`demo/server/selftest-hmi.ts:499`）
+- **THEN** 卡片正文立即变化（绑定生效）；此行为由自检项「注入的 CARD 真的开出了 HUD 绑定」守住（`demo/server/selftest-hmi.ts:502`）
 
 #### Scenario: 反例曾经存在过
 - **WHEN** `composeHud` 传 `literal: card.title/body`
@@ -169,7 +169,7 @@ parking 原型 + 7 张 CARD → HmiAsset 14 / HmiText 18 / HmiHotspot 20 / HmiPa
 2. `composeGauge`（`hmi-composer.ts:251-261`）的 `KM/H` 走 literal，同一行传的 `path: '/speed'` 被忽略。
 3. `composeRoute`（`hmi-composer.ts:206-231`）函数上方注释写「底板 + 7 段活文字」，实际产出 6 个 `HmiText`。
 4. `zoom` 与 `progress`、`nav` 的热区无 `bind`：端上可以响应 action，但不会有「点亮」状态，也不会写 `data.state`。
-5. `partsIn()`（`hmi-composer.ts:42-44`）与 `composeSlot`（`hmi-composer.ts:557`）当前无外部调用者；`ctx.states` / `ctx.usedSlots` 未被消费。
+5. `partsIn()`（`hmi-composer.ts:42-44`）与 `composeSlot`（`hmi-composer.ts:640`）当前无外部调用者；`ctx.states` / `ctx.usedSlots` 未被消费。
 6. 部件名解析 `part(variant, name)` 只查 `<variant>-<name>`（`hmi-composer.ts:38-40`），跨变体借用已取消；因此 2D 屏只可能画到 `2d-*` 部件，本变体缺部件时那一格就空着（由调用方给同变体替代底板）。
 7. 墨色是按落点硬编码的三处调用（状态栏 / 车控栏 / 速度表），不是一张主题表：新增「浅色底上的文字」时必须显式传 `color`，否则默认白字。
 8. HUD 到第 6 张卡时卡高只剩 56，标题+正文放不下，正文一律不画并改为一条告警。想让 6 张卡都带正文得改布局（两列、缩小字号或允许卡片溢出槽位），目前没有做。
