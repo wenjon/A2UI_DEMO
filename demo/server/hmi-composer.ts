@@ -1,5 +1,7 @@
 import {
   assetBox,
+  getHmiRegistry,
+  glyphAsset,
   hmiAsset,
   hmiAssetSlot,
   hmiAssetsOfGroup,
@@ -33,12 +35,9 @@ export type ComposeContext = {
   nextId: (prefix: string) => string;
 };
 
-/** 拆解部件（group=parts），按语义名查找。 */
+/** 拆解部件（group=parts），按语义名查找。找不到本变体就返回 undefined，MUST NOT 借用对立变体。 */
 export function part(variant: HmiVariant, name: string): HmiAssetEntry | undefined {
-  const direct = hmiAsset(`${variant}-${name}`);
-  if (direct) return direct;
-  const other = hmiAsset(`${variant === '3d' ? '2d' : '3d'}-${name}`);
-  return other;
+  return hmiAsset(`${variant}-${name}`);
 }
 
 export function partsIn(slot: SlotName, variant: HmiVariant): HmiAssetEntry[] {
@@ -66,9 +65,17 @@ function assetComponent(
   };
 }
 
+/**
+ * 2D 原稿里有几处是浅色底（白色控制栏、白色速度表、浅色地图上的状态栏），
+ * 那些位置默认白字会糊掉，文字改成原稿的深色；导航卡 / 剩余条 / HUD 卡在 2D 原稿里
+ * 同样是深色底白字，所以不动。3D 一律不传 color，产物与改动前逐字节相同。
+ */
+const INK_2D = '#22303F';
+const GAUGE_INK_2D = '#2180FF';
+
 function textComponent(
   ctx: ComposeContext,
-  spec: {path: string; x: number; y: number; size: number; align?: 'left' | 'center'; font?: 'cn' | 'num'; literal?: string},
+  spec: {path?: string; x: number; y: number; size: number; align?: 'left' | 'center' | 'right'; font?: 'cn' | 'num'; literal?: string; color?: string; width?: number},
   prefix = 'text',
 ): ComposedComponent {
   return {
@@ -78,8 +85,10 @@ function textComponent(
     x: spec.x,
     y: spec.y,
     size: spec.size,
+    ...(spec.width !== undefined ? {width: spec.width} : {}),
     ...(spec.align ? {align: spec.align} : {}),
     ...(spec.font ? {font: spec.font} : {}),
+    ...(spec.color ? {color: spec.color} : {}),
     variant: ctx.variant,
   };
 }
@@ -139,7 +148,7 @@ function composeStatus(ctx: ComposeContext): ComposedComponent[] {
   const out: ComposedComponent[] = [];
   const icons = statusIconKeys().filter(key => key !== 'clock');
   for (const key of icons) {
-    const entry = hmiAsset(key);
+    const entry = glyphAsset(key, ctx.variant);
     if (entry) out.push(assetComponent(ctx, entry, 'icon'));
   }
   const clock = hmiAsset('clock');
@@ -147,7 +156,19 @@ function composeStatus(ctx: ComposeContext): ComposedComponent[] {
   const existing = (ctx.data.status as Record<string, unknown> | undefined) ?? {};
   ctx.data.status = {...existing, text: existing.text ?? '10:21'};
   out.push(
-    textComponent(ctx, {path: '/status/text', x: box.left, y: box.top, size: 26, align: 'center', font: 'num'}, 'text'),
+    textComponent(
+      ctx,
+      {
+        path: '/status/text',
+        x: box.left,
+        y: box.top,
+        size: 26,
+        align: 'center',
+        font: 'num',
+        color: ctx.variant === '2d' ? INK_2D : undefined,
+      },
+      'text',
+    ),
   );
   return out;
 }
@@ -233,8 +254,9 @@ function composeGauge(ctx: ComposeContext): ComposedComponent[] {
   const out: ComposedComponent[] = [];
   const plate = hmiAsset(`speedometer-${ctx.variant}-plate`) ?? hmiAsset(`speedometer-${ctx.variant}`);
   if (plate) out.push(assetComponent(ctx, plate, 'plate'));
-  out.push(textComponent(ctx, {path: '/speed', x: 120, y: 458, size: 46, font: 'num'}));
-  out.push(textComponent(ctx, {literal: 'KM/H', path: '/speed', x: 120, y: 512, size: 22, font: 'num'}));
+  const gaugeInk = ctx.variant === '2d' ? GAUGE_INK_2D : undefined;
+  out.push(textComponent(ctx, {path: '/speed', x: 120, y: 458, size: 46, font: 'num', color: gaugeInk}));
+  out.push(textComponent(ctx, {literal: 'KM/H', path: '/speed', x: 120, y: 512, size: 22, font: 'num', color: gaugeInk}));
   return out;
 }
 
@@ -295,8 +317,18 @@ function composeProgress(ctx: ComposeContext): ComposedComponent[] {
   const composite = hmiAsset(`route-progress-${ctx.variant}`);
   if (composite) out.push(assetComponent(ctx, composite, 'asset'));
   const rect = slotRect('progress');
+  // 进度条整条都是「查看全程」的热区（原来只盖住顶部 120px，下面 565px 点了没反应）。
+  // 原稿条宽 36，低于车载 44 的最小可点宽度：热区左右各放宽到 44，仍以进度条中线对齐。
+  const hitWidth = Math.max(44, rect.width);
   out.push(
-    hotspotComponent(ctx, {x: rect.x, y: rect.y, width: rect.width, height: 120, action: 'focus_route', label: '查看全程'}),
+    hotspotComponent(ctx, {
+      x: Math.round(rect.x + rect.width / 2 - hitWidth / 2),
+      y: rect.y,
+      width: hitWidth,
+      height: rect.height,
+      action: 'focus_route',
+      label: '查看全程',
+    }),
   );
   return out;
 }
@@ -316,7 +348,8 @@ function composeDash(ctx: ComposeContext, options: {showCompositeBar?: boolean} 
         y: rect.y,
         width: rect.width,
         height: rect.height,
-        fill: 'rgba(8,14,24,0.86)',
+        // 2D 原稿的控制栏是白底深色图标；沿用 3D 的深色底会把拆出来的字形糊掉。
+        fill: ctx.variant === '2d' ? 'rgba(250,251,253,0.94)' : 'rgba(8,14,24,0.86)',
         radius: 0,
       }),
     );
@@ -355,19 +388,24 @@ function composeDash(ctx: ComposeContext, options: {showCompositeBar?: boolean} 
     if (!entry) continue;
     const live = liveTexts[key];
     if (live && !options.showCompositeBar) {
-      out.push(textComponent(ctx, live, 'dashText'));
+      out.push(textComponent(ctx, {...live, color: ctx.variant === '2d' ? INK_2D : undefined}, 'dashText'));
     } else if (!live) {
-      out.push(assetComponent(ctx, entry, 'ctl'));
+      // 可见字形按变体取（2D 画面用 2D 字形），触控盒仍用语义控件那条 rect。
+      out.push(assetComponent(ctx, glyphAsset(key, ctx.variant) ?? entry, 'ctl'));
     }
     const action = actions[key];
     if (!action) continue;
     const box = assetBox(entry);
     const hitWidth = Math.max(56, box.width + 16);
     const hitHeight = Math.max(56, box.height + 16);
+    const design = getHmiRegistry().design;
+    // 底部控件的热区比字形大一圈，原来会探出画布 4px；夹回设计空间内。
+    const hitX = Math.max(0, Math.min(design.width - hitWidth, Math.round(box.left + box.width / 2 - hitWidth / 2)));
+    const hitY = Math.max(0, Math.min(design.height - hitHeight, Math.round(box.top + box.height / 2 - hitHeight / 2)));
     out.push(
       hotspotComponent(ctx, {
-        x: Math.round(box.left + box.width / 2 - hitWidth / 2),
-        y: Math.round(box.top + box.height / 2 - hitHeight / 2),
+        x: hitX,
+        y: hitY,
         width: hitWidth,
         height: hitHeight,
         action: action.action,
@@ -388,9 +426,21 @@ function composeHud(ctx: ComposeContext): ComposedComponent[] {
   if (!cards.length) return out;
 
   const budget = capacityOf('hud', cards.length);
-  const height = Math.min(150, Math.floor(rect.height / Math.min(cards.length, 3)));
+  const gap = 16;
+  // 高度按「实际要画的卡数」均分可用空间（原来把分母夹在 3，卡数 ≥4 时高度不缩，卡片会排到槽外）。
+  const height = Math.min(150, Math.floor((rect.height - (budget - 1) * gap) / budget));
+  const titleSize = height >= 120 ? 34 : height >= 80 ? 28 : 26;
+  const bodySize = height >= 120 ? 24 : height >= 60 ? 18 : 16;
+  const titleOffset = height >= 120 ? 22 : 16;
+  const bodyOffset = height >= 120 ? 68 : height >= 80 ? 52 : 42;
+  // 放得下才画：标题行 + 正文行 + 上下留白。原来固定「高度 ≥80 才画正文」，
+  // 71 高的卡明明装得下却被丢掉，正文就无声消失了。
+  const showBody = titleOffset + titleSize + 4 + bodySize + 6 <= height;
+  if (!showBody) {
+    ctx.warnings.push(`HUD ${budget} 张卡每张只有 ${height} 高，标题加正文放不下，只画标题`);
+  }
   cards.slice(0, budget).forEach((card, index) => {
-    const top = rect.y + index * (height + 16);
+    const top = rect.y + index * (height + gap);
     out.push(
       panelComponent(ctx, {
         x: rect.x,
@@ -403,11 +453,14 @@ function composeHud(ctx: ComposeContext): ComposedComponent[] {
       }),
     );
     out.push(
-      textComponent(ctx, {path: `/cards/${index}/title`, literal: card.title, x: rect.x + 28, y: top + 22, size: 34, font: 'cn'}, 'cardText'),
+      // 卡片文字绑到数据模型，不写死：一次 updateDataModel 就能换掉卡内容。
+      textComponent(ctx, {path: `/cards/${index}/title`, x: rect.x + 28, y: top + titleOffset, size: titleSize, font: 'cn'}, 'cardText'),
     );
-    out.push(
-      textComponent(ctx, {path: `/cards/${index}/body`, literal: card.body, x: rect.x + 28, y: top + 68, size: 24, font: 'cn'}, 'cardText'),
-    );
+    if (showBody) {
+      out.push(
+        textComponent(ctx, {path: `/cards/${index}/body`, x: rect.x + 28, y: top + bodyOffset, size: bodySize, font: 'cn'}, 'cardText'),
+      );
+    }
     out.push(
       hotspotComponent(ctx, {
         x: rect.x,
@@ -423,7 +476,156 @@ function composeHud(ctx: ComposeContext): ComposedComponent[] {
   return out;
 }
 
+/**
+ * 播放器：独立的一屏。`player` 槽先铺满整屏底板，把导航地图整个盖住——
+ * 播放界面不该长在地图上。左上是封面（圆角底 + 黑胶圆 + 音符），右侧是曲目、
+ * 进度、播放控制，下面三行播放列表；状态栏和车控栏由各自的槽画在最上层。
+ */
+function composePlayer(ctx: ComposeContext): ComposedComponent[] {
+  const out: ComposedComponent[] = [];
+  const media = (ctx.data.media ?? {}) as Record<string, unknown>;
+  const playlist = Array.isArray(media.playlist) ? (media.playlist as Record<string, unknown>[]) : [];
+  const ink = '#F4F8FF';
+  const muted = '#8FA6C6';
+
+  // 整屏底（不透明），顺便把地图那层挡住。
+  out.push(panelComponent(ctx, {x: 0, y: 0, width: 1920, height: 1200, fill: '#060A14', radius: 0}));
+
+  // 封面：圆角方块 + 黑胶圆 + 音符图标。
+  out.push(
+    panelComponent(ctx, {
+      x: 120,
+      y: 216,
+      width: 460,
+      height: 460,
+      fill: '#13233D',
+      radius: 28,
+      border: 'rgba(96,150,255,0.35)',
+    }),
+  );
+  out.push(panelComponent(ctx, {x: 170, y: 266, width: 360, height: 360, fill: '#0B1526', radius: 180}));
+  out.push(panelComponent(ctx, {x: 260, y: 356, width: 180, height: 180, fill: '#1B2E4E', radius: 90}));
+  // 封面中间的音符用文字画：注册表里没有封面素材，白色 ♪ 比深色图标按钮干净。
+  out.push(textComponent(ctx, {literal: '♪', x: 260, y: 366, width: 180, size: 120, align: 'center', font: 'num', color: 'rgba(255,255,255,0.82)'}));
+  out.push(textComponent(ctx, {path: '/media/album', x: 120, y: 706, size: 24, align: 'center', font: 'cn', color: muted}));
+
+  // 右侧曲目信息。
+  out.push(textComponent(ctx, {literal: '正在播放', x: 680, y: 210, size: 20, font: 'cn', color: '#7E93B4'}));
+  out.push(textComponent(ctx, {path: '/media/title', x: 680, y: 244, size: 60, font: 'cn', color: ink}));
+  out.push(textComponent(ctx, {path: '/media/artist', x: 682, y: 328, size: 26, font: 'cn', color: '#9FB4D4'}));
+
+  // 进度条：整条轨道 + 已播部分（宽度按默认 2:14 / 4:38 定，端上改读数不挪条）。
+  out.push(panelComponent(ctx, {x: 680, y: 402, width: 940, height: 6, fill: '#243550', radius: 3}));
+  out.push(panelComponent(ctx, {x: 680, y: 402, width: 470, height: 6, fill: '#5B9BFF', radius: 3}));
+  out.push(textComponent(ctx, {path: '/media/position', x: 680, y: 424, size: 22, font: 'num', color: '#B7C7DE'}));
+
+  // 播放控制：上一首 / 播放 / 下一首，圆形按钮 + 中文标签。
+  out.push(panelComponent(ctx, {x: 680, y: 500, width: 76, height: 76, fill: 'rgba(255,255,255,0.06)', radius: 38, border: 'rgba(140,170,220,0.28)'}));
+  out.push(panelComponent(ctx, {x: 780, y: 486, width: 104, height: 104, fill: '#3D7BFF', radius: 52}));
+  out.push(panelComponent(ctx, {x: 908, y: 500, width: 76, height: 76, fill: 'rgba(255,255,255,0.06)', radius: 38, border: 'rgba(140,170,220,0.28)'}));
+  out.push(textComponent(ctx, {literal: '‹', x: 680, y: 508, width: 76, size: 44, align: 'center', font: 'num', color: ink}));
+  out.push(textComponent(ctx, {literal: '▶', x: 780, y: 504, width: 104, size: 42, align: 'center', font: 'num', color: '#FFFFFF'}));
+  out.push(textComponent(ctx, {literal: '›', x: 908, y: 508, width: 76, size: 44, align: 'center', font: 'num', color: ink}));
+
+  // 播放列表：三行，第一行是当前曲目（底色更亮）。
+  out.push(textComponent(ctx, {literal: '播放列表', x: 680, y: 704, size: 24, font: 'cn', color: muted}));
+  playlist.slice(0, 3).forEach((_, index) => {
+    const top = 744 + index * 96;
+    out.push(
+      panelComponent(ctx, {
+        x: 680,
+        y: top,
+        width: 1080,
+        height: 84,
+        fill: index === 0 ? 'rgba(61,123,255,0.16)' : 'rgba(255,255,255,0.045)',
+        radius: 18,
+        border: index === 0 ? 'rgba(91,155,255,0.45)' : 'rgba(120,160,220,0.18)',
+      }),
+    );
+    out.push(textComponent(ctx, {literal: String(index + 1), x: 700, y: top + 28, size: 22, font: 'num', color: index === 0 ? '#8FB8FF' : muted}));
+    out.push(textComponent(ctx, {path: `/media/playlist/${index}/title`, x: 750, y: top + 16, size: 26, font: 'cn', color: ink}));
+    out.push(textComponent(ctx, {path: `/media/playlist/${index}/artist`, x: 750, y: top + 48, size: 20, font: 'cn', color: muted}));
+    out.push(textComponent(ctx, {path: `/media/playlist/${index}/duration`, x: 1640, y: top + 28, width: 100, size: 20, align: 'right', font: 'num', color: muted}));
+  });
+
+  // 控制热区没有素材，只占几何：图标是上面画好的圆和字，点下去是就地读数。
+  out.push(hotspotComponent(ctx, {x: 680, y: 500, width: 76, height: 76, action: 'prev_track', label: '上一首'}));
+  out.push(hotspotComponent(ctx, {x: 780, y: 486, width: 104, height: 104, action: 'toggle_play', state: 'playing', label: '播放'}));
+  out.push(hotspotComponent(ctx, {x: 908, y: 500, width: 76, height: 76, action: 'next_track', label: '下一首'}));
+  return out;
+}
+
+/**
+ * 整屏舞台（游戏 / 仪表）：先铺一层不透明底把地图盖住，再按原型叠内容。
+ * 仪表只铺底，时速表 / 状态栏 / 车控栏仍由各自槽位画在上面。
+ */
+function composeStage(ctx: ComposeContext): ComposedComponent[] {
+  const out: ComposedComponent[] = [];
+  const fill = ctx.archetype === 'game' ? '#05070D' : '#04060A';
+  out.push(panelComponent(ctx, {x: 0, y: 0, width: 1920, height: 1200, fill, radius: 0}));
+  if (ctx.archetype !== 'game') return out;
+
+  const game = (ctx.data.game ?? {}) as Record<string, unknown>;
+  out.push(textComponent(ctx, {literal: '游戏模式', x: 120, y: 64, size: 24, font: 'cn', color: '#7E93B4'}));
+  out.push(textComponent(ctx, {path: '/game/title', x: 120, y: 100, size: 46, font: 'cn', color: '#F4F8FF'}));
+  out.push(textComponent(ctx, {path: '/game/hint', x: 120, y: 176, size: 20, font: 'cn', color: '#8FA6C6'}));
+
+  out.push(panelComponent(ctx, {x: 120, y: 232, width: 340, height: 150, fill: 'rgba(61,123,255,0.12)', radius: 22, border: 'rgba(91,155,255,0.35)'}));
+  out.push(textComponent(ctx, {literal: '本局得分', x: 148, y: 256, size: 20, font: 'cn', color: '#8FB8FF'}));
+  out.push(textComponent(ctx, {path: '/game/score', x: 148, y: 288, size: 64, font: 'num', color: '#FFFFFF'}));
+  out.push(panelComponent(ctx, {x: 480, y: 232, width: 320, height: 150, fill: 'rgba(255,255,255,0.05)', radius: 22, border: 'rgba(140,170,220,0.22)'}));
+  out.push(textComponent(ctx, {literal: '最高分', x: 508, y: 256, size: 20, font: 'cn', color: '#9FB4D4'}));
+  out.push(textComponent(ctx, {path: '/game/best', x: 508, y: 292, size: 44, font: 'num', color: '#DCE7F8'}));
+
+  // 游戏画面：纯色底板 + 三条车道 + 玩家车辆 + 前方障碍。
+  out.push(panelComponent(ctx, {x: 600, y: 380, width: 1200, height: 620, fill: '#0B1322', radius: 28, border: 'rgba(96,150,255,0.28)'}));
+  for (const x of [860, 1100, 1340]) {
+    out.push(panelComponent(ctx, {x, y: 420, width: 6, height: 520, fill: 'rgba(120,170,240,0.22)', radius: 3}));
+  }
+  out.push(panelComponent(ctx, {x: 1006, y: 900, width: 180, height: 72, fill: '#3D7BFF', radius: 16}));
+  out.push(textComponent(ctx, {literal: '▲', x: 1006, y: 916, width: 180, size: 34, align: 'center', font: 'num', color: '#FFFFFF'}));
+  out.push(panelComponent(ctx, {x: 900, y: 560, width: 90, height: 90, fill: 'rgba(255,92,92,0.55)', radius: 14}));
+  out.push(panelComponent(ctx, {x: 1160, y: 500, width: 90, height: 90, fill: 'rgba(255,196,92,0.5)', radius: 14}));
+
+  // 右上：暂停 / 退出，热区都 ≥ 56。
+  out.push(panelComponent(ctx, {x: 1600, y: 56, width: 120, height: 56, fill: 'rgba(255,255,255,0.08)', radius: 28}));
+  out.push(textComponent(ctx, {literal: game.paused ? '继续' : '暂停', x: 1600, y: 68, width: 120, size: 22, align: 'center', font: 'cn', color: '#F4F8FF'}));
+  out.push(hotspotComponent(ctx, {x: 1600, y: 56, width: 120, height: 56, action: 'toggle_game_pause', state: 'gamePaused', label: '暂停'}));
+  out.push(panelComponent(ctx, {x: 1740, y: 56, width: 120, height: 56, fill: 'rgba(255,255,255,0.08)', radius: 28}));
+  out.push(textComponent(ctx, {literal: '退出', x: 1740, y: 68, width: 120, size: 22, align: 'center', font: 'cn', color: '#F4F8FF'}));
+  out.push(hotspotComponent(ctx, {x: 1740, y: 56, width: 120, height: 56, action: 'exit_game', label: '退出游戏'}));
+  return out;
+}
+
+/** 小憩：整屏深色 + 倒计时卡 + 唤醒信息 + 延长 / 退出。 */
+function composeRest(ctx: ComposeContext): ComposedComponent[] {
+  const out: ComposedComponent[] = [];
+  const rest = (ctx.data.rest ?? {}) as Record<string, unknown>;
+  out.push(panelComponent(ctx, {x: 0, y: 0, width: 1920, height: 1200, fill: '#07070E', radius: 0}));
+  out.push(panelComponent(ctx, {x: 520, y: 300, width: 880, height: 460, fill: '#0D1220', radius: 32, border: 'rgba(120,150,220,0.22)'}));
+  out.push(textComponent(ctx, {literal: '小憩模式', x: 560, y: 330, size: 26, font: 'cn', color: '#8FA6C6'}));
+  out.push(textComponent(ctx, {path: '/rest/countdown', x: 520, y: 380, width: 880, size: 96, align: 'center', font: 'num', color: '#F4F8FF'}));
+  out.push(textComponent(ctx, {literal: '后唤醒', x: 520, y: 510, width: 880, size: 22, align: 'center', font: 'cn', color: '#9FB4D4'}));
+  out.push(textComponent(ctx, {path: '/rest/wake', x: 560, y: 552, size: 30, font: 'num', color: '#DCE7F8'}));
+  out.push(textComponent(ctx, {literal: '靠背', x: 560, y: 620, size: 22, font: 'cn', color: '#9FB4D4'}));
+  out.push(textComponent(ctx, {path: '/rest/seat', x: 620, y: 618, size: 26, font: 'num', color: '#F4F8FF'}));
+  out.push(textComponent(ctx, {literal: '空调', x: 900, y: 620, size: 22, font: 'cn', color: '#9FB4D4'}));
+  out.push(textComponent(ctx, {path: '/climate/driver', x: 960, y: 618, size: 26, font: 'num', color: '#F4F8FF'}));
+  out.push(textComponent(ctx, {path: '/rest/note', x: 520, y: 692, width: 880, size: 20, align: 'center', font: 'cn', color: '#8FA6C6'}));
+
+  out.push(panelComponent(ctx, {x: 760, y: 800, width: 180, height: 64, fill: 'rgba(61,123,255,0.2)', radius: 32, border: 'rgba(91,155,255,0.4)'}));
+  out.push(textComponent(ctx, {literal: '延长 10 分钟', x: 760, y: 818, width: 180, size: 22, align: 'center', font: 'cn', color: '#DCE7F8'}));
+  out.push(hotspotComponent(ctx, {x: 760, y: 800, width: 180, height: 64, action: 'extend_rest', context: {minutes: 10}, label: '延长小憩'}));
+  out.push(panelComponent(ctx, {x: 980, y: 800, width: 180, height: 64, fill: 'rgba(255,255,255,0.06)', radius: 32}));
+  out.push(textComponent(ctx, {literal: '退出小憩', x: 980, y: 818, width: 180, size: 22, align: 'center', font: 'cn', color: '#F4F8FF'}));
+  out.push(hotspotComponent(ctx, {x: 980, y: 800, width: 180, height: 64, action: 'exit_rest', label: '退出小憩'}));
+  return out;
+}
+
 const EMITTERS: Partial<Record<SlotName, (ctx: ComposeContext) => ComposedComponent[]>> = {
+  player: composePlayer,
+  stage: composeStage,
+  rest: composeRest,
   status: composeStatus,
   nav: composeNav,
   route: composeRoute,

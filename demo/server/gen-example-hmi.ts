@@ -5,7 +5,7 @@
  *
  * 默认产出「部件级组装」（assembly:"composed"）：界面由 HmiAsset / HmiText / HmiHotspot /
  * HmiPanel 拼出来，坐标全部来自 demo/shared/hmi-registry.json
- * （52 个原稿素材 + 74 个拆解部件 + 10 个带 capacity 的槽位）。
+ * （60 个原稿素材 + 74 个拆解部件 + 10 个带 capacity 的槽位）。
  * 最后一份用 `MODE 整块` 走原来的 8 个整块挂件（assembly:"panel"），作对照。
  */
 import {readFileSync, writeFileSync} from 'node:fs';
@@ -19,7 +19,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const examplesDir = path.resolve(here, '../public/examples');
 
 type ExampleSpec = {
-  /** 文件名沿用现有编号规律：40/41 手写整块，42 起为编译器生成的示例。 */
+  /** 编号沿用既有规律：40/41 是「导航中」的 3D / 2D 部件级对照，42–45 是其余原型，46 是 `MODE 整块` 对照。 */
   file: string;
   surfaceId: string;
   name: string;
@@ -33,6 +33,38 @@ type ExampleSpec = {
 };
 
 const EXAMPLES: ExampleSpec[] = [
+  {
+    file: '40_hmi-navigation.json',
+    surfaceId: 'hmi-navigation',
+    name: 'HMI 导航中（部件组装·3D）',
+    description:
+      '导航中 3D：导航卡 / 路线条 / 时速表 / 状态栏 / 按钮组 / 缩放 / 进度条 / 车控栏全部由拆解部件 + 活文字 + 热区拼出；不点名覆盖物，地图层由渲染层按变体自铺。',
+    request: '导航中：时速 45，268 米后进入世纪大道西辅路，剩余 8 公里 19 分钟，状态栏时钟 10:21',
+    expectArchetype: 'navigation',
+    script: [
+      'SCREEN 3d navigation',
+      'SPEED 45',
+      'NAV 268米后 进入 世纪大道西辅路',
+      'ROUTE 8 19',
+      'STATUS 10:21',
+    ].join('\n'),
+  },
+  {
+    file: '41_hmi-navigation-2d.json',
+    surfaceId: 'hmi-navigation-2d',
+    name: 'HMI 导航中（部件组装·2D）',
+    description:
+      '同一份需求的 2D 变体：部件、活文字与热区的签名和 3D 版一致（热区 20 个），不点名覆盖物，地图层由渲染层自铺 7 个 2D 覆盖物（含停车场 / 万达广场 / 山河花园三张徽章）。',
+    request: '2D 平面 导航中：时速 45，268 米后进入世纪大道西辅路，剩余 8 公里 19 分钟，状态栏时钟 10:21',
+    expectArchetype: 'navigation',
+    script: [
+      'SCREEN 2d navigation',
+      'SPEED 45',
+      'NAV 268米后 进入 世纪大道西辅路',
+      'ROUTE 8 19',
+      'STATUS 10:21',
+    ].join('\n'),
+  },
   {
     file: '42_hmi-cockpit-assets.json',
     surfaceId: 'hmi-cockpit-assets',

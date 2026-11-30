@@ -615,6 +615,73 @@ pre {
   box-shadow: 0 0 8px rgba(17, 221, 172, 0.8);
 }
 
+/* --- 子界面预取角标 + 返回主界面（预取是后台的事，角标只报进度，不挡点按） --- */
+
+.prefetch-chip {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  transform: translateY(34px);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: #cfd3da;
+  background: rgba(17, 19, 24, 0.7);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: default;
+}
+
+/* 有失败的那几张时可点：点一次只重取失败的，仍然顺序执行 */
+.prefetch-chip:not(:disabled) {
+  cursor: pointer;
+  border-color: rgba(255, 180, 171, 0.55);
+}
+
+.prefetch-chip:not(:disabled):hover {
+  background: rgba(38, 43, 54, 0.92);
+}
+
+.prefetch-chip.busy {
+  color: #ffd79a;
+}
+
+.prefetch-chip.done {
+  color: #b7f5d8;
+}
+
+.prefetch-chip.fail {
+  color: #ffb4ab;
+}
+
+/* 被整场忽略的通用场景单独占一行，压在预取角标下面，别互相盖住。 */
+.ignored-chip {
+  transform: translateY(72px);
+  max-width: 52vw;
+  cursor: default;
+}
+
+.back-chip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 31;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #e8eaed;
+  background: rgba(17, 19, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.back-chip:hover {
+  background: rgba(38, 43, 54, 0.92);
+}
+
 @media (max-width: 760px) {
   .app {
     grid-template-columns: 1fr;
@@ -659,4 +726,27 @@ pre {
   .generate {
     width: 100%;
   }
+}
+
+/* -------------------- ?preview=1：控制台「屏幕」里的车机画面 -------------------- */
+/* 控制台把 iframe 直接指向预览页，画面本身就是 1920×1200 等比缩放的那张车机屏。 */
+.hmi-preview-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080d16;
+}
+.hmi-preview-note {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: #8fa6c6;
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  background: #080d16;
 }

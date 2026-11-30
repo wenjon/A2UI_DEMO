@@ -42,6 +42,20 @@ function kindRank(entry: HmiAssetEntry): number {
 
 /* ---------------------------------------------------------------- screen */
 
+/**
+ * 局部按钮的预生成子界面清单（`demo/server/hmi-children.ts` 产出）。
+ * 端上照着这份清单在后台逐张预取：`key` 决定子界面 id（`<主>#<key>`），
+ * `hotspots` / `actions` 决定点哪个按钮切到它，`script` 是服务端编译用的块脚本。
+ */
+const childSceneSchema = z.object({
+  key: z.string(),
+  label: z.string(),
+  actions: z.array(z.string()),
+  hotspots: z.array(z.string()),
+  prompt: z.string(),
+  script: z.string(),
+});
+
 const hmiScreenApi = {
   name: 'HmiScreen',
   schema: z.object({
@@ -53,6 +67,7 @@ const hmiScreenApi = {
     /** 服务端部件级组装的元数据，端上不用，但要能被 schema 接受。 */
     slots: z.array(z.string()).optional(),
     assembly: z.enum(['composed', 'panel']).optional(),
+    childScenes: z.array(childSceneSchema).optional(),
   }),
 } satisfies ComponentApi;
 
@@ -484,7 +499,7 @@ const HmiHotspot = createComponentImplementation(hotspotApi, ({props}) => {
       {entry && <img className="hmi-plate" src={entry.src} alt={entry.name} />}
       {label && (
         <span
-          className="hmi-hotspot-label"
+          className={`hmi-hotspot-label${variant === '2d' ? ' hmi-hotspot-label--2d' : ''}`}
           style={{fontSize: 20, fontFamily: CN_FONT}}
         >
           {label}

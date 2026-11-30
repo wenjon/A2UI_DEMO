@@ -1037,6 +1037,56 @@ function renderHmiBar() {
   renderHmiModel(info);
 }
 
+// ---------------------------------------------------------------- 车机真画面预览
+// 以前这里画一排「槽位」虚线框（slot 名字 + 中文名），看着像没做出来的示意稿。
+// 现在把同一份消息交给 demo 工程自己的渲染层：iframe 里是 Vite 5173 上的 HMI 画面
+// （同一套 Hmi* 组件、同一份素材注册表、同样的 1920×1200 等比缩放），消息经 postMessage 送进去。
+var HMI_PREVIEW_BASE = 'http://127.0.0.1:5173/';
+var HMI_PREVIEW_ORIGIN = 'http://127.0.0.1:5173';
+
+// 预览页由 Vite（5173）伺服，但 iframe 用同源 srcdoc 装载：5173 与 8787 是跨域，
+// cross-origin iframe 读不到 DOM 也没法互传消息。srcdoc 的 origin 就是本控制台，
+// 画面照样从 5173 取。<base> 让相对路径指向 Vite，标记让 main.tsx 走预览分支。
+var HMI_PREVIEW_HTML = [
+  '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" />',
+  '<meta name="viewport" content="width=device-width, initial-scale=1" />',
+  '<title>车机画面预览</title><base href="' + HMI_PREVIEW_BASE + '" />',
+  '<style>html,body{margin:0;height:100%;background:#080d16;overflow:hidden}',
+  '#hmi-preview-wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#8fa6c6;',
+  'font:13px/1.7 system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif}</style></head><body>',
+  '<div id="root"></div>',
+  '<div id="hmi-preview-wait">正在渲染车机画面…</div>',
+  '<script type="module">import RefreshRuntime from "' + HMI_PREVIEW_BASE + '@react-refresh";',
+  'RefreshRuntime.injectIntoGlobalHook(window);',
+  'window.$RefreshReg$ = function () {};',
+  'window.$RefreshSig$ = function () { return function (type) { return type; }; };',
+  'window.__vite_plugin_react_preamble_installed__ = true;',
+  'window.__A2UI_PREVIEW_MODE__ = true;</script>',
+  '<script type="module" src="' + HMI_PREVIEW_BASE + 'src/main.tsx"></script>',
+  '</body></html>'
+].join('');
+
+function hmiPreviewMessages() {
+  var messages = state.messages;
+  if (!Array.isArray(messages) || !messages.length) return null;
+  try {
+    return JSON.parse(JSON.stringify(messages));
+  } catch (err) {
+    return null;
+  }
+}
+
+function postToPreviewFrame(messages) {
+  if (!messages) return;
+  var frame = ui.hmiPreviewFrame;
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage({kind: 'hmi-preview', messages: messages}, window.location.origin);
+  } catch (err) {
+    // 预览框还没加载完：它的 load 事件里会再送一次。
+  }
+}
+
 function renderHmiPreview() {
   var info = hmiInfo();
   clearNode(ui.surface);
@@ -1049,15 +1099,18 @@ function renderHmiPreview() {
   }
   wrap.appendChild(top);
 
-  var grid = make('div', 'hmi-grid');
-  var cells = info.slots.length ? info.slots : ['screen'];
-  cells.forEach(function (slot) {
-    var cell = make('div', 'hmi-cell');
-    cell.appendChild(make('b', null, slot));
-    cell.appendChild(make('span', null, HMI_SLOT_NAMES[slot] || '槽位'));
-    grid.appendChild(cell);
+  var frame = make('iframe');
+  frame.className = 'hmi-shot-frame';
+  frame.title = '车机画面（同一套 Hmi* 组件渲染）';
+  frame.srcdoc = HMI_PREVIEW_HTML;
+  frame.addEventListener('load', function () {
+    // iframe 里先开工再收消息：load 之后先送一次当下的消息，之后增量只走 sendHmiPreview。
+    postToPreviewFrame(hmiPreviewMessages());
   });
-  wrap.appendChild(grid);
+  ui.hmiPreviewFrame = frame;
+  ui.hmiPreviewReady = false;
+  ui.hmiPreviewPending = false;
+  wrap.appendChild(frame);
 
   var simLine = simSummaryText(info);
   if (simLine) {
@@ -1069,16 +1122,61 @@ function renderHmiPreview() {
 
   var foot = make('div', 'hmi-foot');
   foot.appendChild(document.createTextNode(
-    '横屏预览框（不渲染 HMI 素材）。真实画面：App 的 HmiViewerActivity（WebView）。推送走同一条 SSE。'
+    '上面就是车机画面本身（' + info.variant.toUpperCase() + ' 视角、' + info.components + ' 个组件），与控制台下方的消息一一对应。'
   ));
+  if (!info.components) {
+    foot.appendChild(document.createElement('br'));
+    foot.appendChild(document.createTextNode('这份场景没有可渲染的组件。'));
+  }
   if (info.mapAssets.length) {
     foot.appendChild(document.createElement('br'));
     foot.appendChild(document.createTextNode('地图素材：'));
     foot.appendChild(make('code', null, info.mapAssets.join(' / ')));
   }
+  foot.appendChild(document.createElement('br'));
+  foot.appendChild(document.createTextNode('iframe 由 demo 工程（Vite 5173）渲染；车机上同一份画面由 App 的 HmiViewerActivity（WebView）显示，推送走同一条 SSE。'));
   wrap.appendChild(foot);
   ui.surface.appendChild(wrap);
 }
+
+// 编辑器改消息 / 生成完 / 推送前都调这里：消息变了就把预览框里的画面同步换掉，
+// 不再整块重画 iframe（不然每敲一个键都要重新加载 5173 的模块）。
+function sendHmiPreview(force) {
+  if (state.surfaceKind !== 'hmi') return;
+  if (!ui.hmiPreviewFrame) return;
+  var messages = hmiPreviewMessages();
+  if (!messages) return;
+  if (!ui.hmiPreviewReady) {
+    ui.hmiPreviewPending = true;
+    return;
+  }
+  var signature = JSON.stringify(messages);
+  if (!force && signature === ui.hmiPreviewSignature) return;
+  ui.hmiPreviewSignature = signature;
+  postToPreviewFrame(messages);
+}
+
+function isHmiPreviewReady(node) {
+  return ui.hmiPreviewReady && ui.hmiPreviewFrame === node;
+};
+
+function markHmiPreviewReady() {
+  ui.hmiPreviewReady = true;
+  if (ui.hmiPreviewPending) sendHmiPreview(true);
+}
+
+window.addEventListener('message', function (event) {
+  // srcdoc 的 origin 就是本控制台（8787）；5173 只是它加载组件代码的地方。
+  if (!event || event.origin !== window.location.origin) return;
+  var data = event.data || {};
+  if (data.kind === 'hmi-preview-ready') {
+    // 预览页的 React 挂上了、监听也装了：这时才送消息，之前送的会被丢掉。
+    ui.hmiPreviewReady = true;
+    ui.hmiPreviewPending = false;
+    postToPreviewFrame(hmiPreviewMessages());
+  }
+});
+
 
 var DEMO_MESSAGES = [
   {

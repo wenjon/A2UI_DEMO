@@ -1,4 +1,4 @@
-import {hmiAsset, hmiAssetsOfGroup, type HmiVariant} from './hmi-registry.ts';
+import {hmiAsset, hmiAssetsOfGroup, MAP_VARIANT_SUBSTITUTE, type HmiVariant} from './hmi-registry.ts';
 
 /**
  * Screen archetypes.
@@ -19,10 +19,16 @@ export type SlotName =
   | 'progress'
   | 'dash'
   | 'map'
+  | 'player'
+  | 'stage'
+  | 'rest'
   | 'hud';
 
 export const SLOT_ORDER: SlotName[] = [
   'map',
+  'player',
+  'stage',
+  'rest',
   'hud',
   'nav',
   'route',
@@ -67,6 +73,18 @@ export const SLOT_ALIASES: Record<string, SlotName> = {
   card: 'hud',
   卡片: 'hud',
   自由区: 'hud',
+  player: 'player',
+  musicplayer: 'player',
+  stage: 'stage',
+  game: 'stage',
+  游戏: 'stage',
+  游戏画面: 'stage',
+  rest: 'rest',
+  小憩: 'rest',
+  休息: 'rest',
+  小憩画面: 'rest',
+  播放器: 'player',
+  音乐页: 'player',
   map: 'map',
   地图: 'map',
 };
@@ -135,6 +153,15 @@ export function mapOverlayKeys(variant: HmiVariant): string[] {
     .map(asset => asset.key);
 }
 
+/** 原型写死的覆盖物是 3D 那套；按变体换成同一原稿里的对应素材，没有同名素材就用注册表的变体替身。 */
+export function mapOverlayKey(key: string, variant: HmiVariant): string {
+  const base = key.replace(/-(2|3)d$/, '');
+  const exact = `${base}-${variant}`;
+  if (hmiAsset(exact)) return exact;
+  const substitute = MAP_VARIANT_SUBSTITUTE[variant]?.[base];
+  return substitute && hmiAsset(substitute) ? substitute : key;
+}
+
 export function statusIconKeys(): string[] {
   return hmiAssetsOfGroup('status-icons')
     .filter(asset => asset.kind === 'icon')
@@ -184,6 +211,31 @@ export const ARCHETYPES: Record<string, Archetype> = {
       media: {title: '夜航', artist: '港口电台 · FM 92.1', volume: 42, position: '2:14 / 4:38'},
     }),
   },
+  music: {
+    key: 'music',
+    name: '音乐播放',
+    /**
+     * 播放器是独立的一屏：`player` 槽先铺满整屏底板，把导航地图盖住，
+     * 上面再放封面 / 曲目 / 进度 / 播放控制 / 播放列表；状态栏和车控栏照常在最上层。
+     */
+    slots: ['player', 'status', 'dash'],
+    mapAssets: [],
+    data: () => ({
+      ...DEFAULT_DATA(),
+      media: {
+        title: '夜航',
+        artist: '港口电台 · FM 92.1',
+        album: '《夜航》· 城市电台合辑',
+        position: '2:14 / 4:38',
+        volume: 42,
+        playlist: [
+          {title: '夜航', artist: '港口电台', duration: '4:38'},
+          {title: '城市灯火', artist: '陈屿', duration: '3:52'},
+          {title: '晚风情报', artist: '林间四重奏', duration: '5:21'},
+        ],
+      },
+    }),
+  },
   climate: {
     key: 'climate',
     name: '空调',
@@ -192,6 +244,53 @@ export const ARCHETYPES: Record<string, Archetype> = {
     data: () => ({
       ...DEFAULT_DATA(),
       climate: {driver: '22°', passenger: '24°', fan: '2 档', mode: '内循环'},
+    }),
+  },
+  game: {
+    key: 'game',
+    name: '游戏',
+    slots: ['stage', 'status', 'hud', 'dash'],
+    mapAssets: [],
+    data: () => ({
+      ...DEFAULT_DATA(),
+      game: {title: '赛道狂飙', score: 0, best: 12800, paused: false, hint: '轻点屏幕开始 · 左右转向躲避障碍'},
+    }),
+  },
+  rest: {
+    key: 'rest',
+    name: '小憩',
+    slots: ['rest', 'status', 'hud', 'dash'],
+    mapAssets: [],
+    data: () => ({
+      ...DEFAULT_DATA(),
+      climate: {driver: '24°', passenger: '24°', fan: '1 档', mode: '内循环'},
+      rest: {
+        countdown: '30:00',
+        minutes: 30,
+        wake: '14:30',
+        seat: '120°',
+        note: '车窗已关闭 · 空调保持 24° · 门锁已上锁',
+      },
+    }),
+  },
+  cluster: {
+    key: 'cluster',
+    name: '仪表',
+    slots: ['stage', 'status', 'gauge', 'hud', 'dash'],
+    mapAssets: [],
+    data: () => ({
+      ...DEFAULT_DATA(),
+      cluster: {gear: 'D', range: '420 公里', trip: '126.4 公里'},
+    }),
+  },
+  adas: {
+    key: 'adas',
+    name: '辅助驾驶',
+    slots: ['map', 'status', 'nav', 'gauge', 'hud', 'dash'],
+    mapAssets: ['location-halo-3d'],
+    data: () => ({
+      ...DEFAULT_DATA(),
+      adas: {mode: 'ACC', active: true, distance: '2 格', lane: true},
     }),
   },
   arrival: {
@@ -217,16 +316,37 @@ const ARCHETYPE_ALIASES: Record<string, string> = {
   停车场: 'parking',
   parking: 'parking',
   媒体: 'media',
-  音乐: 'media',
   收音机: 'media',
   歌: 'media',
   media: 'media',
-  music: 'media',
+  音乐: 'music',
+  听音乐: 'music',
+  听歌: 'music',
+  歌单: 'music',
+  播放器: 'music',
+  音乐播放: 'music',
+  musicplayer: 'music',
   空调: 'climate',
   温度: 'climate',
   除霜: 'climate',
   climate: 'climate',
   hvac: 'climate',
+  游戏: 'game',
+  打游戏: 'game',
+  game: 'game',
+  小憩: 'rest',
+  休息: 'rest',
+  眯一会: 'rest',
+  rest: 'rest',
+  仪表: 'cluster',
+  仪表盘: 'cluster',
+  仪表屏: 'cluster',
+  cluster: 'cluster',
+  辅助驾驶: 'adas',
+  自适应巡航: 'adas',
+  跟车: 'adas',
+  acc: 'adas',
+  adas: 'adas',
   到达: 'arrival',
   终点: 'arrival',
   即将到达: 'arrival',
@@ -234,10 +354,17 @@ const ARCHETYPE_ALIASES: Record<string, string> = {
 };
 
 const ARCHETYPE_HINTS: {re: RegExp; key: string}[] = [
+  // 小憩 / 游戏是整屏场景，先于「停车 / 音乐」匹配（“停车休息”要落到小憩）。
+  {re: /小憩|休息|眯一会|睡一觉|睡一会/, key: 'rest'},
+  {re: /游戏|打游戏|玩一局|赛车|跑酷|game/i, key: 'game'},
+  {re: /到达|终点|抵达|快到了|靠右停车|arrival/i, key: 'arrival'},
   {re: /停车|车位|parking/i, key: 'parking'},
-  {re: /音乐|歌|媒体|电台|收音机|music|radio|播放/i, key: 'media'},
+  // 「听音乐 / 播放器」是整屏播放器，不是地图上的媒体卡：先于 media 匹配。
+  {re: /音乐|播放器|音乐播放|放首歌|music|player/i, key: 'music'},
+  {re: /音乐|歌|媒体|电台|收音机|radio|播放/i, key: 'media'},
   {re: /空调|温度|除霜|风扇|加热|climate|hvac/i, key: 'climate'},
-  {re: /到达|终点|抵达|arrival|靠右停车/i, key: 'arrival'},
+  {re: /仪表盘|仪表屏|仪表|cluster/i, key: 'cluster'},
+  {re: /辅助驾驶|自适应巡航|车道保持|跟车|acc|adas/i, key: 'adas'},
 ];
 
 /** 原型自带的 HUD 卡片内容：模型没写 CARD 时，HUD 卡也不至于空着。 */
@@ -255,6 +382,22 @@ export function archetypeCards(key: string, data: Record<string, unknown>): {tit
   if (key === 'climate') {
     const climate = pick('climate');
     return [{title: '座舱空调', body: `主驾 ${text(climate.driver) || '22°'} · 副驾 ${text(climate.passenger) || '24°'} · 风量 ${text(climate.fan) || '2 档'}`, group: 'hud'}];
+  }
+  if (key === 'game') {
+    const game = pick('game');
+    return [{title: text(game.title) || '本局目标', body: `得分 ${text(game.score) || '0'} · 最高 ${text(game.best) || '12800'}`, group: 'hud'}];
+  }
+  if (key === 'rest') {
+    const rest = pick('rest');
+    return [{title: '小憩中', body: `${text(rest.countdown) || '30:00'} 后唤醒 · 靠背 ${text(rest.seat) || '120°'}`, group: 'hud'}];
+  }
+  if (key === 'cluster') {
+    const cluster = pick('cluster');
+    return [{title: '行程', body: `续航 ${text(cluster.range) || '420 公里'} · 小计 ${text(cluster.trip) || '126.4 公里'} · 挡位 ${text(cluster.gear) || 'D'}`, group: 'hud'}];
+  }
+  if (key === 'adas') {
+    const adas = pick('adas');
+    return [{title: `${text(adas.mode) || 'ACC'} 已激活`, body: `跟车 ${text(adas.distance) || '2 格'} · 车道保持 ${adas.lane === false ? '关闭' : '开启'}`, group: 'hud'}];
   }
   if (key === 'arrival') {
     const arrival = pick('arrival');

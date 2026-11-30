@@ -10,12 +10,14 @@ import {
 import {
   ARCHETYPES,
   archetypeFromRequest,
+  mapOverlayKey,
   mapOverlayKeys,
   resolveArchetype,
   archetypeCards,
   type SlotName,
   SLOT_ALIASES,
 } from './hmi-archetypes.ts';
+import {childScenesOf} from './hmi-children.ts';
 import {
   archetypeSlots,
   composeScreenSlots,
@@ -397,7 +399,8 @@ export function compileHmiBlocks(
       const {amount, unit} = splitAmount(raw);
       if (amount) {
         nav.distance = unit ? `${amount} ${unit}` : amount;
-      }      const rest = args.slice(1);
+      }
+      const rest = args.slice(1);
       if (args[0] && /[\u4e00-\u9fa5]/.test(args[0]) && !/\d/.test(args[0])) {
         // "NAV 进入 世纪大道" style: action word first.
         nav.label = args[0];
@@ -486,8 +489,9 @@ export function compileHmiBlocks(
 
     if (kind === 'MAP') {
       const resolved = resolveAssetKey(args[0] ?? '', variant);
+      if (resolved.warning) warnings.push(resolved.warning);
       if (!resolved.key) {
-        warnings.push(resolved.warning ?? 'MAP 缺少素材名');
+        warnings.push(`MAP“${args[0] ?? ''}”没有可画的素材`);
         continue;
       }
       const entry = hmiAsset(resolved.key)!;
@@ -615,6 +619,26 @@ export function compileHmiBlocks(
   Object.assign(data, archetype.data());
   if (Object.keys(climate).length) data.climate = {...((data.climate as Record<string, unknown>) ?? {}), ...climate};
   if (Object.keys(media).length) data.media = {...((data.media as Record<string, unknown>) ?? {}), ...media};
+  // 「我要听音乐」这类请求里，MEDIA 块常常只写成一个泛化的词（音乐 / 播放器 / 歌）。
+  // 播放器屏幕上把它当曲目会很假：这次请求没点名，就按「随机选一首当前热歌」把整张歌单一起换掉。
+  if (archetypeKey === 'music') {
+    const merged = data.media as Record<string, unknown>;
+    const seeded = (archetype.data().media ?? {}) as Record<string, unknown>;
+    const generic = /^(音乐|听音乐|听歌|歌|歌单|播放器|播放|音乐播放)?$/.test(String(merged.title ?? '').trim());
+    if (generic) {
+      const picks = seeded.playlist as Record<string, unknown>[] | undefined;
+      const pick = picks?.length ? picks[Math.floor(Math.random() * picks.length)] : undefined;
+      Object.assign(merged, {
+        title: pick?.title ?? seeded.title,
+        artist: pick?.artist ?? seeded.artist,
+        album: seeded.album,
+        duration: pick?.duration ?? seeded.duration,
+        position: `0:00 / ${pick?.duration ?? seeded.duration}`,
+        playlist: seeded.playlist,
+        playlistId: pick ? picks?.indexOf(pick) : -1,
+      });
+    }
+  }
   if (cards.length) data.cards = cards;
   else {
     const seeded = archetypeCards(archetypeKey, data);
@@ -643,6 +667,18 @@ export function compileHmiBlocks(
   needSlot('nav', navWritten, '导航卡');
   needSlot('route', routeWritten, '路线条');
   needSlot('hud', cards.length > 0, '卡片');
+
+  // 整屏播放器（music）的窗口被 player 槽占满了。把 HUD 卡叠上去只会糊在封面/歌单上，
+  // 所以卡片改走「播放列表」：模拟车况的卡在这里就是一屏右边的歌单，而不是压在主内容上的方块。
+  if (archetypeKey === 'music' && activeSlots.includes('hud')) {
+    activeSlots.splice(activeSlots.indexOf('hud'), 1);
+    const playlist = (data.media as Record<string, unknown> | undefined)?.playlist;
+    const rows = Array.isArray(playlist) ? (playlist as Record<string, unknown>[]).length : 0;
+    const shown = Math.max(rows, 3);
+    if (cards.length) {
+      warnings.push(`播放器整屏被 ${shown} 行歌单占满，${cards.length} 张卡片没有地方放：已改成歌单条目（内容见 /cards）`);
+    }
+  }
 
   const composeContext: ComposeContext = {
     variant,
@@ -770,16 +806,21 @@ export function compileHmiBlocks(
     variant,
     children: [...chromeIds, ...extraIds],
   };
+  // 局部按钮的子界面清单：主界面先出，端上照着这份清单在后台预取（建 surface 但不显示）。
+  // 放组件上而不是 dataModel 里：它和 slots / mapAssets 一样是「服务端组装元数据」，不是绑定数据。
+  const childScenes = childScenesOf(components, {variant, data});
+  if (childScenes.length) root.childScenes = childScenes;
   if (movedAssets.size) root.hiddenAssets = [...movedAssets];
   if (!bare) {
     root.slots = activeSlots;
     root.assembly = mode;
   }
   // 按需覆盖物：模型点名要看的 POI/图层优先；否则用原型自带的覆盖物；都没有就照旧画全部。
+  // 两条都过一遍变体解析：原型写死的是 3D 素材名，2D 画面要换回 2D 原稿里对应的那份。
   const requestedOverlays = explicitMapAssets.length
-    ? [...new Set(explicitMapAssets)]
+    ? [...new Set(explicitMapAssets.map(key => mapOverlayKey(key, variant)))]
     : archetype.mapAssets.length
-      ? [...archetype.mapAssets]
+      ? [...new Set(archetype.mapAssets.map(key => mapOverlayKey(key, variant)))]
       : null;
   if (requestedOverlays) {
     const budget = mapOverlayBudget();

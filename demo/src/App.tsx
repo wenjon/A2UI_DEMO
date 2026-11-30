@@ -7,7 +7,7 @@ import {
   type SurfaceModel,
 } from '@a2ui/web_core/v0_9';
 import {renderMarkdown} from '@a2ui/markdown-it';
-import {hmiCatalog} from './hmi/hmi-catalog';
+import {hmiCatalog, HMI_CATALOG_ID} from './hmi/hmi-catalog';
 import {HMI_FIT} from './hmi/asset-registry';
 
 type ExampleMeta = {file: string; name: string; description: string};
@@ -98,6 +98,77 @@ function usesFlatMap(messages: unknown): boolean {
   } catch {
     return false;
   }
+}
+
+/* ------------------------------------------------------------------ 子界面预取 */
+
+/** 服务端 `root.childScenes` 的一条（见 demo/server/hmi-children.ts）。 */
+type ChildSceneMeta = {
+  key: string;
+  label: string;
+  actions: string[];
+  hotspots: string[];
+  prompt: string;
+  script: string;
+};
+
+type ChildScene = ChildSceneMeta & {surfaceId: string};
+
+/** 一张已经建好的屏：它是谁的子界面、深度多少（1 = 主界面的直接子界面，2 = 子界面里的卡片详情）。 */
+type SceneNode = {surfaceId: string; key: string; label: string; parent: string | null; depth: number};
+
+/** 预取进度：计划总数、已建好、失败（失败会显示在角标上并可点重试）。 */
+type PrefetchStats = {total: number; done: number; failed: number};
+
+/** 从 surface 的 root 上读子界面清单（只读 key/label/prompt… 这类元数据，id 由调用方派生）。 */
+function childSceneMetas(
+  surface: SurfaceModel<ReactCatalogComponent> | undefined,
+): ChildSceneMeta[] {
+  if (!surface) return [];
+  const raw = surface.componentsModel.get('root')?.properties?.childScenes;
+  if (!Array.isArray(raw)) return [];
+  return (raw as ChildSceneMeta[]).filter(
+    item => item && typeof item.key === 'string' && typeof item.prompt === 'string',
+  );
+}
+
+/** 子界面清单里的一条 → 一个带 id 的子界面；id 一律是「父屏 id + # + key」。 */
+function withSurfaceId(parentId: string, meta: ChildSceneMeta): ChildScene {
+  return {...meta, surfaceId: `${parentId}#${meta.key}`};
+}
+
+/** 父 surfaceId 由子界面 id 掉最后一段得到（`a#b#c` 的父是 `a#b`，`a#b` 的父是 `a`）。 */
+function parentOf(surfaceId: string): string | null {
+  const cut = surfaceId.lastIndexOf('#');
+  return cut > 0 ? surfaceId.slice(0, cut) : null;
+}
+
+/** 一个热区事件配不配得上某条子界面：先按触发热区 id，再按动作名。 */
+function matchScene(
+  list: ChildScene[],
+  hotspotId: string | undefined,
+  actionName: string,
+): ChildScene | undefined {
+  const byHotspot = hotspotId ? list.find(item => item.hotspots.includes(hotspotId)) : undefined;
+  return byHotspot ?? list.find(item => item.actions.includes(actionName));
+}
+
+/**
+ * 子界面消息里的 surfaceId 换成子界面自己的 id。
+ * 控制台的 `GET /api/hmi/scene` 不会传 `--surface`（那是只读目录里的后台代码），
+ * 返回的 3 条消息沿用默认 `hmi`，不改写就会把主界面顶掉。
+ */
+function renameSurfaceId(payload: unknown, surfaceId: string): unknown {
+  const rename = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(rename);
+    if (!value || typeof value !== 'object') return value;
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+      out[key] = key === 'surfaceId' ? surfaceId : rename(item);
+    }
+    return out;
+  };
+  return rename(payload);
 }
 
 /* ------------------------------------------------------------------ 动作状态机 */
@@ -269,7 +340,33 @@ export function App() {
     }
   }, [prompt]);
 
-  const processorRef = useRef<MessageProcessor<ReactCatalogComponent> | null>(null);
+  /** 主界面 + 它的一级子界面；action 回调只建一次，读 ref 才拿到最新的那份。 */
+  const navRef = useRef<{main: string | null; children: ChildScene[]}>({main: null, children: []});
+  /** 每张已建好的屏自己的清单（按它自己的 surfaceId 存）；点按钮时先查当前这一层。 */
+  const screensRef = useRef<Map<string, ChildScene[]>>(new Map());
+  /** 已建好的屏：id → key / 父屏 / 深度，返回与角标文案要用。 */
+  const nodesRef = useRef<Map<string, SceneNode>>(new Map());
+  /** 已经建好 surface 的屏；没建好就点了，等它那一条预取完成再切。 */
+  const readyRef = useRef<Set<string>>(new Set());
+  const pendingRef = useRef<Map<string, Promise<unknown>>>(new Map());
+  /** 上次没取回来的那几张（角标点「重试」时按这个表再取一遍）。 */
+  const failuresRef = useRef<Map<string, ChildScene>>(new Map());
+  /** 已经开过工的那场戏的签名 + 代号；新场戏才换号，旧的在飞请求按代号丢弃。 */
+  const prefetchRef = useRef<{signature: string; token: number}>({signature: '', token: 0});
+  /** 正在显示的那一屏与返回历史（`goBack` 逐级回、不是直接跳主界面）。 */
+  const activeRef = useRef<string | null>(null);
+  const historyRef = useRef<string[]>([]);
+  /** 下面这几个定义在 processor 之后（要用 processor / 控制台地址），先留话机给 action 回调用。 */
+  const startPrefetchRef = useRef<(surfaceId: string) => void>(() => {});
+  const showRef = useRef<(surfaceId: string) => void>(() => {});
+  const goBackRef = useRef<() => void>(() => {});
+  const ensureSceneRef = useRef<(parentId: string, meta: ChildSceneMeta) => Promise<string | null>>(
+    async () => null,
+  );
+  const [mainId, setMainId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeDepth, setActiveDepth] = useState(0);
+  const [prefetchStats, setPrefetchStats] = useState<PrefetchStats>({total: 0, done: 0, failed: 0});
 
   const processor = useMemo(
     () => {
@@ -279,10 +376,56 @@ export function App() {
           setActions(prev => [JSON.stringify(action, null, 2), ...prev].slice(0, 8));
           // 车机全屏模式没有诊断面板，打到控制台方便 DevTools / adb logcat 观察
           console.log('[a2ui action]', action.name, action.sourceComponentId ?? '');
-          applyHmiAction(processorRef.current, action);
+          // 先看这个按钮是不是「会打开另一个界面」：是就直接把已经预生成的画面切过去，
+          // 不再等生成（子界面是主界面出来后由 startPrefetch 在后台逐张取回来的）。
+          // 先查**当前这一屏**自己的清单（子界面里的卡片详情就在这一层），再退回主界面的一级清单（同级切换）。
+          const nav = navRef.current;
+          const active = activeRef.current;
+          const own = active ? screensRef.current.get(active) ?? [] : [];
+          const child =
+            matchScene(own, action.sourceComponentId, action.name) ??
+            matchScene(nav.children, action.sourceComponentId, action.name);
+          if (child) {
+            const go = () => {
+              // 等预取等到的是「失败」或「已经换场次、这张屏被删掉了」：不切，留在当前画面。
+              if (!processor.model.surfacesMap.has(child.surfaceId)) {
+                console.warn('[a2ui action]', action.name, '→ 子界面', child.key, '没建成，留在当前界面');
+                return;
+              }
+              showRef.current(child.surfaceId);
+              console.log('[a2ui action]', action.name, '→ 切到预生成的子界面', child.key, child.surfaceId);
+            };
+            if (readyRef.current.has(child.surfaceId)) {
+              go();
+              return;
+            }
+            // 还没预取完就点了：等这一条预取完成再切（而不是什么都不发生）。
+            const pending = pendingRef.current.get(child.surfaceId);
+            if (pending) {
+              console.log('[a2ui action]', action.name, '→ 子界面还在后台生成，等它就绪再切', child.key);
+              void pending.then(go);
+              return;
+            }
+            // 上次失败了 / 这条没排进预取队列：现场补取一次，等它。
+            console.warn('[a2ui action]', action.name, '→ 子界面', child.key, '没预取任务，现场补取');
+            const parentId = parentOf(child.surfaceId) ?? nav.main;
+            void ensureSceneRef.current(parentId ?? child.surfaceId, child).then(id => {
+              if (id) {
+                showRef.current(id);
+                console.log('[a2ui action]', action.name, '→ 补取成功，切到子界面', child.key, id);
+              }
+            });
+            return;
+          }
+          if (action.name === 'navigate_back') {
+            goBackRef.current();
+            return;
+          }
+          // 必须用派发这条 action 的 instance：StrictMode 下 useMemo 工厂会跑两遍、建出两个 processor，
+          // 闭包里这个才是真正 ingest 推送的那个；换成可变 ref 会拿到另一个空实例，状态机就地失效。
+          applyHmiAction(instance, action);
         },
       );
-      processorRef.current = instance;
       return instance;
     },
     [],
@@ -296,6 +439,41 @@ export function App() {
   }, []);
   const [liveStatus, setLiveStatus] = useState<'connecting' | 'open' | 'closed'>('connecting');
   const [liveError, setLiveError] = useState<string | null>(null);
+  /**
+   * 车机端（`?fit=1` 的 kiosk）只渲染 HMI catalog。控制台/代理把「执行计划卡」这种
+   * 通用（basic）场景推上来时，记下这个 surface 并整场忽略——否则通用卡片会顶掉车机画面，
+   * 看起来就像一张电商页。
+   */
+  const [ignoredScene, setIgnoredScene] = useState<{surfaceId: string; catalogId: string} | null>(null);
+  const ignoredRef = useRef(new Set<string>());
+
+  /**
+   * 认一个新推来的 surface 当主界面：上一代子界面先清掉，清空预取计数与返回历史，
+   * 让 startPrefetch 重新按这份主界面的子界面清单去后台预取。
+   */
+  const adoptMain = useCallback(
+    (surfaceId: string | undefined) => {
+      if (!surfaceId) return;
+      for (const id of Array.from(processor.model.surfacesMap.keys())) {
+        if (id.includes('#') && id !== surfaceId) processor.model.deleteSurface(id);
+      }
+      navRef.current = {main: surfaceId, children: []};
+      screensRef.current = new Map();
+      nodesRef.current = new Map();
+      readyRef.current = new Set();
+      pendingRef.current = new Map();
+      failuresRef.current = new Map();
+      historyRef.current = [];
+      activeRef.current = surfaceId;
+      // 换主界面 = 换场次：旧签名作废，在飞的预取按代号丢弃。
+      prefetchRef.current = {signature: '', token: prefetchRef.current.token + 1};
+      setMainId(surfaceId);
+      setActiveId(surfaceId);
+      setActiveDepth(0);
+      setPrefetchStats({total: 0, done: 0, failed: 0});
+    },
+    [processor],
+  );
 
   /** 把控制台推来的一条 v0.9 消息直接喂给现有 MessageProcessor。 */
   const ingest = useCallback(
@@ -305,26 +483,68 @@ export function App() {
         : payload && typeof payload === 'object' && Array.isArray((payload as {messages?: unknown[]}).messages)
           ? (payload as {messages: unknown[]}).messages
           : [payload];
-      for (const item of list) {
+      const surfaceOf = (item: unknown) =>
+        (item as {createSurface?: {surfaceId?: unknown}} | null)?.createSurface?.surfaceId ??
+        (item as {updateComponents?: {surfaceId?: unknown}} | null)?.updateComponents?.surfaceId ??
+        (item as {updateDataModel?: {surfaceId?: unknown}} | null)?.updateDataModel?.surfaceId;
+      // 车机端只吃 HMI catalog：createSurface 的 catalogId 不是它，就把这整个 surface 的
+      // 后续消息一起丢掉（三条消息分开推，所以按 surfaceId 记住）。桌面预览不受影响。
+      if (HMI_FIT) {
+        for (const item of list) {
+          const created = (item as {createSurface?: {surfaceId?: unknown; catalogId?: unknown}} | null)?.createSurface;
+          const sid = typeof created?.surfaceId === 'string' ? created.surfaceId : null;
+          if (!sid) continue;
+          const catalog = typeof created?.catalogId === 'string' ? created.catalogId : '';
+          if (catalog && catalog !== HMI_CATALOG_ID) {
+            ignoredRef.current.add(sid);
+            setIgnoredScene({surfaceId: sid, catalogId: catalog});
+            console.warn('[a2ui live] 非车机场景（' + catalog + '），整场忽略：', sid);
+          } else if (catalog === HMI_CATALOG_ID) {
+            ignoredRef.current.delete(sid);
+            setIgnoredScene(null);
+          }
+        }
+      }
+      const usable = list.filter(item => {
+        const sid = surfaceOf(item);
+        return !(typeof sid === 'string' && ignoredRef.current.has(sid));
+      });
+      if (usable.length === 0) {
+        setSurfaces(Array.from(processor.model.surfacesMap.values()));
+        return;
+      }
+      for (const item of usable) {
         const created = (item as {createSurface?: {surfaceId?: unknown}} | null)?.createSurface;
-        if (typeof created?.surfaceId === 'string' && processor.model.surfacesMap.has(created.surfaceId)) {
+        const sid = typeof created?.surfaceId === 'string' ? created.surfaceId : null;
+        if (sid && processor.model.surfacesMap.has(sid)) {
           // 控制台重发同一个 surface：先删再建，免得 createSurface 报重复
-          processor.model.deleteSurface(created.surfaceId);
+          processor.model.deleteSurface(sid);
         }
       }
       try {
-        processor.processMessages(payload as Parameters<typeof processor.processMessages>[0]);
-        console.log('[a2ui live] 已应用', list.length, '条消息');
-        setHmiScreen(usesHmiComponents(payload));
-        setFlatMap(usesFlatMap(payload));
+        processor.processMessages(usable as Parameters<typeof processor.processMessages>[0]);
+        console.log('[a2ui live] 已应用', usable.length, '条消息');
+        setHmiScreen(usesHmiComponents(usable));
+        setFlatMap(usesFlatMap(usable));
         setLiveError(null);
+        // 控制台把一场戏拆成 createSurface / updateComponents / updateDataModel 三条推，
+        // 所以「哪条消息在动哪个 surface」都要看：新 surface 才换主界面，同 surface 的后续消息只推版本号，
+        // 让预取 effect 等 root 上的 childScenes 到齐了再开工。
+        const touched = usable
+          .map(surfaceOf)
+          .find(id => typeof id === 'string' && id);
+        if (typeof touched === 'string') {
+          if (touched !== navRef.current.main) adoptMain(touched);
+          // 每条消息都试一次：createSurface 时 root 还没到（清单为空），等 updateComponents 那条到了才真的开工。
+          startPrefetchRef.current(touched);
+        }
       } catch (e) {
         console.error('[a2ui live] 消息处理失败', e);
         setLiveError(messageOf(e));
       }
       setSurfaces(Array.from(processor.model.surfacesMap.values()));
     },
-    [processor],
+    [adoptMain, processor],
   );
 
   // Android WebView 里 EventSource 可用，所以用 SSE，不用 WebSocket。断线 3 秒后重连。
@@ -415,6 +635,246 @@ export function App() {
     void refreshHealth();
   }, [refreshHealth]);
 
+  useEffect(() => {
+    if (!activeId) return;
+    const surface = processor.getSurface(activeId);
+    const root = surface?.componentsModel.get('root');
+    console.log(
+      '[a2ui view] 正在显示',
+      activeId,
+      '| 组件',
+      surface?.componentsModel.size ?? 0,
+      '| 子界面',
+      Array.isArray(root?.properties?.childScenes) ? (root?.properties?.childScenes as unknown[]).length : 0,
+    );
+  }, [activeId, processor]);
+
+  /** 切到某一屏：记进返回历史（同一屏不重复记）；深度决定返回角标的文案。 */
+  const show = useCallback((surfaceId: string) => {
+    const previous = activeRef.current;
+    if (previous && previous !== surfaceId) historyRef.current = [...historyRef.current, previous];
+    activeRef.current = surfaceId;
+    setActiveId(surfaceId);
+    setActiveDepth(nodesRef.current.get(surfaceId)?.depth ?? 0);
+  }, []);
+
+  /** 返回**上一级**：二级回它的一级父界面、一级回主界面；历史空了就回主界面。 */
+  const goBack = useCallback(() => {
+    const stack = historyRef.current;
+    const fallback = navRef.current.main;
+    const target = stack.length ? stack[stack.length - 1] : fallback;
+    historyRef.current = stack.slice(0, -1);
+    if (!target) return;
+    activeRef.current = target;
+    setActiveId(target);
+    setActiveDepth(nodesRef.current.get(target)?.depth ?? 0);
+    console.log('[a2ui action] navigate_back → 回上一级', target);
+  }, []);
+  showRef.current = show;
+  goBackRef.current = goBack;
+
+  /**
+   * 取一张屏：从控制台拿整场、把 surfaceId 改写成它自己的、建成 surface（不显示），
+   * 并记录它自己那一层的清单。返回「只在这一层才出现、还没排进队列」的下级（深度上限两层）。
+   */
+  const fetchScene = useCallback(
+    async (child: ChildScene, token: number): Promise<ChildScene[]> => {
+      const started = performance.now();
+      const url =
+        `${liveConfig.base}/api/hmi/scene?prompt=${encodeURIComponent(child.prompt)}` +
+        `&script=${encodeURIComponent(child.script)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = (await res.json()) as {messages?: unknown[]; error?: string};
+      if (!Array.isArray(payload.messages)) throw new Error(payload.error ?? '返回里没有 messages');
+      // 取回来的途中又推了一场新戏：这一条已经不是当前主界面的子界面了，丢掉。
+      if (prefetchRef.current.token !== token) return [];
+      if (processor.model.surfacesMap.has(child.surfaceId)) {
+        processor.model.deleteSurface(child.surfaceId);
+      }
+      processor.processMessages(
+        renameSurfaceId(payload.messages, child.surfaceId) as Parameters<
+          typeof processor.processMessages
+        >[0],
+      );
+      readyRef.current.add(child.surfaceId);
+      setPrefetchStats(prev => ({...prev, done: prev.done + 1}));
+      console.log(
+        '[a2ui prefetch]',
+        child.key,
+        '就绪',
+        Math.round(performance.now() - started),
+        'ms（已建 surface，不显示）',
+        child.surfaceId,
+      );
+
+      // 这屏自己的清单：指向一级界面的 key 直接复用原来那张（同级切换，不新建），
+      // 只在这一层才出现的 key（卡片详情）才另建一张 —— 这就是「第二层」。
+      const depth = nodesRef.current.get(child.surfaceId)?.depth ?? 1;
+      const level1 = new Map(navRef.current.children.map(item => [item.key, item]));
+      const own = childSceneMetas(processor.getSurface(child.surfaceId)).map(meta => {
+        const sibling = level1.get(meta.key);
+        if (sibling) return sibling;
+        // 自己指自己的按钮（如媒体屏上的 open_media）：切回本屏，不新建。
+        if (meta.key === child.key) return {...meta, surfaceId: child.surfaceId};
+        return withSurfaceId(child.surfaceId, meta);
+      });
+      screensRef.current.set(child.surfaceId, own);
+      const discovered: ChildScene[] = [];
+      for (const entry of own) {
+        if (entry.surfaceId === child.surfaceId || entry.surfaceId === navRef.current.main) continue;
+        if (nodesRef.current.has(entry.surfaceId)) continue;
+        if (depth + 1 > 2) continue;
+        nodesRef.current.set(entry.surfaceId, {
+          surfaceId: entry.surfaceId,
+          key: entry.key,
+          label: entry.label,
+          parent: child.surfaceId,
+          depth: depth + 1,
+        });
+        discovered.push(entry);
+      }
+      return discovered;
+    },
+    [liveConfig.base, processor],
+  );
+
+  /**
+   * 按队列逐张取（并发 1）：一级界面取回来时如果发现「只在这一层才有」的卡片详情，
+   * 就追加进同一个队列接着取——所以总进度会从 5 涨到 15（5 张一级 + 10 张卡片详情）。
+   * 首推与「重试」共用这段，保证重试成功之后二级界面照样会被补上。
+   */
+  const runQueue = useCallback(
+    async (queue: ChildScene[], token: number) => {
+      for (let index = 0; index < queue.length; index++) {
+        if (prefetchRef.current.token !== token) return;
+        const child = queue[index];
+        const task = fetchScene(child, token)
+          .then(discovered => {
+            if (!discovered.length) return;
+            for (const entry of discovered) {
+              queue.push(entry);
+              console.log('[a2ui prefetch] 二级界面', entry.key, entry.surfaceId, '→ 排进预取队列');
+            }
+            setPrefetchStats(prev => ({...prev, total: prev.total + discovered.length}));
+          })
+          .catch(e => {
+            console.warn('[a2ui prefetch]', child.key, '没能预生成：', messageOf(e));
+            failuresRef.current.set(child.surfaceId, child);
+            setPrefetchStats(prev => ({...prev, failed: prev.failed + 1}));
+          });
+        pendingRef.current.set(child.surfaceId, task);
+        await task;
+      }
+    },
+    [fetchScene],
+  );
+
+  /**
+   * 子界面预取：主界面已经渲染出来了，这里才开始一个个去后台取——顺序执行、不并发，
+   * 目的就是「别让子界面的生成把主界面卡住」。取回来的消息直接进 processor（surface 建出来但不显示），
+   * 点按钮时只是切 activeId。
+   *
+   * 为什么是「每条消息调一次」而不是 useEffect：控制台把一场戏拆成 createSurface /
+   * updateComponents / updateDataModel 三条推，useEffect 会因为状态变化反复重跑并把在飞的预取取消掉。
+   * 这里用「场次签名」做幂等：同一场戏（同 surfaceId + 同清单）只开一次工。
+   * 队列是活的：一级界面取回来后会把自己那一层特有的「卡片详情」追加进去（深度最多两层）。
+   */
+  const startPrefetch = useCallback(
+    (surfaceId: string) => {
+      const metas = childSceneMetas(processor.getSurface(surfaceId));
+      if (!metas.length) return;
+      const signature = `${surfaceId}|${metas.map(item => `${item.key}:${item.prompt}`).join('|')}`;
+      if (prefetchRef.current.signature === signature) return;
+      prefetchRef.current = {signature, token: prefetchRef.current.token + 1};
+      const token = prefetchRef.current.token;
+
+      const level1 = metas.map(meta => withSurfaceId(surfaceId, meta));
+      navRef.current = {main: surfaceId, children: level1};
+      screensRef.current = new Map();
+      nodesRef.current = new Map();
+      readyRef.current = new Set();
+      pendingRef.current = new Map();
+      failuresRef.current = new Map();
+      historyRef.current = [];
+      activeRef.current = surfaceId;
+      for (const child of level1) {
+        nodesRef.current.set(child.surfaceId, {
+          surfaceId: child.surfaceId,
+          key: child.key,
+          label: child.label,
+          parent: surfaceId,
+          depth: 1,
+        });
+      }
+      const queue: ChildScene[] = [...level1];
+      setPrefetchStats({total: queue.length, done: 0, failed: 0});
+      console.log(
+        '[a2ui prefetch] 主界面已出，开始预取',
+        level1.length,
+        '个子界面：',
+        level1.map(item => item.key).join('、'),
+      );
+
+      void runQueue(queue, token);
+    },
+    [fetchScene, runQueue],
+  );
+  startPrefetchRef.current = startPrefetch;
+
+  /**
+   * 点到的屏还没就绪（上次失败 / 没排进队列）：现场补取一次并等它。
+   * 补取失败返回 null，调用方落回就地读数 —— 不会出现空白屏。
+   */
+  const ensureScene = useCallback(
+    async (parentId: string, meta: ChildSceneMeta): Promise<string | null> => {
+      const sibling = navRef.current.children.find(item => item.key === meta.key);
+      const target = sibling ?? withSurfaceId(parentId, meta);
+      if (readyRef.current.has(target.surfaceId)) return target.surfaceId;
+      const inflight = pendingRef.current.get(target.surfaceId);
+      if (inflight) {
+        await inflight.catch(() => undefined);
+        return readyRef.current.has(target.surfaceId) ? target.surfaceId : null;
+      }
+      if (!nodesRef.current.has(target.surfaceId)) {
+        nodesRef.current.set(target.surfaceId, {
+          surfaceId: target.surfaceId,
+          key: target.key,
+          label: target.label,
+          parent: parentId,
+          depth: (nodesRef.current.get(parentId)?.depth ?? 1) + 1,
+        });
+        setPrefetchStats(prev => ({...prev, total: prev.total + 1}));
+      }
+      const token = prefetchRef.current.token;
+      console.log('[a2ui prefetch] 现场补取', target.key, target.surfaceId);
+      const task = fetchScene(target, token).catch(e => {
+        console.warn('[a2ui prefetch]', target.key, '现场补取失败：', messageOf(e));
+        failuresRef.current.set(target.surfaceId, target);
+        setPrefetchStats(prev => ({...prev, failed: prev.failed + 1}));
+      });
+      pendingRef.current.set(target.surfaceId, task);
+      await task;
+      return readyRef.current.has(target.surfaceId) ? target.surfaceId : null;
+    },
+    [fetchScene],
+  );
+  ensureSceneRef.current = ensureScene;
+
+  /** 角标上的「重试」：只重取上次失败的那几张，仍然顺序执行。 */
+  const retryFailed = useCallback(() => {
+    const failed = Array.from(failuresRef.current.entries());
+    if (!failed.length) return;
+    failuresRef.current = new Map();
+    setPrefetchStats(prev => ({...prev, failed: prev.failed - failed.length}));
+    console.log('[a2ui prefetch] 重试', failed.length, '张没取回来的子界面');
+    // 重试也走同一条队列：取回来之后它们自己的卡片详情照样会被接着预取。
+    void runQueue(
+      failed.map(([, child]) => child),
+      prefetchRef.current.token,
+    );
+  }, [runQueue]);
+
   const load = useCallback(
     async (file: string) => {
       setError(null);
@@ -432,11 +892,17 @@ export function App() {
         setSurfaces(Array.from(processor.model.surfacesMap.values()));
         setHmiScreen(usesHmiComponents(data.messages));
         setFlatMap(usesFlatMap(data.messages));
+        // 示例里也带子界面清单（gen-example-hmi.ts 生成的那份），一样按它预取。
+        const created = (data.messages as {createSurface?: {surfaceId?: unknown}}[])
+          .map(item => item?.createSurface?.surfaceId)
+          .find(id => typeof id === 'string' && id);
+        adoptMain(typeof created === 'string' ? created : undefined);
+        if (typeof created === 'string') startPrefetchRef.current(created);
       } catch (e) {
         setError(messageOf(e));
       }
     },
-    [clearSurfaces, processor],
+    [adoptMain, clearSurfaces, processor],
   );
 
   const generate = useCallback(async () => {
@@ -468,6 +934,11 @@ export function App() {
       setSurfaces(Array.from(processor.model.surfacesMap.values()));
       setHmiScreen(usesHmiComponents(result.messages));
       setFlatMap(usesFlatMap(result.messages));
+      const created = (result.messages as {createSurface?: {surfaceId?: unknown}}[])
+        .map(item => item?.createSurface?.surfaceId)
+        .find(id => typeof id === 'string' && id);
+      adoptMain(typeof created === 'string' ? created : undefined);
+      if (typeof created === 'string') startPrefetchRef.current(created);
       if (!result.ok) {
         setGenerateError(result.errors.join('\n') || '生成结果没有通过校验，已显示回退界面。');
       }
@@ -477,7 +948,7 @@ export function App() {
     } finally {
       setGenerating(false);
     }
-  }, [clearSurfaces, generating, mode, processor, prompt, refreshHealth]);
+  }, [adoptMain, clearSurfaces, generating, mode, processor, prompt, refreshHealth]);
 
   useEffect(() => {
     let cancelled = false;
@@ -722,7 +1193,39 @@ export function App() {
                     : '等待 A2UI surface…'}
               </div>
             ) : (
-              surfaces.map(surface => <A2uiSurface key={surface.id} surface={surface} />)
+              // 只显示当前这一屏：预取回来的子界面已经建好 surface，但在这儿被挡掉——
+              // 主界面先出，子界面等在后台备着，点按钮时才把 activeId 切过去。
+              (activeId ? surfaces.filter(surface => surface.id === activeId) : surfaces).map(
+                surface => <A2uiSurface key={surface.id} surface={surface} />,
+              )
+            )}
+            {liveConfig.enabled && ignoredScene && (
+              <div
+                className="prefetch-chip fail ignored-chip"
+                title={`这份场景用的是通用 catalog（${ignoredScene.catalogId}），车机端只渲染 HMI catalog，已整场忽略。`}
+              >
+                通用场景已忽略 · 非车机界面
+              </div>
+            )}
+            {liveConfig.enabled && mainId !== null && (
+              <button
+                type="button"
+                className={`prefetch-chip ${prefetchStats.failed ? 'fail' : prefetchStats.done < prefetchStats.total ? 'busy' : 'done'}`}
+                title={Array.from(nodesRef.current.values())
+                  .map(node => `${node.label} → ${node.surfaceId}`)
+                  .join('\n')}
+                disabled={!prefetchStats.failed}
+                onClick={retryFailed}
+              >
+                {prefetchStats.total === 0
+                  ? '无子界面'
+                  : `子界面 ${prefetchStats.done}/${prefetchStats.total} 就绪${prefetchStats.failed ? ` · 失败 ${prefetchStats.failed} · 点此重试` : ''}`}
+              </button>
+            )}
+            {activeId !== null && mainId !== null && activeId !== mainId && (
+              <button className="back-chip" onClick={goBack}>
+                {activeDepth >= 2 ? '← 返回上一级' : '← 返回主界面'}
+              </button>
             )}
             {wide && hmiScreen && showReference && (
               <img className="ref-overlay" src={referenceSrc} alt="Sketch 原稿叠图" />

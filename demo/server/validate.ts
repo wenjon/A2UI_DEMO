@@ -1,5 +1,5 @@
 import {CATALOG_ID, getCatalog, type ComponentSpec} from './catalog.ts';
-import {assetBox, hmiAsset, hmiCatalogId, resolveAssetKey} from './hmi-registry.ts';
+import {assetBox, getHmiRegistry, hmiAsset, hmiCatalogId, resolveAssetKey} from './hmi-registry.ts';
 
 export type ValidationResult = {
   ok: boolean;
@@ -558,4 +558,116 @@ export function toMessages(
       updateComponents: {surfaceId, components},
     },
   ];
+}
+
+export type GeometryOptions = {
+  canvas?: {width: number; height: number};
+  /** 车载最小可点尺寸（设计空间 px，等于 dp）。 */
+  minHotspot?: number;
+  /** 素材描边出血允许贴边，默认 12px。 */
+  tolerance?: number;
+};
+
+export type GeometryResult = {
+  ok: boolean;
+  errors: string[];
+  warnings: string[];
+  checked: number;
+};
+
+type Rect = {x: number; y: number; width: number; height: number; id: string};
+
+const geometryNumber = (value: unknown): number | null =>
+  typeof value === 'number' && Number.isFinite(value) ? value : null;
+
+function textWidthOf(component: Json): number | null {
+  const width = geometryNumber(component.width);
+  if (width !== null) return width;
+  const text = typeof component.text === 'string'
+    ? component.text
+    : component.text && typeof component.text === 'object' && typeof (component.text as Json).literal === 'string'
+      ? (component.text as Json).literal
+      : '';
+  if (!text) return null;
+  const size = geometryNumber(component.size) ?? 24;
+  let units = 0;
+  for (const char of String(text)) units += /[\u3000-\u9fff\uff00-\uffef]/.test(char) ? 1 : 0.55;
+  return Math.round(units * size);
+}
+
+/**
+ * 第三道闸：几何。只查「画出来会不会明显不对」——越界、热区过小、文本溢出、热区互相压住。
+ * 返回的字符串可以直接拼进 repair 提示词。
+ */
+export function validateGeometry(
+  components: Record<string, unknown>[],
+  options: GeometryOptions = {},
+): GeometryResult {
+  const design = getHmiRegistry().design;
+  const canvas = options.canvas ?? {width: design.width || 1920, height: design.height || 1200};
+  const minHotspot = options.minHotspot ?? 44;
+  const tolerance = options.tolerance ?? 12;
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const rects: Rect[] = [];
+  let checked = 0;
+
+  for (const component of components) {
+    if (!component || typeof component !== 'object') continue;
+    const name = String(component.component ?? '');
+    if (!name.startsWith('Hmi')) continue;
+    const id = String(component.id ?? '?');
+    const x = geometryNumber(component.x);
+    const y = geometryNumber(component.y);
+    const width = geometryNumber(component.width) ?? (name === 'HmiText' ? textWidthOf(component) : null);
+    const height = geometryNumber(component.height) ?? (name === 'HmiText' ? geometryNumber(component.size) : null);
+    if (x === null || y === null) continue;
+    checked += 1;
+
+    if (width !== null && height !== null) {
+      const bleed = name === 'HmiAsset' || name === 'HmiPanel' ? tolerance : 0;
+      if (x < -bleed || y < -bleed) {
+        errors.push(`${id}: ${name} 越界（左上 ${x},${y} 为负）`);
+      }
+      if (x + width > canvas.width + bleed) {
+        errors.push(`${id}: ${name} 越界（x+width=${Math.round(x + width)} > ${canvas.width}）`);
+      }
+      if (y + height > canvas.height + bleed) {
+        errors.push(`${id}: ${name} 越界（y+height=${Math.round(y + height)} > ${canvas.height}）`);
+      }
+      if (name === 'HmiHotspot') {
+        if (width < minHotspot || height < minHotspot) {
+          errors.push(`${id}: 热区 ${Math.round(width)}×${Math.round(height)} 小于 ${minHotspot}×${minHotspot}（车载最小可点尺寸）`);
+        }
+        rects.push({id, x, y, width, height});
+      }
+    } else if (name === 'HmiText' && x > canvas.width) {
+      errors.push(`${id}: HmiText 起点 x=${Math.round(x)} 已超出画布 ${canvas.width}`);
+    }
+
+    if (name === 'HmiText' && width !== null && x + width > canvas.width) {
+      warnings.push(`${id}: 文本宽约 ${Math.round(width)}，到 ${Math.round(x + width)} 可能超出画布 ${canvas.width}`);
+    }
+    if (name === 'HmiText' && height !== null && y + height > canvas.height) {
+      warnings.push(`${id}: 文本底边 y=${Math.round(y + height)} 超出画布 ${canvas.height}`);
+    }
+  }
+
+  // 热区互相压住（两个热区重叠面积超过较小热区的 25%）多半会误触。
+  for (let i = 0; i < rects.length; i += 1) {
+    for (let j = i + 1; j < rects.length; j += 1) {
+      const a = rects[i];
+      const b = rects[j];
+      const overlapW = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+      const overlapH = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+      if (overlapW <= 0 || overlapH <= 0) continue;
+      const overlap = overlapW * overlapH;
+      const smaller = Math.min(a.width * a.height, b.width * b.height);
+      if (overlap > smaller * 0.25) {
+        warnings.push(`${a.id} / ${b.id}: 热区重叠 ${Math.round((overlap / smaller) * 100)}%，可能误触`);
+      }
+    }
+  }
+
+  return {ok: errors.length === 0, errors, warnings, checked};
 }

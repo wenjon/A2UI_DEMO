@@ -32,6 +32,8 @@ export type HmiAssetEntry = {
   hit?: {x: number; y: number; width: number; height: number} | null;
   /** 拆解部件所在的语义容器名。 */
   context?: string | null;
+  /** 语义控件（controls / status-icons）在 3d / 2d 画面各自该画哪个素材（生成器算出）。 */
+  glyph?: Record<string, string> | null;
 };
 
 export type HmiSlot = {
@@ -144,6 +146,17 @@ export function hmiAssetsOfGroup(group: string, variant?: HmiVariant): HmiAssetE
   );
 }
 
+/**
+ * 语义控件在当前变体下该画哪个素材。注册表没有 glyph、或那个变体没配到字形时，
+ * 回到这条素材自己 —— 所以 3D 画面和没有 glyph 之前逐字节相同。
+ */
+export function glyphAsset(key: string, variant: HmiVariant): HmiAssetEntry | undefined {
+  const entry = hmiAsset(key);
+  if (!entry) return undefined;
+  const variantKey = entry.glyph?.[variant];
+  return (variantKey ? hmiAsset(variantKey) : undefined) ?? entry;
+}
+
 // Chinese and English names a model is likely to write, mapped to manifest keys.
 export const ASSET_ALIASES: Record<string, string> = {
   音量: 'volume',
@@ -201,11 +214,60 @@ export const ASSET_ALIASES: Record<string, string> = {
   路线条: 'route-info-bar-3d-plate',
 };
 
-function withVariantSuffix(key: string, variant: HmiVariant): string {
-  if (/-[23]d$/.test(key)) return key;
+/** 把 `poi-parking-3d` 这类带变体后缀的 key 换成另一变体：`poi-parking-2d`、`speedometer-3d-plate` → `speedometer-2d-plate`。 */
+function swapVariantSuffix(key: string, variant: HmiVariant): string | undefined {
+  const other = variant === '2d' ? '3d' : '2d';
+  const swapped = key.replace(new RegExp(`(^|-)${other}(-|$)`), (_m, head: string, tail: string) => `${head}${variant}${tail}`);
+  if (swapped === key) return undefined;
+  return hmiAsset(swapped) ? swapped : undefined;
+}
+
+/** `2d-defrost` 反向找回控件本尊 `defrost`：字形表倒排一次，供 3D 画面消化 2D 名字。 */
+function glyphOwner(key: string, variant: HmiVariant): string | undefined {
+  for (const asset of getHmiRegistry().assets) {
+    const own = asset.variant;
+    if (typeof own !== 'string') continue;
+    const mapped = asset.glyph?.[own];
+    if (mapped === key && own === variant) return asset.key;
+  }
+  return undefined;
+}
+
+/** 某变体缺同名素材时查注册表的变体替身（只有单变体素材才走得到这一步）。 */
+function variantSubstitute(key: string, variant: HmiVariant): string | undefined {
+  const base = key.replace(/-(2|3)d$/, '');
+  const substitute = MAP_VARIANT_SUBSTITUTE[variant]?.[base] ?? MAP_VARIANT_SUBSTITUTE[variant]?.[key];
+  return substitute && hmiAsset(substitute) ? substitute : undefined;
+}
+
+/**
+ * 变体替身：只在「某词干只剩一个变体素材」时兜底，命中 MUST 附告警。三个语义 POI 现在各有 2D 徽章
+ * （Group 35366 / 35367 / 35368 再导一份），正常解析在「换后缀的孪生」那步就结束，走不到这里。
+ */
+export const MAP_VARIANT_SUBSTITUTE: Record<string, Record<string, string>> = {
+  '2d': {'poi-parking': 'poi-pin-2d', 'poi-mall': 'poi-pin-2d', 'poi-garden': 'poi-pin-2d'},
+};
+
+/**
+ * 把一个 key 落到请求变体的素材上。规则按代价从小到大：
+ * 同变体 → 换后缀的孪生 → 字形表（正/反） → 加后缀的兄弟 → 变体替身（会告警）。
+ * 全落空时 MUST 返回 null 加告警：2D 画面宁可少画一个挂件，也不得叠一层别的光栅。
+ */
+function toVariant(key: string, variant: HmiVariant): {key?: string; substitute?: string; none?: boolean} {
+  const entry = hmiAsset(key);
+  if (!entry) return {none: true};
+  if (entry.variant === variant) return {key};
+  const twin = swapVariantSuffix(key, variant);
+  if (twin) return {key: twin};
+  const glyph = entry.glyph?.[variant];
+  if (glyph && hmiAsset(glyph)) return {key: glyph};
+  const owner = glyphOwner(key, variant);
+  if (owner) return {key: owner};
   const sibling = `${key}-${variant}`;
-  if (hmiAsset(sibling)) return sibling;
-  return key;
+  if (hmiAsset(sibling)) return {key: sibling};
+  const substitute = variantSubstitute(key, variant);
+  if (substitute) return {key: substitute, substitute};
+  return {none: true};
 }
 
 /** Map whatever the model wrote to a real asset key, or report why it failed. */
@@ -218,29 +280,47 @@ export function resolveAssetKey(
 
   const registry = getHmiRegistry();
   const lowered = trimmed.toLowerCase();
+  const label = variant === '2d' ? '2D' : '3D';
+  const wrongLabel = variant === '2d' ? '3D' : '2D';
+  const noTwin = (name: string, resolvedKey: string) => ({
+    key: null,
+    warning: `“${name}”（${resolvedKey}）只有 ${wrongLabel} 素材，${label} 画面没有可画的对应图层，已跳过`,
+  });
 
   const direct = registry.byKey.get(trimmed)
     ? trimmed
     : registry.assets.find(asset => asset.key.toLowerCase() === lowered)?.key;
-  if (direct) {
-    const sibling = withVariantSuffix(direct, variant);
-    if (registry.byKey.has(sibling)) return {key: sibling};
-    return {key: direct};
-  }
-
   const alias = ASSET_ALIASES[trimmed] ?? ASSET_ALIASES[lowered];
-  if (alias) {
-    const sibling = withVariantSuffix(alias, variant);
-    if (registry.byKey.has(sibling)) return {key: sibling};
-    if (registry.byKey.has(alias)) return {key: alias};
+  // 别名可能只是个词干（poi-parking / poi-pin），本身不是素材 key，那就往下走词干匹配。
+  const named = direct ?? (alias && hmiAsset(alias) ? alias : undefined);
+
+  if (named) {
+    const moved = toVariant(named, variant);
+    if (moved.key) {
+      return moved.substitute
+        ? {key: moved.key, warning: `“${trimmed}”在 ${label} 画面没有同名素材，已改用变体替身 ${moved.key}`}
+        : {key: moved.key};
+    }
+    return noTwin(trimmed, named);
   }
 
   // Loose match on the descriptive part, e.g. "poi-parking" -> "poi-parking-3d".
+  // 词干为空时 MUST 不做前缀匹配：startsWith('') 会命中该变体的所有素材。
   const stem = lowered.replace(/-?[23]d$/, '');
-  const candidate = registry.assets.find(
-    asset => asset.group === 'map' && asset.variant === variant && asset.key.toLowerCase().startsWith(stem),
-  );
+  const aliasStem = alias ? alias.toLowerCase().replace(/-?[23]d$/, '') : null;
+  const stems = [stem, aliasStem].filter((s): s is string => !!s && s.length >= 2);
+  const candidate = stems.length
+    ? registry.assets.find(
+        asset => asset.group === 'map'
+          && asset.variant === variant
+          && stems.some(s => asset.key.toLowerCase().startsWith(s)),
+      )
+    : undefined;
   if (candidate) return {key: candidate.key};
+
+  // 同变体没有对应素材时，最后一次机会是变体替身（2D 语义 POI → poi-pin-2d）。
+  const substitute = variantSubstitute(alias ?? stem, variant);
+  if (substitute) return {key: substitute, warning: `“${trimmed}”在 ${label} 画面没有同名素材，已改用变体替身 ${substitute}`};
 
   return {
     key: null,
@@ -350,6 +430,9 @@ export function hmiComponentSpecs(): Map<string, ComponentSpec> {
           enumValues: ['composed', 'panel'],
           defaultValue: 'composed',
         },
+        // 局部按钮的子界面清单（demo/server/hmi-children.ts 产出）：主界面先出，
+        // 端上照着它在后台逐个预生成、建 surface 但不显示。
+        {name: 'childScenes', type: 'array<object>', required: false},
       ],
       ['children'],
     ),

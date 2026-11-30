@@ -18,7 +18,7 @@ import {
   buildJsonSystemPrompt,
   buildJsonUserPrompt,
 } from './prompt.ts';
-import {normalizeComponents, toMessages} from './validate.ts';
+import {normalizeComponents, toMessages, validateGeometry} from './validate.ts';
 
 export type GenerateMode = 'blocks' | 'json' | 'hmi';
 
@@ -107,15 +107,20 @@ async function generateFromBlocks(
         warnings.push(...compiled.warnings);
         const normalized = normalizeComponents(compiled.components);
         warnings.push(...normalized.warnings);
-        lastErrors = normalized.errors;
+        const geometry = validateGeometry(normalized.components);
+        warnings.push(...geometry.warnings);
+        if (!geometry.ok) {
+          warnings.push(`几何校验未通过 ${geometry.errors.length} 项`);
+        }
+        lastErrors = [...normalized.errors, ...geometry.errors];
         attempts.push({
           attempt,
           ms,
-          ok: normalized.ok,
-          errors: normalized.errors,
+          ok: normalized.ok && geometry.ok,
+          errors: lastErrors,
         });
 
-        if (normalized.ok) {
+        if (normalized.ok && geometry.ok) {
           const resultMessages = toMessages(normalized.components, surfaceId);
           if (Object.keys(compiled.data).length) {
             resultMessages.push({

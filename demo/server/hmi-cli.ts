@@ -6,7 +6,10 @@
  *   node demo/server/hmi-cli.ts --model --prompt "导航中，剩余 12 公里"       # 让本地模型写块，服务端编译纠偏
  *   node demo/server/hmi-cli.ts --prompt "空调调到 22 度" --script "CARD 座舱温度 主驾 22 副驾 24"
  *   node demo/server/hmi-cli.ts --prompt "2D 平面地图找车位" --pretty
- *
+ *   node demo/server/hmi-cli.ts --intent --prompt "小憩 30 分钟，14:30 唤醒"      # 意图层 → SceneSpec → 确定性编译
+ *   node demo/server/hmi-cli.ts --intent --prompt "玩一局赛车，得分 1200" --spec-only
+ *   node demo/server/hmi-cli.ts --scene-spec "{\"archetype\":\"parking\",...}"  # 外部系统直接下发 SceneSpec
+ *   node demo/server/hmi-cli.ts --intent --prompt "找停车场" --facts "{\"speed\":63}" *
  * 模型地址：A2UI_LLM_BASE（默认 http://127.0.0.1:8000）/ A2UI_LLM_MODEL（默认 qwen3.5:4b）。
  * ollama 用 http://127.0.0.1:11434 即可。
  *
@@ -14,10 +17,23 @@
  * 控制台后台（android-demo/server/a2ui_console_server.py）就是靠这个入口把车机场景推给 App。
  */
 import {compileHmiBlocks, fallbackHmiComponents, parseHmiBlocks, variantFromRequest} from './hmi-blocks.ts';
-import {archetypeFromRequest, ARCHETYPES} from './hmi-archetypes.ts';
+import {archetypeFromRequest, ARCHETYPES, resolveArchetype} from './hmi-archetypes.ts';
+import {
+  applySimPatchInPlace,
+  explicitFromBlocks,
+  resolveSimPreset,
+  SIM_PRESET_NAMES,
+  simCardsFor,
+  simMergeHmiData,
+  simSnapshot,
+} from './hmi-sim.ts';
 import {generateUi} from './generate.ts';
 import {llmConfig} from './llm.ts';
-import {normalizeComponents, toMessages} from './validate.ts';
+import {compileSceneSpec} from './scene-spec.ts';
+import {intentSummary, parseIntent} from './intent.ts';
+import {normalizeComponents, toMessages, validateGeometry} from './validate.ts';
+import {readFileSync} from 'node:fs';
+import type {SimExplicit, SimMerge, SimSnapshot} from './hmi-sim.ts';
 
 const BLOCK_WORDS = [
   'SCREEN',
@@ -79,9 +95,17 @@ function blocksFromPrompt(prompt: string): string[] {
     if (prompt.includes(name)) lines.push(`POI ${name} ${key}`);
   }
 
-  const temp = prompt.match(/(?:空调|温度|暖气|制冷)\D{0,6}?(\d{1,2})\s*(?:度|°|℃)/);
+  const driverTemp = prompt.match(/(?:主驾|驾驶员|左边)\D{0,4}(\d{1,2})\s*(?:度|°|℃)/);
+  const passengerTemp = prompt.match(/(?:副驾|乘客|右边)\D{0,4}(\d{1,2})\s*(?:度|°|℃)/);
+  const temp = driverTemp ?? passengerTemp ?? prompt.match(/(?:空调|温度|暖气|制冷|车内)\D{0,6}?(\d{1,2})\s*(?:度|°|℃)/);
   const fan = prompt.match(/(?:风量|风速)\D{0,3}?(\d{1,2})/);
-  const climateBits = [temp ? `${temp[1]} 度` : '', fan ? `风量 ${fan[1]} 档` : ''].filter(Boolean);
+  const climateBits: string[] = [];
+  if (driverTemp) climateBits.push(`主驾 ${driverTemp[1]} 度`);
+  if (passengerTemp) climateBits.push(`副驾 ${passengerTemp[1]} 度`);
+  if (!driverTemp && !passengerTemp && temp) climateBits.push(`${temp[1]} 度`);
+  if (fan) climateBits.push(`风量 ${fan[1]} 档`);
+  if (/内循环/.test(prompt)) climateBits.push('内循环');
+  if (/外循环/.test(prompt)) climateBits.push('外循环');
   if (climateBits.length) lines.push(`CLIMATE ${climateBits.join(' ')}`);
 
   const volume = prompt.match(/(?:音量|声音)\D{0,3}?(\d{1,3})/);
@@ -109,12 +133,204 @@ function pinSurfaceId(value: unknown, surfaceId: string): unknown {
   return value;
 }
 
+type SimRequest = {preset: string; at: number | null; seed: number | null};
+
+/** --sim / --sim-at / --seed：不传就跟以前一样走默认读数，输出逐字节不变。 */
+function readSimRequest(readFlag: (name: string) => string | undefined): SimRequest | null {
+  const raw = readFlag('sim');
+  if (!raw || !raw.trim()) return null;
+  const preset = resolveSimPreset(raw);
+  if (!preset) {
+    process.stderr.write(`hmi-cli: 没有模拟预设 “${raw}”：可用 ${SIM_PRESET_NAMES.join(' / ')}（node demo/server/hmi-sim.ts --list）\n`);
+    process.exit(1);
+  }
+  const number = (name: string): number | null => {
+    const value = readFlag(name);
+    if (value === undefined || !value.trim()) return null;
+    if (!/^-?\d+$/.test(value.trim())) {
+      process.stderr.write(`hmi-cli: --${name} 要的是整数秒，收到 “${value}”\n`);
+      process.exit(1);
+    }
+    return Number(value.trim());
+  };
+  return {preset, at: number('sim-at'), seed: number('seed')};
+}
+
+/** SCREEN 块点名了原型就用它，否则按场景文字猜：跟 compileHmiBlocks 的判断保持一致。 */
+function archetypeForBlocks(blocks: {kind: string; args: string[]}[], request: string): string {
+  for (const block of blocks) {
+    if (block.kind !== 'SCREEN') continue;
+    for (const arg of block.args ?? []) {
+      const resolved = resolveArchetype(arg);
+      if (!resolved.warning && ARCHETYPES[resolved.key]) return resolved.key;
+    }
+  }
+  return archetypeFromRequest(request);
+}
+
+/** 模拟卡注入成 CARD 行（编译期就在，HUD 槽位才会被打开）。 */
+function simCardLines(
+  data: Record<string, unknown>,
+  snapshot: SimSnapshot,
+  explicit: SimExplicit,
+  archetypeKey: string,
+): string[] {
+  return simCardsFor(data, snapshot, {archetype: archetypeKey, explicit}).map(card => `CARD ${card.title} ${card.body}`);
+}
+
+/**
+ * 模拟读数并进场景数据模型：块写过的键一个都不动，
+ * 注入过的模拟卡正文换成「块优先之后的最终读数」，卡片数字和卡正文不会打架。
+ */
+function mergeSimIntoData(
+  data: Record<string, unknown>,
+  snapshot: SimSnapshot,
+  explicit: SimExplicit,
+  archetypeKey: string,
+  injectedCardCount: number,
+): SimMerge {
+  const merged = simMergeHmiData(data, snapshot, explicit, {archetype: archetypeKey});
+  applySimPatchInPlace(data, merged.patch);
+
+  const cards = Array.isArray(data.cards) ? (data.cards as Record<string, unknown>[]) : [];
+  const finalCards = simCardsFor(data, snapshot, {archetype: archetypeKey, explicit});
+  const keep = Math.max(0, cards.length - injectedCardCount);
+  data.cards = [...cards.slice(0, keep), ...finalCards];
+
+  return {
+    patch: merged.patch,
+    cards: finalCards,
+    summary: {...merged.summary, cardsAdded: finalCards.length},
+  };
+}
+
+/** --scene-spec / --scene-spec-file / --facts 都接受内联 JSON 或文件路径。 */
+function readJsonArg(value: string | undefined): unknown {
+  if (value === undefined) return undefined;
+  const text = value.trim();
+  if (!text) return undefined;
+  if (text.startsWith('{') || text.startsWith('[')) return JSON.parse(text);
+  return JSON.parse(readFileSync(text, 'utf8'));
+}
+
+/**
+ * 意图 / SceneSpec 路径：不经过模型。
+ * 输入 → parseIntent → SceneSpec → compileSceneSpec（原型 / 槽位 / 组件树）→ 校验 + 几何。
+ */
+function runSceneSpec(options: {
+  request: string;
+  rawSpec: unknown;
+  intentMode: boolean;
+  facts?: Record<string, unknown>;
+  pretty: boolean;
+  surfaceId: string;
+  sim: SimRequest | null;
+  specOnly: boolean;
+}) {
+  const warnings: string[] = [];
+  const intent = options.intentMode ? parseIntent(options.request, {facts: options.facts}) : null;
+  if (intent) warnings.push(...intent.warnings);
+  const rawSpec = options.rawSpec ?? intent?.spec;
+  if (!rawSpec) {
+    process.stderr.write('hmi-cli: --scene-spec / --intent 至少要有一个才能走意图编译\n');
+    process.exit(1);
+  }
+
+  if (options.specOnly) {
+    const payload = intent
+      ? {sceneSpec: intent.spec, intent: intentSummary(intent)}
+      : {sceneSpec: rawSpec};
+    process.stdout.write(JSON.stringify(payload, null, options.pretty ? 2 : 0) + '\n');
+    return;
+  }
+
+  const compiled = compileSceneSpec(rawSpec);
+  warnings.push(...compiled.warnings);
+  for (const issue of compiled.issues) {
+    warnings.push(`${issue.severity === 'error' ? '[错误]' : '[提示]'} ${issue.path}: ${issue.message}`);
+  }
+
+  const normalized = normalizeComponents(compiled.components);
+  warnings.push(...normalized.warnings);
+
+  const data = compiled.data;
+  let simSummary: SimMerge['summary'] | null = null;
+  if (options.sim) {
+    const snapshot = simSnapshot(options.sim.preset, options.sim.at, options.sim.seed);
+    const explicit: SimExplicit = {};
+    const merged = mergeSimIntoData(data, snapshot, explicit, compiled.spec.archetype, 0);
+    simSummary = merged.summary;
+    warnings.push(`模拟预设 ${options.sim.preset}（simSec ${merged.summary.simSec}）：并入 ${merged.summary.cardsAdded} 张 HUD 卡`);
+  }
+
+  const geometry = validateGeometry(normalized.components, {canvas: compiled.spec.canvas});
+  warnings.push(...geometry.warnings);
+  if (!geometry.ok) {
+    warnings.push(`几何校验未通过 ${geometry.errors.length} 项：${geometry.errors.slice(0, 3).join('；')}`);
+  }
+
+  const first = normalized.components[0] ?? {};
+  const payload = {
+    ok: normalized.ok && compiled.ok,
+    provider: intent ? 'intent-compiler' : 'scene-spec-compiler',
+    surfaceId: options.surfaceId,
+    archetype: compiled.spec.archetype,
+    archetypeName: ARCHETYPES[compiled.spec.archetype]?.name ?? compiled.spec.archetype,
+    variant: compiled.variant,
+    componentCount: normalized.components.length,
+    slots: (first.slots as string[] | undefined) ?? [],
+    mapAssets: (first.mapAssets as string[] | undefined) ?? null,
+    sceneSpec: compiled.spec,
+    intent: intent ? intentSummary(intent) : undefined,
+    sceneIssues: compiled.issues,
+    geometry,
+    warnings,
+    sim: simSummary ?? undefined,
+    messages: [
+      ...toMessages(normalized.components, options.surfaceId),
+      {version: 'v0.9', updateDataModel: {surfaceId: options.surfaceId, value: data}},
+    ],
+  };
+  process.stdout.write(JSON.stringify(payload, null, options.pretty ? 2 : 0) + '\n');
+}
 /** 让模型写块：模型只写「这次要变什么」，服务端 compileHmiBlocks 负责纠偏成完整车机画面。 */
-async function runWithModel(prompt: string, pretty: boolean, surfaceId: string) {
+async function runWithModel(prompt: string, pretty: boolean, surfaceId: string, sim: SimRequest | null) {
   const generated = await generateUi(prompt, 'hmi');
-  const resultMessages = pinSurfaceId(generated.messages, surfaceId);
-  const first = generated.components[0] ?? {};
   const archetypeKey = archetypeFromRequest(prompt);
+  let rawMessages: unknown[] = generated.messages;
+  let components = generated.components;
+  const warnings = [...(generated.warnings ?? [])];
+  let simSummary: SimMerge['summary'] | null = null;
+
+  if (sim) {
+    const snapshot = simSnapshot(sim.preset, sim.at, sim.seed);
+    const modelParsed = parseHmiBlocks(String(generated.script ?? ''));
+    const explicit = explicitFromBlocks(modelParsed.blocks);
+    const simArchetype = archetypeForBlocks(modelParsed.blocks, prompt);
+
+    if (generated.ok && modelParsed.blocks.length) {
+      // 模型的块 + 模拟卡块一起重新编译：卡必须在编译期就存在，HUD 槽位才会开。
+      const cardLines = simCardLines(generated.data ?? {}, snapshot, explicit, simArchetype);
+      const cardBlocks = parseHmiBlocks(cardLines.join('\n')).blocks;
+      const recompiled = compileHmiBlocks([...modelParsed.blocks, ...cardBlocks], prompt);
+      const normalized = normalizeComponents(recompiled.components);
+      const merged = mergeSimIntoData(recompiled.data, snapshot, explicit, simArchetype, cardLines.length);
+      simSummary = merged.summary;
+      components = normalized.components;
+      rawMessages = [
+        ...toMessages(normalized.components, surfaceId),
+        {version: 'v0.9', updateDataModel: {surfaceId, value: recompiled.data}},
+      ];
+      warnings.push(...normalized.warnings, ...recompiled.warnings);
+    } else {
+      const merged = mergeSimIntoData(generated.data ?? {}, snapshot, explicit, simArchetype, 0);
+      simSummary = merged.summary;
+    }
+    warnings.push(`模拟预设 ${sim.preset}（simSec ${simSummary?.simSec}）：并入 ${simSummary?.cardsAdded ?? 0} 张 HUD 卡`);
+  }
+
+  const resultMessages = pinSurfaceId(rawMessages, surfaceId);
+  const first = components[0] ?? {};
   const payload = {
     ok: generated.ok,
     provider: generated.ok ? `model:${generated.model}` : 'model→fallback',
@@ -124,14 +340,15 @@ async function runWithModel(prompt: string, pretty: boolean, surfaceId: string) 
     archetype: archetypeKey,
     archetypeName: ARCHETYPES[archetypeKey]?.name ?? archetypeKey,
     variant: variantFromRequest(prompt),
-    componentCount: generated.components.length,
+    componentCount: components.length,
     slots: (first.slots as string[] | undefined) ?? [],
     mapAssets: (first.mapAssets as string[] | undefined) ?? null,
     modelScript: generated.script,
     attempts: generated.attempts,
     usage: generated.usage,
     totalMs: generated.totalMs,
-    warnings: generated.warnings,
+    warnings,
+    sim: simSummary ?? undefined,
     errors: generated.errors,
     messages: resultMessages,
   };
@@ -149,13 +366,58 @@ function main() {
   const script = readFlag('script') ?? '';
   const surfaceId = readFlag('surface') ?? 'hmi';
 
+  const sceneSpecArg = readFlag('scene-spec');
+  const sceneSpecFile = readFlag('scene-spec-file');
+  const intentMode = argv.includes('--intent') || (sceneSpecArg === undefined && sceneSpecFile === undefined);
+  if (argv.includes('--intent') || sceneSpecArg !== undefined || sceneSpecFile !== undefined) {
+    let rawSpec: unknown;
+    try {
+      rawSpec = readJsonArg(sceneSpecFile ?? sceneSpecArg);
+    } catch (error) {
+      process.stderr.write(`hmi-cli: 读不懂 SceneSpec：${error instanceof Error ? error.message : String(error)}\n`);
+      process.exit(1);
+    }
+    const factsRaw = readJsonArg(readFlag('facts'));
+    if (factsRaw !== undefined && (typeof factsRaw !== 'object' || factsRaw === null || Array.isArray(factsRaw))) {
+      process.stderr.write('hmi-cli: --facts 必须是 JSON 对象\n');
+      process.exit(1);
+    }
+    runSceneSpec({
+      request: prompt,
+      rawSpec,
+      intentMode,
+      facts: factsRaw as Record<string, unknown> | undefined,
+      pretty,
+      surfaceId,
+      sim: readSimRequest(readFlag),
+      specOnly: argv.includes('--spec-only'),
+    });
+    return;
+  }
+
   if (argv.includes('--model')) {
-    void runWithModel(prompt, pretty, surfaceId);
+    void runWithModel(prompt, pretty, surfaceId, readSimRequest(readFlag));
     return;
   }
 
   const lines = [...blocksFromPrompt(prompt)];
   if (script) lines.push(...script.split(/\r?\n/).map(line => line.trim()).filter(Boolean));
+  const request = prompt || lines.join('\n');
+
+  const ownParsed = parseHmiBlocks(lines.join('\n'));
+  const sim = readSimRequest(readFlag);
+  let snapshot: SimSnapshot | null = null;
+  let explicit: SimExplicit = {};
+  let injectedCardCount = 0;
+  if (sim) {
+    snapshot = simSnapshot(sim.preset, sim.at, sim.seed);
+    explicit = explicitFromBlocks(ownParsed.blocks);
+    const simArchetype = archetypeForBlocks(ownParsed.blocks, request);
+    const baseData = (ARCHETYPES[simArchetype]?.data ?? (() => ({})))();
+    const cardLines = simCardLines(baseData, snapshot, explicit, simArchetype);
+    lines.push(...cardLines);
+    injectedCardCount = cardLines.length;
+  }
 
   const withDataModel = (messages: unknown[], data: unknown) => [
     ...messages,
@@ -163,12 +425,20 @@ function main() {
   ];
 
   const parsed = parseHmiBlocks(lines.join('\n'));
-  const compiled = compileHmiBlocks(parsed.blocks, prompt || lines.join('\n'));
+  const compiled = compileHmiBlocks(parsed.blocks, request);
   const normalized = normalizeComponents(compiled.components);
 
-  const archetypeKey = archetypeFromRequest(prompt || lines.join('\n'));
+  const archetypeKey = archetypeFromRequest(request);
+  let simSummary: SimMerge['summary'] | null = null;
+  if (snapshot) {
+    simSummary = mergeSimIntoData(compiled.data, snapshot, explicit, archetypeKey, injectedCardCount).summary;
+  }
+
   let messages = withDataModel(toMessages(normalized.components, surfaceId), compiled.data);
   let warnings = [...parsed.warnings, ...compiled.warnings];
+  if (simSummary) {
+    warnings.push(`模拟预设 ${simSummary.preset}（simSec ${simSummary.simSec}）：并入 ${simSummary.cardsAdded} 张 HUD 卡`);
+  }
 
   if (!normalized.ok) {
     const fallback = fallbackHmiComponents(prompt);
@@ -185,6 +455,7 @@ function main() {
     slots: (normalized.components[0]?.slots as string[] | undefined) ?? [],
     mapAssets: (normalized.components[0]?.mapAssets as string[] | undefined) ?? null,
     warnings,
+    sim: simSummary ?? undefined,
     messages,
   };
 

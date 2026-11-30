@@ -25,7 +25,7 @@
 
 ```powershell
 $env:PYTHONDONTWRITEBYTECODE = "1"
-python -u android-demo/server/a2ui_console_server.py --port 8787
+python -u "D:\Ai\A2UI\android-demo\server\a2ui_console_server.py" --port 8787
 ```
 
 - 浏览器打开：<http://127.0.0.1:8787/>
@@ -34,7 +34,7 @@ python -u android-demo/server/a2ui_console_server.py --port 8787
 ### 2. 把模拟器端口反代到本机
 
 ```powershell
-$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"   # 换成你自己的 adb 路径
+$adb = "D:\Program Files (x86)\Microsoft Visual Studio\Shared\Android\android-sdk\platform-tools\adb.exe"
 & $adb -s emulator-5554 reverse tcp:8787 tcp:8787
 ```
 
@@ -235,11 +235,11 @@ Compose 渲染器只实现 Basic Catalog，画不了 HMI 那套素材；所以�
 一个全屏 WebView，加载 `demo` 的 `?fit=1` 模式（只留画面、1920×1200 按宽高同时等比缩放、黑边居中）。
 
 ```powershell
-$adb = "adb"   # MuMu 自带 adb，或写成 SDK 里 platform-tools\adb.exe 的完整路径
+$adb = "D:\Program Files\NetEase\MuMu\nx_main\adb.exe"     # 或 SDK 的 platform-tools\adb.exe
 & $adb devices                                             # MuMu 通常是 127.0.0.1:7555
 
 # 1. 起前端（必须监听 127.0.0.1，adb reverse 打的是本机回环）
-cd demo
+cd D:\Ai\A2UI\demo
 npx vite --host 127.0.0.1 --port 5173
 
 # 2. 端口反代到模拟器
@@ -273,12 +273,12 @@ npx vite --host 127.0.0.1 --port 5173
 ## 编译 / 安装 App
 
 ```powershell
-# 需要 JDK 17+（先设置好 JAVA_HOME）
-cd android-demo
-./gradlew assembleDebug            # 首次构建会拉依赖
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot"
+$env:GRADLE_USER_HOME = "D:\Ai\A2UI\.gradle-home"
+& "D:\Ai\A2UI\.tools\gradle-8.9\bin\gradle.bat" -p "D:\Ai\A2UI\android-demo" assembleDebug --offline --console=plain
 
-$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"   # 换成你自己的 adb 路径
-& $adb -s emulator-5554 install -r "app\build\outputs\apk\debug\app-debug.apk"
+$adb = "D:\Program Files (x86)\Microsoft Visual Studio\Shared\Android\android-sdk\platform-tools\adb.exe"
+& $adb -s emulator-5554 install -r "D:\Ai\A2UI\android-demo\app\build\outputs\apk\debug\app-debug.apk"
 & $adb -s emulator-5554 shell am start -n com.example.a2uidemo/.MainActivity
 ```
 

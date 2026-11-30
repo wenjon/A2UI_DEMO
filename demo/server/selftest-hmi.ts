@@ -6,8 +6,20 @@
  */
 import {compileHmiBlocks, fallbackHmiComponents, parseHmiBlocks, variantFromRequest} from './hmi-blocks.ts';
 import {archetypeFromRequest} from './hmi-archetypes.ts';
-import {getHmiRegistry, hmiAssetsOfGroup, hmiSlot} from './hmi-registry.ts';
-import {normalizeComponents, toMessages} from './validate.ts';
+import {
+  applySimPatch,
+  explicitFromBlocks,
+  SIM_PRESET_NAMES,
+  simControl,
+  simMergeHmiData,
+  simPresetList,
+  simSnapshot,
+} from './hmi-sim.ts';
+import {getHmiRegistry, hmiAsset, hmiAssetsOfGroup, hmiSlot} from './hmi-registry.ts';
+import {normalizeComponents, toMessages, validateGeometry} from './validate.ts';
+import {compileSceneSpec, normalizeSceneSpec} from './scene-spec.ts';
+import {factsToData, parseIntent} from './intent.ts';
+import {readFileSync} from 'node:fs';
 
 let failures = 0;
 
@@ -171,12 +183,13 @@ console.log('\n4b. CLIMATE / MEDIA：座舱与媒体状态真的进数据模型'
   check('CLIMATE 写进 /climate', climate.driver === '24°' && climate.passenger === '26°' && climate.fan === '3 档' && climate.mode === '内循环', climate);
   const media = result.compiled.data.media as Record<string, unknown>;
   check('MEDIA 写进 /media', media.title === '夜航' && media.volume === 60, media);
-  const hudTexts = of(result, 'HmiText').map(component => String(component.text ?? ''));
-  check('MEDIA 卡用的是覆盖后的数据（不是原型默认值）', hudTexts.some(text => text.includes('音量 60')), hudTexts);
+  const hudCards = (result.compiled.data.cards as Json[]) ?? [];
+  check('HUD 卡文字绑到 /cards/ 路径（一次 updateDataModel 就能换卡）', of(result, 'HmiText').some(component => JSON.stringify(component.text ?? '').includes('/cards/')), of(result, 'HmiText').map(component => component.text).slice(0, 4));
+  check('MEDIA 卡用的是覆盖后的数据（不是原型默认值）', hudCards.some(card => String(card.body).includes('音量 60')), hudCards);
   const climateScene = compile('CLIMATE 主驾 24 副驾 26 风量 3 档 内循环', '空调界面');
-  const climateTexts = of(climateScene, 'HmiText').map(component => String(component.text ?? ''));
-  check('CLIMATE 卡用的是覆盖后的数据', climateTexts.some(text => text.includes('主驾 24°') && text.includes('3 档')), climateTexts);
-  check('CLIMATE 卡不再残留原型默认值', !climateTexts.some(text => text.includes('主驾 22°')), climateTexts);
+  const climateCards = (climateScene.compiled.data.cards as Json[]) ?? [];
+  check('CLIMATE 卡用的是覆盖后的数据', climateCards.some(card => String(card.body).includes('主驾 24°') && String(card.body).includes('3 档')), climateCards);
+  check('CLIMATE 卡不再残留原型默认值', !climateCards.some(card => String(card.body).includes('主驾 22°')), climateCards);
   const junk = compile('CLIMATE 乱七八糟', '空调界面');
   const junkData = junk.compiled.data.climate as Record<string, unknown>;
   check('CLIMATE 读不出来只告警不崩', junk.normalized.ok && junk.compiled.warnings.length >= 1, junk.compiled.warnings);
@@ -190,8 +203,8 @@ console.log('\n4c. 模型只写 CONTROL 数字时的服务端纠偏');
   const climate = result.compiled.data.climate as Record<string, unknown>;
   check('CONTROL temp-driver 26度 也写进 /climate', climate.driver === '26°', climate);
   check('CONTROL fan-level 1档 也写进 /climate', climate.fan === '1 档', climate);
-  const texts = of(result, 'HmiText').map(component => String(component.text ?? ''));
-  check('座舱卡显示纠偏后的 26°', texts.some(text => text.includes('主驾 26°')), texts);
+  const seatCards = (result.compiled.data.cards as Json[]) ?? [];
+  check('座舱卡显示纠偏后的 26°', seatCards.some(card => String(card.body).includes('主驾 26°')), seatCards);
 
   const volume = compile('CONTROL volume turn_volume 音量 70', '只听歌');
   const media = volume.compiled.data.media as Record<string, unknown>;
@@ -329,7 +342,23 @@ console.log('\n11. 2D 平面地图');
   check('root.variant = 2d', root?.variant === '2d', root?.variant);
   const assets = of(result, 'HmiAsset').map(component => component.asset as string);
   check('2D 用 2D 拆解部件', assets.some(key => key.startsWith('2d-')), assets.filter(key => key.startsWith('2d-')));
-  check('2D 不画 3D 挂件', !assets.some(key => key.startsWith('3d-')), assets.filter(key => key.startsWith('3d-')));
+  // 按注册表的 variant 判，不按名字前缀判：status-bar-3d 这种后缀写法前缀检查是漏的。
+  const leaked = [...assets, ...(root?.hiddenAssets as string[] ?? [])].filter(key => hmiAsset(key)?.variant !== '2d');
+  check('2D 不画 3D 挂件（含 hiddenAssets）', leaked.length === 0, leaked);
+  const explicit = compile(
+    'SCREEN 2d\nMAP 状态栏 100 60\nMAP 路线\nMAP 进度条\nICON 微信\nPOI 停车场 800 400',
+    '2D 平面地图车机界面',
+  );
+  const explicitRoot = rootOf(explicit);
+  const explicitAssets = [...of(explicit, 'HmiAsset').map(component => component.asset as string),
+    ...(explicitRoot?.hiddenAssets as string[] ?? [])];
+  const explicitLeak = explicitAssets.filter(key => hmiAsset(key)?.variant !== '2d');
+  check('显式 MAP/ICON/POI 块也不把 3D 素材带进 2D 屏', explicitLeak.length === 0, explicitLeak);
+  check('显式块用的是各自的 2D 图层', ['status-bar-2d', 'route-path-2d', 'route-progress-2d', 'poi-parking-2d'].every(key => explicitAssets.includes(key)), explicitAssets);
+  check('2D 语义 POI 有自己的徽章，不再折到通用图钉', !explicit.compiled.warnings.some(w => w.includes('变体替身')), explicit.compiled.warnings);
+  const singleVariant = compile('SCREEN 2d\nMAP location-arrow-3d 900 400', '2D 平面地图车机界面');
+  check('只有单变体的素材必须说不画了，而不是借过来', singleVariant.compiled.warnings.some(w => w.includes('只有 3D 素材')), singleVariant.compiled.warnings);
+  check('跳过的素材不会被画出来', !of(singleVariant, 'HmiAsset').some(component => String(component.asset).includes('location-arrow')), of(singleVariant, 'HmiAsset').map(component => component.asset));
   const defrostHotspot = of(result, 'HmiHotspot').find(component => component.label === '除霜');
   check('除霜热区存在', Boolean(defrostHotspot), of(result, 'HmiHotspot').map(component => component.label));
 }
@@ -376,6 +405,433 @@ console.log('\n14. 模型复读 / 超长输出防护（小模型真实会这样�
     素材: of(many, 'HmiAsset').length,
     文字: of(many, 'HmiText').length,
   });
+}
+
+console.log('\n15. 车辆模拟器：同一 (preset, simSec, seed) 算出同一份快照');
+{
+  const names = SIM_PRESET_NAMES as string[];
+  check(
+    '预设 8 个、名字和控制台下拉框一致',
+    names.join(',') === 'city-cruise,jam,highway-acc,parking-search,charging,arrival,rain-night,fuel-city',
+    names,
+  );
+  check('--list 给得出预设摘要', simPresetList().length === 8 && simPresetList().every(item => Boolean(item.label && item.note)), simPresetList()[0]);
+
+  const a = JSON.stringify(simSnapshot('jam', 2520));
+  const b = JSON.stringify(simSnapshot('jam', 2520));
+  const c = JSON.stringify(simSnapshot('jam', 2521));
+  check('同 preset 同 simSec 完全一致（可复现）', a === b);
+  check('simSec 变了读数就变（画面会随时间走）', a !== c);
+
+  const charge = [0, 600, 1200, 1800].map(at => simSnapshot('charging', at));
+  check('充电时 SOC 只升', charge.every((item, index) => index === 0 || item.energy.soc! >= charge[index - 1].energy.soc!), charge.map(item => item.energy.soc));
+  check('预计充满时间只降', charge.every((item, index) => index === 0 || item.charging!.minutesToFull <= charge[index - 1].charging!.minutesToFull), charge.map(item => item.charging?.minutesToFull));
+  check('充电时续航只升', charge.every((item, index) => index === 0 || item.energy.rangeKm >= charge[index - 1].energy.rangeKm), charge.map(item => item.energy.rangeKm));
+  check('充电功率落在 45–140 kW', charge.every(item => item.charging!.powerKw >= 45 && item.charging!.powerKw <= 140), charge.map(item => item.charging?.powerKw));
+
+  const jam = simSnapshot('jam', 2520);
+  check('拥堵场景车速 ≤ 25', jam.vehicle.speed <= 25, jam.vehicle.speed);
+  check('剩余时间不短于「按限速跑完」', jam.nav.remainingMin >= Math.round((jam.nav.remainingKm / jam.geo.speedLimit) * 60), [jam.nav.remainingMin, jam.nav.remainingKm]);
+
+  const timeline = [0, 300, 900, 1800, 3600].map(at => simSnapshot('city-cruise', at));
+  check('剩余里程只减不增', timeline.every((item, index) => index === 0 || item.nav.remainingKm <= timeline[index - 1].nav.remainingKm), timeline.map(item => item.nav.remainingKm));
+  check('里程表只增', timeline.every((item, index) => index === 0 || item.vehicle.odometerKm >= timeline[index - 1].vehicle.odometerKm), timeline.map(item => item.vehicle.odometerKm));
+  check('电量下降时续航同步下降', timeline.every((item, index) => index === 0 || item.energy.rangeKm <= timeline[index - 1].energy.rangeKm), timeline.map(item => [item.energy.soc, item.energy.rangeKm]));
+
+  const tracksOk = names.every(name =>
+    [0, 120, 400, 1500, 5000].every(at => {
+      const media = simSnapshot(name, at).media;
+      return media.positionSec >= 0 && media.positionSec <= media.durationSec;
+    }),
+  );
+  check('曲目进度永远落在这一首的长度里', tracksOk);
+
+  const fuel = simSnapshot('fuel-city', 1500);
+  check(
+    '燃油场景给出油量 / 水温 / 转速 / 瞬时油耗',
+    fuel.energy.kind === 'combustion' && (fuel.energy.fuelLevelPct ?? 0) > 0 && (fuel.energy.coolantC ?? 0) >= 88 && (fuel.energy.rpm ?? 0) > 700 && (fuel.energy.fuelL100 ?? 0) >= 6,
+    fuel.energy,
+  );
+  check('纯电场景不给油量', simSnapshot('city-cruise', 600).energy.fuelLevelPct === null, simSnapshot('city-cruise', 600).energy);
+  const arrival = simSnapshot('arrival', 900);
+  check('即将到达场景剩余 < 800 米且车速在降', arrival.nav.remainingKm <= 0.8 && arrival.vehicle.speed < 34, [arrival.nav.remainingKm, arrival.vehicle.speed]);
+  const rainy = simSnapshot('rain-night', 1200);
+  check('雨夜场景给出雾灯 / 雨刮 / 除霜 / 方向盘加热', rainy.vehicle.lights.includes('雾灯') && rainy.vehicle.wiper === '间歇' && rainy.climate.defrost && rainy.climate.steeringWheelHeat, {
+    灯光: rainy.vehicle.lights,
+    雨刮: rainy.vehicle.wiper,
+    除霜: rainy.climate.defrost,
+  });
+}
+
+console.log('\n16. 模拟读数并进场景：块写过的一个都不动');
+{
+  const snapshot = simSnapshot('city-cruise', 900);
+  const script = 'SPEED 90\nROUTE 12 30\nSTATUS 07:15\nCLIMATE 主驾 26 度\nMEDIA 音量 55';
+  const parsed = parseHmiBlocks(script);
+  const explicit = explicitFromBlocks(parsed.blocks);
+  const base = compileHmiBlocks(parsed.blocks, '市区巡航');
+  const merged = simMergeHmiData(base.data, snapshot, explicit, {archetype: 'navigation'});
+  const data = applySimPatch(base.data, merged.patch);
+  check('SPEED 块写过的车速不被模拟覆盖', data.speed === 90, [data.speed, snapshot.vehicle.speed]);
+  check('ROUTE 块写过的剩余不被覆盖', (data.route as Json).distance === '12' && (data.route as Json).time === '30', data.route);
+  check('STATUS 块写过的时钟不被覆盖', (data.status as Json).text === '07:15', data.status);
+  check('主驾温度保留、副驾由模拟补齐', (data.climate as Json).driver === '26°' && String((data.climate as Json).passenger).endsWith('°'), data.climate);
+  check('MEDIA 块写过的音量保留', (data.media as Json).volume === 55, data.media);
+  check('没写过的媒体进度由模拟补齐', Boolean((data.media as Json).position), data.media);
+
+  const song = simMergeHmiData(base.data, snapshot, explicitFromBlocks(parseHmiBlocks('MEDIA 夜航').blocks), {archetype: 'media'});
+  check('用户点名歌曲时不硬塞模拟进度', song.patch.media === undefined || !('position' in (song.patch.media as Json)), song.patch.media);
+  check('媒体卡改用音量，不拿模拟曲目的时长冒充', !song.cards.some(card => /\d:\d\d/.test(card.body)), song.cards.map(card => card.body));
+
+  check('模拟卡最多 2 张', merged.cards.length <= 2, merged.cards.map(card => card.title));
+  check('卡标题不带空格（可直接当 CARD 行标题）', merged.cards.every(card => !/\s/.test(card.title)), merged.cards.map(card => card.title));
+  check('卡正文不太长（HUD 一行放得下）', merged.cards.every(card => card.body.length <= 30), merged.cards.map(card => card.body.length));
+  const allCards = ['city-cruise', 'jam', 'highway-acc', 'parking-search', 'charging', 'arrival', 'rain-night', 'fuel-city'].flatMap(name =>
+    simMergeHmiData({}, simSnapshot(name, 600), {}, {archetype: archetypeFromRequest(name)}).cards.map(card => `${name}:${card.title}`),
+  );
+  check('每个预设都能给出卡', ['city-cruise', 'jam', 'highway-acc', 'parking-search', 'charging', 'arrival', 'rain-night', 'fuel-city'].every(name => allCards.some(item => item.startsWith(`${name}:`))), allCards);
+
+  const withUserCard = compile('CARD 车辆状态 用户自己写的正文', '市区巡航');
+  const merged2 = simMergeHmiData(withUserCard.compiled.data, snapshot, explicitFromBlocks(withUserCard.parsed.blocks), {archetype: 'navigation'});
+  const total = [ ...((withUserCard.compiled.data.cards as Json[]) ?? []), ...merged2.cards ];
+  check('用户卡 + 模拟卡总共 ≤ 3', total.length <= 3, total.map(card => card.title));
+  check('用户写过的同名卡不重复加', !merged2.cards.some(card => card.title === '车辆状态'), merged2.cards.map(card => card.title));
+
+  const injected = compile(['SPEED 18', 'CARD 路况·限速 模拟正文'].join('\n'), '市区拥堵');
+  const hudAssets = of(injected, 'HmiText').filter(component => JSON.stringify(component).includes('/cards/'));
+  check('注入的 CARD 真的开出了 HUD 绑定', hudAssets.length >= 2, hudAssets.length);
+}
+
+console.log('\n17. 模拟车控：派生数跟着重算，非法指令给明确错误');
+{
+  const controlled = simControl('city-cruise', 300, [
+    {domain: 'climate', key: 'driverSetC', value: 28},
+    {domain: 'climate', key: 'recirc', value: '外循环'},
+    {domain: 'media', key: 'volume', value: 70},
+    {domain: 'adas', key: 'acc', value: true},
+    {domain: 'vehicle', key: 'lights', value: '近光+雾灯'},
+    {domain: 'energy', key: 'soc', value: 30},
+  ]);
+  check('合法指令全部生效', controlled.errors.length === 0 && controlled.applied.length === 6, [controlled.applied, controlled.errors]);
+  check('主驾温度改到 28°', controlled.snapshot.climate.driverSetC === 28, controlled.snapshot.climate.driverSetC);
+  check('循环模式改到外循环', controlled.snapshot.climate.recirc === '外循环', controlled.snapshot.climate.recirc);
+  check('音量改到 70', controlled.snapshot.media.volume === 70, controlled.snapshot.media.volume);
+  check('ACC 打开后跟车距离有值', controlled.snapshot.adas.acc && controlled.snapshot.adas.accGapSteps != null, controlled.snapshot.adas);
+  check('灯光指令生效', controlled.snapshot.vehicle.lights === '近光+雾灯', controlled.snapshot.vehicle.lights);
+  check('SOC 改到 30% 后续航同步缩水', controlled.snapshot.energy.soc === 30 && controlled.snapshot.energy.rangeKm < simSnapshot('city-cruise', 300).energy.rangeKm, [controlled.snapshot.energy.soc, controlled.snapshot.energy.rangeKm]);
+  check('生效的指令记在快照 controls 里', Object.keys(controlled.snapshot.controls).length === 6, controlled.snapshot.controls);
+
+  const bad = simControl('jam', 600, [
+    {domain: 'brake', key: 'pressure', value: 1},
+    {domain: 'climate', key: 'seatTemp', value: 2},
+    {domain: 'climate', key: 'driverSetC', value: 128},
+    {domain: 'media', key: 'volume', value: '很大'},
+  ]);
+  check('非法指令逐条报错', bad.errors.length === 4, bad.errors);
+  check('报错说清是哪一条', bad.errors.some(item => item.includes('brake')) && bad.errors.some(item => item.includes('seatTemp')) && bad.errors.some(item => item.includes('128')), bad.errors);
+  check('非法指令没有偷偷改读数', bad.snapshot.climate.driverSetC === simSnapshot('jam', 600).climate.driverSetC, bad.snapshot.climate.driverSetC);
+
+  const fuelSoc = simControl('fuel-city', 300, [{domain: 'energy', key: 'soc', value: 40}]);
+  check('给油车发 SOC 指令会被挡下并说明', fuelSoc.errors.length === 1 && fuelSoc.errors[0].includes('fuel-city'), fuelSoc.errors);
+}
+
+console.log('\n18. 局部按钮的子界面：每个会开界面的热区都预生成，且只有一层');
+{
+  // 五个原型各来一场：每场都该有子界面清单，而且清单里的每一张界面都要能独立编译出来。
+  const scenes: [string, string, string][] = [
+    ['导航（3D）', '3D 立体 导航中，剩余 12 公里 25 分钟', 'SCREEN 3d navigation\nSPEED 45\nNAV 268米后 进入 世纪大道西辅路\nROUTE 8 19\nSTATUS 10:21'],
+    ['导航（2D）', '2D 平面 导航中，剩余 12 公里 25 分钟', 'SCREEN 2d navigation\nSPEED 45\nNAV 268米后 进入 世纪大道西辅路\nROUTE 8 19'],
+    ['找车位', '2D 平面 找附近的停车场，时速 45', 'SCREEN 2d parking\nSPEED 12\nCARD 附近停车场 中央商场 · 180 米 · 有空位\nCARD 地下车位 老码头地下库 B2 · 420 米'],
+    ['空调', '空调调到 22 度，除霜打开', 'SCREEN 3d climate\nSTATUS 07:15\nCARD 座舱温度 主驾 22° · 副驾 24° · 内循环'],
+    ['媒体', '放一首歌，音量 40', 'SCREEN 3d media\nMEDIA 夜航 港口电台 音量 40\nCARD 正在播放 夜航 · 港口电台'],
+  ];
+
+  type ChildScene = {key: string; label: string; hotspots: string[]; actions: string[]; prompt: string; script: string};
+  const infos = scenes.map(([label, request, script]) => {
+    const result = compile(script, request);
+    const root = result.normalized.components.find(component => component.id === 'root');
+    const children = (root?.childScenes ?? []) as ChildScene[];
+    return {label, result, root, children};
+  });
+
+  check('每场都带子界面清单（root.childScenes 是数组）', infos.every(info => Array.isArray(info.root?.childScenes)), infos.map(info => info.children.length));
+  check('每场子界面 ≥ 3 张', infos.every(info => info.children.length >= 3), infos.map(info => [info.label, info.children.length]));
+  check('子界面 key 在同一场里不重复', infos.every(info => new Set(info.children.map(child => child.key)).size === info.children.length), infos.map(info => info.children.map(child => child.key)));
+  check(
+    '每条子界面都有 key / label / prompt / script / 触发热区',
+    infos.every(info =>
+      info.children.every(
+        child =>
+          Boolean(child.key) &&
+          Boolean(child.label) &&
+          Boolean(child.prompt) &&
+          typeof child.script === 'string' &&
+          child.script.includes('SCREEN ') &&
+          Array.isArray(child.hotspots) &&
+          child.hotspots.length > 0,
+      ),
+    ),
+  );
+  check(
+    '子界面继承父场景变体（2D 屏的子界面也是 2D）',
+    infos.every(info =>
+      info.children.every(child => {
+        const expected = info.result.normalized.components[0].variant as string;
+        return child.script.includes(`SCREEN ${expected} `);
+      }),
+    ),
+  );
+
+  // 覆盖性：任何「会打开界面」的热区都必须在清单里出现过，否则点了就没新界面。
+  const opens = new Set(['open_media', 'open_phone', 'open_vehicle_menu', 'select_card', 'focus_route', 'exit_navigation']);
+  const uncovered: string[] = [];
+  const unknown: string[] = [];
+  for (const info of infos) {
+    const covered = new Set(info.children.flatMap(child => child.hotspots));
+    for (const hotspot of of(info.result, 'HmiHotspot')) {
+      const name = ((hotspot.action as {event?: {name?: string}} | undefined)?.event?.name ?? '') as string;
+      if (!name) continue;
+      if (opens.has(name)) {
+        if (!covered.has(String(hotspot.id))) uncovered.push(`${info.label}:${String(hotspot.id)}:${name}`);
+        continue;
+      }
+      const inPlace =
+        name.startsWith('toggle_') ||
+        ['next_instruction', 'toggle_route_pause', 'toggle_compass', 'toggle_layers', 'cycle_fan_level', 'cycle_volume', 'raise_temp', 'zoom_in', 'zoom_out', 'recenter_map', 'select_poi', 'navigate_back'].includes(name);
+      if (!inPlace) unknown.push(`${info.label}:${name}`);
+    }
+  }
+  check('会开界面的热区 100% 有预生成子界面', uncovered.length === 0, uncovered);
+  check('没有既不属于「开界面」也不属于「就地改读数」的动作', unknown.length === 0, unknown);
+
+  // 深度是**两层**：子界面里的「开界面」动作只能是
+  //   ① 主界面已有一级界面的同级切换（tab 栏观感）；
+  //   ② 它自己 HUD 卡对应的卡片详情（第二层，key 只能是 `card-<下标>`）。
+  // 二级界面里的清单端上不再下钻（策略在 `demo/src/App.tsx` 的 `startPrefetch`：只把一级清单里没有的 key 排进队列）。
+  const nested: string[] = [];
+  const childCompileFail: string[] = [];
+  const level2: string[] = [];
+  const cardMissing: string[] = [];
+  for (const info of infos) {
+    const parentActions = new Set(info.children.flatMap(child => child.actions));
+    const parentKeys = new Set(info.children.map(child => child.key));
+    for (const child of info.children) {
+      const childResult = compile(child.script, child.prompt);
+      if (!childResult.normalized.ok) childCompileFail.push(`${info.label}:${child.key}`);
+      const childRoot = childResult.normalized.components.find(component => component.id === 'root');
+      const grand = (childRoot?.childScenes ?? []) as ChildScene[];
+      for (const hotspot of of(childResult, 'HmiHotspot')) {
+        const name = ((hotspot.action as {event?: {name?: string}} | undefined)?.event?.name ?? '') as string;
+        if (!opens.has(name)) continue;
+        // ① 主界面已经有这张同级界面：切过去就行
+        if (parentActions.has(name)) continue;
+        // ② 子界面自己的清单里，这个热区对应的是卡片详情（第二层）
+        const detail = grand.find(entry => entry.hotspots.includes(String(hotspot.id)));
+        if (name === 'select_card' && detail && detail.key.startsWith('card-')) {
+          level2.push(`${info.label}:${child.key}:${detail.key}`);
+          continue;
+        }
+        nested.push(`${info.label}:${child.key}:${hotspot.id}:${name}`);
+      }
+      // 子界面自己的清单里只允许「一级已有的 key」和「card-<下标>」；出现别的 key 就是冒出了第三层。
+      for (const entry of grand) {
+        if (parentKeys.has(entry.key) || entry.key.startsWith('card-')) continue;
+        nested.push(`${info.label}:${child.key}:清单里的怪 key ${entry.key}`);
+      }
+      if (of(childResult, 'HmiHotspot').some(hotspot => ((hotspot.action as {event?: {name?: string}} | undefined)?.event?.name ?? '') === 'select_card') && !grand.some(entry => entry.key.startsWith('card-'))) {
+        cardMissing.push(`${info.label}:${child.key}`);
+      }
+      // 子界面本身也要是一张完整车机画面，不能只剩几个字
+      if (of(childResult, 'HmiAsset').length < 8 || of(childResult, 'HmiText').length < 6) {
+        childCompileFail.push(`${info.label}:${child.key}:太薄`);
+      }
+    }
+  }
+  check('每张子界面都能独立编译成完整车机画面', childCompileFail.length === 0, childCompileFail);
+  check('子界面里再点「开界面」：兄弟动作切同级、卡片动作进第二层（不会冒出第三层）', nested.length === 0, nested);
+  check('子界面上的卡片各有一张自己的详情（第二层 key 是 card-<下标>）', cardMissing.length === 0 && level2.length > 0, {
+    level2: level2.slice(0, 6),
+    missing: cardMissing,
+  });
+
+  // 卡片是按卡片各开一张：两张卡不应该共用同一张详情界面。
+  const parking = infos.find(info => info.label === '找车位');
+  const cardChildren = parking?.children.filter(child => child.key.startsWith('card-')) ?? [];
+  check('两张卡片各有一张详情子界面', cardChildren.length === 2, cardChildren.map(child => [child.key, child.label]));
+
+  // 整块对照模式（MODE 整块）只有 1 个热区（音量），是就地动作 → 不生成子界面也说得通。
+  const panel = compile('MODE 整块\nSCREEN 3d navigation\nSTATUS 10:21', '导航中');
+  const panelRoot = panel.normalized.components.find(component => component.id === 'root');
+  const panelChildren = (panelRoot?.childScenes ?? []) as ChildScene[];
+  check('MODE 整块：没有会开界面的热区就不硬塞子界面', panelChildren.length === 0 && of(panel, 'HmiHotspot').length <= 2, {
+    children: panelChildren.length,
+    hotspots: of(panel, 'HmiHotspot').length,
+  });
+
+  // 落盘的示例产物也要对得上：`childScenes` 是组件属性，被 normalizeComponents 剥掉过一次，
+  // 这个回归必须守在产物层面（编译出来的清单对、文件里的清单也得在）。
+  const expectedChildren: [string, number][] = [
+    ['40_hmi-navigation.json', 5],
+    ['41_hmi-navigation-2d.json', 5],
+    ['42_hmi-cockpit-assets.json', 5],
+    ['43_hmi-parking.json', 5],
+    ['44_hmi-media.json', 5],
+    ['45_hmi-climate.json', 5],
+    ['46_hmi-navigation-panel.json', 0],
+  ];
+  const onDisk = expectedChildren.map(([file, want]) => {
+    let root: Json | undefined;
+    try {
+      const payload = JSON.parse(readFileSync(new URL(`../public/examples/${file}`, import.meta.url), 'utf8')) as {
+        messages?: Json[];
+      };
+      const components = (payload.messages ?? [])
+        .map(message => message.updateComponents as Json | undefined)
+        .find(update => update && Array.isArray(update.components));
+      root = ((components?.components ?? []) as Json[]).find(component => component.id === 'root');
+    } catch {
+      root = undefined;
+    }
+    return {file, want, root, children: (root?.childScenes ?? []) as ChildScene[] };
+  });
+  check(
+    '示例产物里 root.childScenes 数量与编译器一致（没被 normalize 剥掉）',
+    onDisk.every(item => item.root !== undefined && item.children.length === item.want),
+    onDisk.map(item => [item.file, item.children.length, item.want]),
+  );
+  check(
+    '示例里的子界面不塞 surfaceId（id 由端上按 <主>#<key> 派生）',
+    onDisk.every(item => item.children.every(child => !('surfaceId' in child))),
+  );
+  check(
+    '示例里每条子界面都带 prompt 与 SCREEN 脚本（端上只按这两样去取）',
+    onDisk.every(item => item.children.every(child => child.prompt.length > 0 && child.script.includes('SCREEN '))),
+  );
+}
+
+console.log('\n19. 音乐播放器：整屏播放器原型（player 槽）');
+{
+  const music = compile('', '我要听音乐');
+  const comps = music.normalized.components;
+  const root = rootOf(music);
+  check('「我要听音乐」按 music 原型路由', archetypeFromRequest('我要听音乐') === 'music', archetypeFromRequest('我要听音乐'));
+  check(
+    '播放器用 player 槽，不带 hud',
+    Array.isArray(root?.slots) && (root.slots as string[]).includes('player') && !(root.slots as string[]).includes('hud'),
+    root?.slots,
+  );
+  check(
+    '整屏底板盖住地图（1920x1200 不透明面板打底）',
+    comps.some(c => c.component === 'HmiPanel' && c.x === 0 && c.y === 0 && c.width === 1920 && c.height === 1200),
+    comps.filter(c => c.component === 'HmiPanel').slice(0, 3),
+  );
+  check('封面画着音符', comps.some(c => c.component === 'HmiText' && c.text === '♪'));
+  check(
+    '曲名 / 歌手 / 进度绑到 /media',
+    ['/media/title', '/media/artist', '/media/position'].every(path =>
+      comps.some(c => c.component === 'HmiText' && JSON.stringify(c.text ?? '').includes(path)),
+    ),
+    of(music, 'HmiText').map(c => c.text).slice(0, 4),
+  );
+  check(
+    '播放列表三行都绑到数组路径',
+    [0, 1, 2].every(index =>
+      comps.some(c => c.component === 'HmiText' && JSON.stringify(c.text ?? '').includes(`/media/playlist/${index}/title`)),
+    ),
+  );
+  check(
+    '播放控制是就地读数热区（不换界面）',
+    ['toggle_play', 'prev_track', 'next_track'].every(name =>
+      comps.some(component => component.component === 'HmiHotspot' && (component.action as Json)?.event?.name === name),
+    ),
+    of(music, 'HmiHotspot').map(c => (c.action as Json)?.event),
+  );
+  check('播放器的数据里带三首歌', ((music.compiled.data.media as Json).playlist as unknown[]).length === 3);
+  const generic = compile('MEDIA 音乐 音量 40', '我要听音乐');
+  const genericMedia = generic.compiled.data.media as Json;
+  const pick = genericMedia.playlist as Json[];
+  check(
+    '「音乐」这种泛化词不会当成歌名（改成随机挑一首热歌，曲目/歌手/时长一致）',
+    typeof genericMedia.title === 'string' && ['夜航', '城市灯火', '晚风情报'].includes(genericMedia.title as string)
+      && pick.some(row => row.title === genericMedia.title && row.duration === genericMedia.duration),
+    {title: genericMedia.title, duration: genericMedia.duration},
+  );
+  check('泛化词进来的那次请求也带完整歌单', (pick ?? []).length === 3 && genericMedia.playlistId !== undefined);
+  const twoD = compile('SCREEN 2d music', '我要听音乐');
+  check(
+    '2D 请求也是播放器（2D 变体 + player 槽）',
+    twoD.compiled.variant === '2d' && (twoD.normalized.components.find(c => c.id === 'root')?.slots as string[])?.includes('player'),
+    {variant: twoD.compiled.variant},
+  );
+  check('「电台 / 媒体」这类请求还是媒体卡原型', archetypeFromRequest('电台节目') === 'media', archetypeFromRequest('电台节目'));
+  const kids = ((root?.childScenes ?? []) as Json[]).map(child => String(child.key));
+  check(
+    '播放器车控栏的按钮仍有预生成子界面，且播放器没有卡片子界面',
+    kids.length >= 3 && !kids.some(key => key.startsWith('card-')),
+    kids,
+  );
+}
+
+console.log('\n20. 意图层 / SceneSpec / 几何闸');
+{
+  const scenes: [string, string][] = [
+    ['导航去世纪大道，剩余 20 公里 36 分钟，时速 63', 'navigation'],
+    ['找附近的停车场，最近 180 米', 'parking'],
+    ['空调主驾 22 度副驾 24 度', 'climate'],
+    ['听音乐', 'music'],
+    ['玩一局赛车游戏，得分 1200', 'game'],
+    ['小憩 30 分钟，14:30 唤醒', 'rest'],
+    ['仪表盘，D 挡，时速 88', 'cluster'],
+    ['自适应巡航跟车 2 格', 'adas'],
+  ];
+  for (const [request, want] of scenes) {
+    const intent = parseIntent(request);
+    check('「' + request + '」→ ' + want, intent.spec.archetype === want, intent.spec.archetype);
+    const compiled = compileSceneSpec(intent.spec);
+    const normalized = normalizeComponents(compiled.components);
+    const geometry = validateGeometry(normalized.components);
+    check('  ' + want + ' 编译通过', normalized.ok && compiled.ok, {errors: normalized.errors, issues: compiled.issues});
+    check('  ' + want + ' 几何通过', geometry.ok, geometry.errors);
+  }
+
+  const spec = parseIntent('找附近的停车场，最近 180 米，时速 0').spec;
+  const a = compileSceneSpec(spec);
+  const b = compileSceneSpec(JSON.parse(JSON.stringify(spec)));
+  check(
+    '同一 SceneSpec 两次编译组件树一致（确定性）',
+    JSON.stringify(a.components) === JSON.stringify(b.components),
+    {a: a.components.length, b: b.components.length},
+  );
+  check('SceneSpec 的槽位是权威的：只留 map/status/dash', (() => {
+    const onlyMap = compileSceneSpec({...spec, slots: {map: '3d', status: 'status', dash: 'vehicle-controls'}});
+    const root = onlyMap.components.find(component => component.id === 'root');
+    const slots = (root?.slots as string[]) ?? [];
+    return slots.every(slot => ['status', 'dash'].includes(slot));
+  })(), 'slots');
+  check('SceneSpec data 支持 JSON Pointer 写法', (() => {
+    const compiled = compileSceneSpec({...spec, slots: {}, data: {'/route/time': '18', '/speed': 42}});
+    return compiled.data.route?.time === '18' && compiled.data.speed === 42;
+  })());
+  check('SceneSpec 不认识的槽位只告警不崩', (() => {
+    const result = normalizeSceneSpec({...spec, slots: {map: '3d', bogus: true}});
+    return result.spec !== null && result.issues.some(issue => issue.path.includes('bogus'));
+  })());
+  const confidence = parseIntent('小憩 30 分钟').spec.source?.confidence ?? 0;
+  check('confidence 是两位小数', Math.abs(confidence * 100 - Math.round(confidence * 100)) < 1e-9, confidence);
+
+  const facts = factsToData({speed: {value: 500, unit: 'km/h', source: 'obd'}, 'climate.driverTemp': {value: 22, unit: '°C'}});
+  check('外部数据：车速 500 夹到 300 并告警', facts.data.speed === 300 && facts.warnings.length === 1, facts);
+  check('外部数据：主驾温度变成 22°', facts.data.climate?.driver === '22°', facts.data.climate);
+  const intentWithFacts = parseIntent('找附近的停车场', {facts: {speed: 12}});
+  check('外部数据并进意图：车速 12 覆盖默认', intentWithFacts.spec.data.speed === 12, intentWithFacts.spec.data.speed);
+
+  const bad = normalizeComponents([{id: 'root', component: 'HmiScreen', children: ['hot']}, {
+    id: 'hot', component: 'HmiHotspot', x: 2000, y: 10, width: 40, height: 40,
+    action: {event: {name: 'tap'}},
+  }]);
+  const badGeometry = validateGeometry(bad.components);
+  check('几何闸抓越界', badGeometry.errors.some(error => error.includes('越界')), badGeometry.errors);
+  check('几何闸抓过小热区', badGeometry.errors.some(error => error.includes('44×44')), badGeometry.errors);
 }
 
 console.log(failures ? `\n${failures} 项失败` : '\n全部通过');

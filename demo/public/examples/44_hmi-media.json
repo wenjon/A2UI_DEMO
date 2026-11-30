@@ -73,6 +73,68 @@
               "text39",
               "iconExtra40"
             ],
+            "childScenes": [
+              {
+                "key": "card-0",
+                "label": "正在播放",
+                "actions": [
+                  "select_card"
+                ],
+                "hotspots": [
+                  "hot4"
+                ],
+                "prompt": "卡片详情：正在播放",
+                "script": "SCREEN 3d media\nSPEED 42\nSTATUS 21:50\nCARD 正在播放 夜航 · 港口电台 FM 92.1 · 2:14 / 4:38\nCARD 相关内容 附近的充电站 · 停车场 · 服务区"
+              },
+              {
+                "key": "card-1",
+                "label": "音量",
+                "actions": [
+                  "select_card"
+                ],
+                "hotspots": [
+                  "hot8"
+                ],
+                "prompt": "卡片详情：音量",
+                "script": "SCREEN 3d media\nSPEED 42\nSTATUS 21:50\nCARD 音量 42 点车控栏右侧音量图标可循环\nCARD 相关内容 附近的充电站 · 停车场 · 服务区"
+              },
+              {
+                "key": "vehicle",
+                "label": "车辆与座舱",
+                "actions": [
+                  "open_vehicle_menu"
+                ],
+                "hotspots": [
+                  "hot14"
+                ],
+                "prompt": "车辆与座舱界面：座舱温度、车辆状态，能开除霜 / 加热 / 座椅加热",
+                "script": "SCREEN 3d climate\nSPEED 0\nSTATUS 21:49\nCARD 座舱状态 主驾 22° · 副驾 24° · 风量 2 档\nCARD 车辆状态 车速 0 km/h · 电量 62% · 胎压正常\nCONTROL defrost toggle_defrost 除霜\nCONTROL heater toggle_heater 加热\nCONTROL seat-driver toggle_seat_heat 主驾座椅\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "media",
+                "label": "媒体播放",
+                "actions": [
+                  "open_media"
+                ],
+                "hotspots": [
+                  "hot30"
+                ],
+                "prompt": "媒体播放界面：正在播放的歌、播放列表，底部车控栏可调音量",
+                "script": "SCREEN 3d media\nSPEED 62\nSTATUS 21:47\nCARD 正在播放 夜航 · 港口电台 FM 92.1 · 2:14 / 4:38\nCARD 播放列表 夜航 / 港口电台 / 晚风（3 首）\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "phone",
+                "label": "电话",
+                "actions": [
+                  "open_phone"
+                ],
+                "hotspots": [
+                  "hot32"
+                ],
+                "prompt": "电话界面：当前通话与通话记录",
+                "script": "SCREEN 3d media\nSPEED 0\nSTATUS 21:48\nCARD 正在通话 妈妈 · 00:42\nCARD 通话记录 妈妈 09:12 · 同事 昨天 · 4S 店 周一\nCONTROL volume cycle_volume 音量"
+              }
+            ],
             "hiddenAssets": [
               "speedometer-3d-plate",
               "vehicle-model3",
@@ -114,7 +176,9 @@
           {
             "id": "cardText2",
             "component": "HmiText",
-            "text": "正在播放",
+            "text": {
+              "path": "/cards/0/title"
+            },
             "x": 628,
             "y": 162,
             "size": 34,
@@ -125,7 +189,9 @@
           {
             "id": "cardText3",
             "component": "HmiText",
-            "text": "夜航 · 港口电台 FM 92.1 · 2:14 / 4:38",
+            "text": {
+              "path": "/cards/0/body"
+            },
             "x": 628,
             "y": 208,
             "size": 24,
@@ -167,7 +233,9 @@
           {
             "id": "cardText6",
             "component": "HmiText",
-            "text": "音量",
+            "text": {
+              "path": "/cards/1/title"
+            },
             "x": 628,
             "y": 328,
             "size": 34,
@@ -178,7 +246,9 @@
           {
             "id": "cardText7",
             "component": "HmiText",
-            "text": "42 点车控栏右侧音量图标可循环",
+            "text": {
+              "path": "/cards/1/body"
+            },
             "x": 628,
             "y": 374,
             "size": 24,
@@ -567,7 +637,7 @@
             "id": "hot34",
             "component": "HmiHotspot",
             "x": 1702,
-            "y": 1076,
+            "y": 1072,
             "width": 66,
             "height": 128,
             "action": {

@@ -91,8 +91,8 @@ BUTTON 登录 login
 `mode: "hmi"`。小模型只写车机上要变的那几行，画面由服务端按素材注册表**组装**出来：
 
 ```text
-拆解   52 个原稿素材 + 74 个细粒度部件（group:"parts"）→ 注册表 demo/shared/hmi-registry.json（126 条目 + 10 个带 capacity 的槽位）
-槽位   需求文本 → 原型（navigation / parking / media / climate / arrival）→ 该界面该有哪些槽位、地图画哪些覆盖物
+拆解   60 个原稿素材 + 74 个细粒度部件（group:"parts"）→ 注册表 demo/shared/hmi-registry.json（134 条目 + 10 个带 capacity 的槽位）
+槽位   需求文本 → 原型（navigation / parking / media / music / climate / arrival）→ 该界面该有哪些槽位、地图画哪些覆盖物
 组装   槽位 → HmiAsset + HmiText + HmiHotspot + HmiPanel（root.assembly = "composed"）
 ```
 
@@ -134,10 +134,13 @@ MEDIA 歌名 艺人 音量 60                      媒体状态写进 /media（�
 | 原型 | 关键词别名 | 槽位（不含 map） | 地图覆盖物 | 组件数 |
 | --- | --- | --- | --- | --- |
 | navigation 导航中 | 导航 / 巡航 / nav / driving | status,nav,route,gauge,buttons,zoom,progress,dash | 不点名（照旧画全部） | 56 |
-| parking 找车位 | 停车 / 车位 / parking | status,hud,gauge,buttons,dash | poi-parking-3d, location-halo-3d | 37 |
-| media 媒体 | 音乐 / 歌 / 媒体 / 电台 / music / radio | status,hud,gauge,dash | location-halo-3d | 33 |
-| climate 空调 | 空调 / 温度 / 除霜 / 风扇 / 加热 / hvac | status,hud,gauge,dash | location-halo-3d | 32 |
+| parking 找车位 | 停车 / 车位 / parking | status,hud,gauge,buttons,dash | poi-parking-3d, location-halo-3d | 41 |
+| media 媒体 | 歌 / 媒体 / 电台 / 收音机 / radio | status,hud,gauge,dash | location-halo-3d | 36 |
+| music 音乐播放 | 音乐 / 播放器 / music / player | player,status,dash | 无（整屏底板把地图盖住） | 66 |
+| climate 空调 | 空调 / 温度 / 除霜 / 风扇 / 加热 / hvac | status,hud,gauge,dash | location-halo-3d | 36 |
 | arrival 即将到达 | 到达 / 终点 / 抵达 / arrival | status,nav,route,gauge,progress,dash | poi-parking-3d, location-halo-3d | 49 |
+
+`music` 的 `player` 槽是整屏播放器（封面 `♪` / 曲目 / 进度 / 播放控制 / 三行播放列表），先用一块 1920×1200 不透明 `HmiPanel` 把地图盖掉；控制热区是 `prev_track / toggle_play / next_track`（就地读数，不换界面），所以播放器没有卡片详情子界面，只有车控栏的 `vehicle / media / phone` 三张（那三张子界面自己的卡片详情仍会预取，设备上共 9 张）。美术是画的、不是原稿导出的，原因见 `openspec/specs/car-screen-rendering/spec.md` 已知边界第 13 条。
 
 `POI` / `MAP` 点名的覆盖物优先于原型默认值，最多 `map` 槽位的 capacity（12）个。
 
@@ -208,26 +211,50 @@ node demo/server/hmi-cli.ts --model --prompt "空调调到 26 度，风量 1 档
 
 | 文件 | 内容 |
 | --- | --- |
-| `40_hmi-navigation.json` / `41_hmi-navigation-2d.json` | 手写整块挂件（原稿外观）3D / 2D |
+| `40_hmi-navigation.json` / `41_hmi-navigation-2d.json` | 组件级组装（`SCREEN 3d navigation` / `SCREEN 2d navigation`）：56 件 / 20 热区 / 5 张子界面，3D / 2D |
 | `42_hmi-cockpit-assets.json` | navigation 组装版：59 件，槽位 status,nav,route,gauge,buttons,zoom,progress,dash，覆盖物 poi-parking-3d, poi-garden-3d |
 | `43_hmi-parking.json` | parking 组装版：48 件（含 `SHOW 缩放`、2 张 `CARD`），槽位 status,hud,gauge,buttons,dash,zoom |
 | `44_hmi-media.json` | media 组装版：41 件（含 `ICON 商场`），槽位 status,hud,gauge,dash |
 | `45_hmi-climate.json` | climate 组装版：38 件（含 `HIDE 时速表`），槽位 status,hud,dash |
 | `46_hmi-navigation-panel.json` | `MODE 整块` 对照：13 件，8 个整块挂件 + 活字时钟 + 音量热区 |
 
-`42`–`46` 由 `node demo/server/gen-example-hmi.ts` 用同一台编译器生成，每份都带 `updateDataModel`。
+`40`–`46` 全部由 `node demo/server/gen-example-hmi.ts` 用同一台编译器生成（7 份 / 311 个组件 / 0 条 warning），每份都带 `updateDataModel`；加上 44 份官方 basic catalog 示例，左侧一共 51 个示例。
 
 验证这条链路：
 
 ```powershell
 node sketch-tools/decompose-artboard.js --verify   # 拆解校验：3D 41 件 / 2D 33 件，漏墨 0
-node sketch-tools/gen-hmi-registry.js              # 重建注册表（126 条目 + 10 槽位）
+node sketch-tools/gen-hmi-registry.js              # 重建注册表（134 条目 + 10 槽位）
 node sketch-tools/sync-demo-assets.js              # 把 SVG（含 parts/）同步到 demo/public/hmi
 node demo/server/hmi-cli.ts --prompt "找附近的停车场，时速 60"
-node demo/server/gen-example-hmi.ts                # 重建示例 42–46 和 manifest.json
+node demo/server/hmi-cli.ts --prompt "我要听音乐"   # 整屏播放器（music 原型，66 件）
+node demo/server/gen-example-hmi.ts                # 重建示例 40–46 和 manifest.json
 node demo/server/selftest-hmi.ts                   # 不依赖模型和浏览器的编译 / 校验自检（应输出「全部通过」）
 node sketch-tools/check-hmi-layout.js              # 浏览器实测坐标 vs 注册表坐标（偏差必须为 0）
 ```
+
+## 局部按钮的子界面（预生成、不展示、点了立刻切）
+
+车机画面上的「换一屏」热区（车控栏的车辆 / 媒体 / 电话、HUD 卡片、导航卡的全程、地图上的退出）在服务端就登记成 `root.childScenes`：`key / label / actions / hotspots / prompt / script`。端上主界面先出，再按清单**串行**（并发 1）`GET /api/hmi/scene?prompt&script` 取回，建好 surface 但只画当前一屏，点按钮时切过去（实测 8–10 ms）。
+
+深度是**两层**：一级子界面（`media / vehicle / phone / card-<i>`）之间是同级切换，一级界面自己的 HUD 卡再下一层到卡片详情（`<父>#<key>`），二级不再下钻。40 号例因此是 13 张（5 张一级 + 8 张卡片详情）。`music` 播放器没有卡片，只有车控栏的 `vehicle / media / phone` 三张。
+
+动作分档在 `server/hmi-children.ts`：`OPENS_SCREEN`（点了换一屏）与 `IN_PLACE`（就地改读数，含 `toggle_*`、播放器的 `prev_track / next_track`）；两边都没登记的动作名会被自检判 FAIL。
+
+## 后台控制台（`android-demo/server/a2ui_console_server.py`）
+
+`127.0.0.1:8787` 的中枢：`GET /stream` 是长连接（车机页面 `?fit=1&live=1&console=http://127.0.0.1:8787`），发布走 `POST /api/generate {prompt, surfaceKind:'hmi'|…, useModel}` → `POST /api/push {messages}`。车机专用捷径是 `GET /api/hmi/scene?prompt=…&script=…`，返回 `surfaceId="hmi"`、HMI catalog 和完整消息。后台每次生成新起一个 node 进程，所以改了编译器 / 注册表不用重启后台。
+
+车机端（`?fit=1`）只渲染 HMI catalog：控制台「通用界面」或模型直出的 basic catalog 计划卡（`Column / Card / List / Button`）推到车机上时，`src/App.tsx` 的 `ingest` 会把同一 surfaceId 的消息整场丢掉，画面保持上一屏并显示 `通用场景已忽略 · 非车机界面`。桌面预览不受影响。
+
+**控制台里要看播放器，目标界面必须选「车机 HMI」**（请求带 `surfaceKind:"hmi"`）；「通用界面」那一栏仍出 basic catalog 计划卡，到车机上会被上面这条规则拦掉。
+
+```powershell
+python -u android-demo/tools/console_push.py --hmi --prompt "我要听音乐"   # 生成并推送到车机
+python -u android-demo/tools/hmi_live_viewer.py --device 127.0.0.1:16384    # MuMu 上打开实时流页面
+```
+
+完整时序、真机日志与截图画面对照见 `docs/hmi-features-and-sim.md` 第 7、8 节。
 
 ## 接口
 
@@ -260,12 +287,14 @@ node sketch-tools/check-hmi-layout.js              # 浏览器实测坐标 vs �
 - `server/llm.ts`：模型调用与容错解析
 - `server/blocks.ts`：语义块解析与 A2UI 组件树编译
 - `server/hmi-registry.ts`：读 `shared/hmi-registry.json`，素材别名解析、坐标补齐、HMI 组件属性表
-- `server/hmi-archetypes.ts`：场景原型（navigation / parking / media / climate / arrival）、槽位清单与配方、覆盖物
-- `server/hmi-composer.ts`：部件级组装（底板 / 拆解部件 / 活文字 / 热区 / 面板），按槽位容量投放
+- `server/hmi-archetypes.ts`：场景原型（navigation / parking / media / music / climate / arrival）、槽位清单与配方、覆盖物
+- `server/hmi-composer.ts`：部件级组装（底板 / 拆解部件 / 活文字 / 热区 / 面板），按槽位容量投放；`composePlayer` 画整屏播放器
+- `server/hmi-children.ts`：会开界面的动作 → `root.childScenes` 清单，以及动作分档（`OPENS_SCREEN` / `IN_PLACE`）
+- `server/hmi-sim.ts`：车辆状态模拟器（预设 / 快照 / 指令），后台 `/api/sim/*` 与示例共用
 - `server/hmi-blocks.ts`：车机语义块解析与整套 1920×1200 构图编译（含 `MODE 整块` 回退和兜底画面）
 - `server/hmi-cli.ts`：命令行入口，需求文本 → A2UI v0.9 消息（控制台后台的 `surfaceKind:"hmi"` 走这里）
-- `server/gen-example-hmi.ts`：用同一台编译器生成示例 42–46 与 `manifest.json`
-- `server/selftest-hmi.ts`：离线自检（注册表 / 组装 / 原型 / 槽位开关 / 回退）
+- `server/gen-example-hmi.ts`：用同一台编译器生成示例 40–46 与 `manifest.json`
+- `server/selftest-hmi.ts`：离线自检（注册表 / 组装 / 原型 / 槽位开关 / 回退 / 子界面 / 播放器）
 - `server/catalog.ts`：从官方 basic catalog 提取组件属性，并合并 HMI 组件
 - `server/validate.ts`：组件白名单、引用/环/必填校验、素材坐标补齐、v0.9 消息生成
 - `server/generate.ts`：生成流程、失败重试、回退界面
@@ -279,10 +308,13 @@ node sketch-tools/check-hmi-layout.js              # 浏览器实测坐标 vs �
 
 - 语义块编译器覆盖基础表单和卡片场景，不覆盖 Tabs、Modal、List、动态模板等完整
   Catalog 能力。扩展时先改 `server/blocks.ts` 和提示词，再补校验规则。
-- 车机模式只能用注册表里已有的 126 个条目（52 个原稿素材 + 74 个拆解部件 + 10 个槽位）；Sketch 里新增素材后跑
+- 车机模式只能用注册表里已有的 134 个条目（60 个原稿素材 + 74 个拆解部件 + 10 个槽位）；Sketch 里新增素材后跑
   `sketch-tools/decompose-artboard.js` → `sketch-tools/sync-demo-assets.js` → `sketch-tools/gen-hmi-registry.js`，
   提示词、校验、渲染会自动跟上。控件图标（`controls` 组）只导出了 3D 版本，2D 界面的热区沿用同一套，
   2D 自己的拆解部件另有 33 件（3D 41 件）。
+- 播放器（`music` 原型）是唯一没有原稿画板的界面：Sketch 源文件只有 3D / 2D 两张导航画板，注册表里也只有一个
+  `music` 图标，所以封面 / 黑胶盘 / 播放键都是 `HmiPanel` + `HmiText`（`♪`、`‹ ▶ ›`）画的，坐标写死在
+  `server/hmi-composer.ts` 的 `composePlayer`。要换真封面图，得先在 Sketch 补画板再走导出。
 - 默认组装不再依赖烘死文字的整块：状态栏 / 导航卡 / 路线条 / 车控栏上的文字都是 `HmiText` 活字，随 `updateDataModel` 变。
   只有 `MODE 整块`（以及手写的 `40` / `41` 两份示例）会用到烧死文字的整块挂件，那时 `STATUS` 是在原时钟位置盖一层活字。
 - 组件白名单保持封闭，模型不能发明控件。未知组件会被映射或拒绝。

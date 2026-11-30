@@ -95,6 +95,68 @@
               "poi2",
               "label3"
             ],
+            "childScenes": [
+              {
+                "key": "home",
+                "label": "首页",
+                "actions": [
+                  "exit_navigation"
+                ],
+                "hotspots": [
+                  "hot18"
+                ],
+                "prompt": "首页：导航已退出，地图 + 常用入口",
+                "script": "SCREEN 3d media\nSPEED 0\nSTATUS 21:52\nCARD 首页 导航已退出 · 点地图上的车位或媒体图标继续\nCARD 常用 家 · 公司 · 充电站\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "route",
+                "label": "全程路线",
+                "actions": [
+                  "focus_route"
+                ],
+                "hotspots": [
+                  "hot30"
+                ],
+                "prompt": "全程路线界面：整条路线、剩余距离与时间、沿途提示",
+                "script": "SCREEN 3d navigation\nSPEED 45\nSTATUS 21:51\nNAV 268米后 进入 世纪大道西辅路\nROUTE 8 19"
+              },
+              {
+                "key": "vehicle",
+                "label": "车辆与座舱",
+                "actions": [
+                  "open_vehicle_menu"
+                ],
+                "hotspots": [
+                  "hot33"
+                ],
+                "prompt": "车辆与座舱界面：座舱温度、车辆状态，能开除霜 / 加热 / 座椅加热",
+                "script": "SCREEN 3d climate\nSPEED 0\nSTATUS 21:49\nCARD 座舱状态 主驾 22° · 副驾 24° · 风量 2 档\nCARD 车辆状态 车速 0 km/h · 电量 62% · 胎压正常\nCONTROL defrost toggle_defrost 除霜\nCONTROL heater toggle_heater 加热\nCONTROL seat-driver toggle_seat_heat 主驾座椅\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "media",
+                "label": "媒体播放",
+                "actions": [
+                  "open_media"
+                ],
+                "hotspots": [
+                  "hot49"
+                ],
+                "prompt": "媒体播放界面：正在播放的歌、播放列表，底部车控栏可调音量",
+                "script": "SCREEN 3d media\nSPEED 62\nSTATUS 21:47\nCARD 正在播放 夜航 · 港口电台 FM 92.1 · 2:14 / 4:38\nCARD 播放列表 夜航 / 港口电台 / 晚风（3 首）\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "phone",
+                "label": "电话",
+                "actions": [
+                  "open_phone"
+                ],
+                "hotspots": [
+                  "hot51"
+                ],
+                "prompt": "电话界面：当前通话与通话记录",
+                "script": "SCREEN 3d media\nSPEED 0\nSTATUS 21:48\nCARD 正在通话 妈妈 · 00:42\nCARD 通话记录 妈妈 09:12 · 同事 昨天 · 4S 店 周一\nCONTROL volume cycle_volume 音量"
+              }
+            ],
             "hiddenAssets": [
               "nav-instruction-card-3d-plate",
               "3d-nav-turn-icon",
@@ -494,10 +556,10 @@
           {
             "id": "hot30",
             "component": "HmiHotspot",
-            "x": 1764,
+            "x": 1760,
             "y": 120,
-            "width": 36,
-            "height": 120,
+            "width": 44,
+            "height": 685,
             "action": {
               "event": {
                 "name": "focus_route",
@@ -835,7 +897,7 @@
             "id": "hot53",
             "component": "HmiHotspot",
             "x": 1702,
-            "y": 1076,
+            "y": 1072,
             "width": 66,
             "height": 128,
             "action": {
