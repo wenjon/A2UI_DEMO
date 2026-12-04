@@ -158,6 +158,52 @@ const EXAMPLES: ExampleSpec[] = [
       'POI 山河花园 poi-garden-3d',
     ].join('\n'),
   },
+  {
+    file: '47_hmi-navigation-panel-tappable.json',
+    surfaceId: 'hmi-navigation-panel-tappable',
+    name: 'HMI 导航（MODE 整块 可点）',
+    description:
+      '整块挂件的对照版：外观仍是原稿的 8 个整块挂件（assembly:"panel"），但叠上了部件级热区（20 个，和部件级屏同一套动作/绑定），整屏 8 个挂件里能点的是导航卡/路线条/按钮组/缩放/进度条/车控栏，状态栏与时速表只有显示。',
+    request:
+      '导航中：时速 45，268 米后进入世纪大道西辅路，状态栏时钟换成 10:21，整块挂件也要能点',
+    expectArchetype: 'navigation',
+    script: [
+      'MODE 整块 可点',
+      'SPEED 45',
+      'NAV 268米后 进入 世纪大道西辅路',
+      'ROUTE 20 36',
+      'STATUS 10:21',
+      'POI 停车场 poi-parking-3d',
+      'POI 山河花园 poi-garden-3d',
+    ].join('\n'),
+  },
+  {
+    file: '48_hmi-free-cards.json',
+    surfaceId: 'hmi-free-cards',
+    name: 'HMI 自由卡片（充电等待）',
+    description: '自由通道成功例：模板骨架不变，卡片区由 FREE 块拼出 1 张充电卡（底板 + 标题 + 预计时长 + 开始充电热区）。',
+    request: '充完电等 20 分钟，帮我设计一个充电等待的卡片',
+    expectArchetype: 'navigation',
+    script: [
+      'SCREEN 3d navigation',
+      'SPEED 0',
+      'ROUTE 0 0',
+      'FREE {"elements":[{"kind":"panel","x":16,"y":16,"w":360,"h":240,"fill":"#0B1220","radius":20},{"kind":"text","x":40,"y":40,"w":304,"text":"充电中","size":34},{"kind":"text","x":40,"y":96,"w":304,"text":"预计还需 20 分钟","size":26},{"kind":"hotspot","x":40,"y":168,"w":144,"h":48,"action":"custom:start_charging","label":"开始充电"}]}',
+    ].join('\n'),
+  },
+  {
+    file: '49_hmi-free-fallback.json',
+    surfaceId: 'hmi-free-fallback',
+    name: 'HMI 自由卡片（回退 + toast）',
+    description: '自由通道失败例：动作没登记，回退到模板屏，root.notice 让端上弹出「没识别出这个场景」。',
+    request: '充完电等 20 分钟，帮我做个没有现成样式的界面',
+    expectArchetype: 'navigation',
+    script: [
+      'SCREEN 3d navigation',
+      'SPEED 45',
+      'FREE {"elements":[{"kind":"hotspot","x":16,"y":16,"w":48,"h":48,"action":"hack_me","label":"越界"}]}',
+    ].join('\n'),
+  },
 ];
 
 const PANEL_COMPOSITES = [

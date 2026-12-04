@@ -1,0 +1,21 @@
+{
+ "covered": 136,
+ "hit": 134,
+ "rate": 0.9853,
+ "miss": [
+  {
+   "code": "乘员与储物-014",
+   "name": "后排储物触手可及",
+   "family": "空间",
+   "routed": "seat",
+   "score": 2.3
+  },
+  {
+   "code": "乘员与储物-014",
+   "name": "后排储物触手可及",
+   "family": "空间",
+   "routed": "seat",
+   "score": 2.3
+  }
+ ]
+}

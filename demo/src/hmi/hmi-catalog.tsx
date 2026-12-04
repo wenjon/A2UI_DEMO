@@ -1,4 +1,4 @@
-import {createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
+import {createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import {createComponentImplementation} from '@a2ui/react/v0_9';
 import {
   ActionSchema,
@@ -12,6 +12,7 @@ import {
 import {basicCatalog, BASIC_FUNCTIONS} from '@a2ui/web_core/v0_9/basic_catalog';
 import z from 'zod';
 import './hmi.css';
+import {assetBase} from '../local/asset-base';
 import {
   HMI_FIT,
   hmiAssetBox,
@@ -24,7 +25,7 @@ import {
 
 export const HMI_CATALOG_ID = 'https://luckplusone.cfifa.com/a2ui/hmi/catalog.json';
 
-const ASSET = '/hmi';
+const ASSET = assetBase();
 const CN_FONT = '"Hanyi Alibaba-PuHuiTi", "PingFang SC", "Microsoft YaHei", sans-serif';
 const NUM_FONT = '"Bahnschrift", "DIN Alternate", "Helvetica Neue", Arial, sans-serif';
 
@@ -68,6 +69,8 @@ const hmiScreenApi = {
     slots: z.array(z.string()).optional(),
     assembly: z.enum(['composed', 'panel']).optional(),
     childScenes: z.array(childSceneSchema).optional(),
+    notice: z.object({text: z.string(), codes: z.array(z.string()).optional()}).optional(),
+    fallback: z.object({from: z.string(), codes: z.array(z.string()).optional()}).optional(),
   }),
 } satisfies ComponentApi;
 
@@ -97,6 +100,19 @@ const HmiScreen = createComponentImplementation(hmiScreenApi, ({props, buildChil
   }, []);
 
   const children = (props.children ?? []) as unknown as string[];
+  // 每次推送都是新的对象身份，所以同文案重复推送也会重开 3 秒计时。
+  const notice = props.notice as {text?: unknown} | undefined;
+  const noticeText = typeof notice?.text === 'string' ? String(notice.text) : '';
+  const [noticeOpen, setNoticeOpen] = useState(false);
+  useEffect(() => {
+    if (!noticeText) {
+      setNoticeOpen(false);
+      return;
+    }
+    setNoticeOpen(true);
+    const timer = window.setTimeout(() => setNoticeOpen(false), 3000);
+    return () => window.clearTimeout(timer);
+  }, [notice, noticeText]);
   const background = hmiAssetEntry(variant === '3d' ? 'map-city-3d' : 'map-flat-2d');
   // Registry-driven overlays: every map asset of this variant lands at its
   // Sketch canvasRect, so newly exported POIs or routes show up on their own.
@@ -165,6 +181,22 @@ const HmiScreen = createComponentImplementation(hmiScreenApi, ({props, buildChil
             <FragmentNode key={id}>{buildChild(id)}</FragmentNode>
           ))}
         </VariantContext.Provider>
+        {noticeOpen && (
+          <div
+            className="hmi-notice"
+            role="status"
+            onClick={() => setNoticeOpen(false)}
+            style={{
+              position: 'absolute', left: '50%', top: 96, transform: 'translateX(-50%)',
+              zIndex: 60, padding: '14px 28px', borderRadius: 16,
+              background: 'rgba(10,18,30,0.92)', border: '1px solid rgba(96,150,255,0.45)',
+              color: '#ffffff', fontFamily: CN_FONT, fontSize: 24, lineHeight: '32px',
+              cursor: 'pointer', whiteSpace: 'nowrap',
+            }}
+          >
+            {noticeText}
+          </div>
+        )}
       </div>
     </div>
   );

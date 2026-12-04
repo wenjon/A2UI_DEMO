@@ -272,88 +272,6 @@ button{cursor:pointer}
 .homebar{flex:none;height:calc(var(--ph) * .027);display:flex;align-items:center;justify-content:center;background:#FEF7FF}
 .homebar span{width:34%;height:3px;border-radius:99px;background:#1c1b1f;opacity:.75}
 
-/* ----------------------------- A2UI components --------------------------- */
-.a2-surface{display:flex;flex-direction:column;gap:12px;min-height:100%}
-.a2-surface.anim>*{animation:a2In .34s cubic-bezier(.2,.8,.2,1) both}
-.a2-surface.anim>*:nth-child(2){animation-delay:.035s}
-.a2-surface.anim>*:nth-child(3){animation-delay:.07s}
-.a2-surface.anim>*:nth-child(4){animation-delay:.105s}
-@keyframes a2In{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.a2-text{color:#1C1B1F;line-height:1.38;white-space:pre-wrap;word-break:break-word}
-.a2-text.v-h1{font-size:29px;line-height:1.16;font-weight:500;letter-spacing:-.5px}
-.a2-text.v-h2{font-size:24px;line-height:1.18;font-weight:500;letter-spacing:-.35px}
-.a2-text.v-h3{font-size:21px;line-height:1.2;font-weight:500}
-.a2-text.v-h4{font-size:17px;line-height:1.25;font-weight:600}
-.a2-text.v-h5{font-size:15px;line-height:1.3;font-weight:600}
-.a2-text.v-caption{font-size:11.5px;line-height:1.5;color:#79747E}
-.a2-text.v-body{font-size:13px;line-height:1.48}
-.a2-column{display:flex;flex-direction:column;width:100%;min-width:0}
-.a2-column.justify-start{justify-content:flex-start}.a2-column.justify-center{justify-content:center;gap:12px}
-.a2-column.justify-end{justify-content:flex-end;gap:12px}.a2-column.justify-spaceBetween{justify-content:space-between}
-.a2-column.justify-spaceAround{justify-content:space-around}.a2-column.justify-spaceEvenly{justify-content:space-evenly}
-.a2-column.align-center{align-items:center}.a2-column.align-end{align-items:flex-end}
-.a2-row{display:flex;flex-direction:row;width:100%;min-width:0;gap:12px}
-.a2-row>*{flex:0 1 auto;min-width:0}
-.a2-row.justify-start{justify-content:flex-start}.a2-row.justify-center{justify-content:center}
-.a2-row.justify-end{justify-content:flex-end}.a2-row.justify-spaceBetween{justify-content:space-between}
-.a2-row.justify-spaceAround{justify-content:space-around}.a2-row.justify-spaceEvenly{justify-content:space-evenly}
-.a2-row.align-start{align-items:flex-start}.a2-row.align-center{align-items:center}.a2-row.align-end{align-items:flex-end}
-.a2-row>.a2-flex{flex:1 1 0;min-width:0;width:auto}
-.a2-card{
-  width:100%;min-width:0;background:#FFFFFF;border-radius:17px;padding:14px;
-  box-shadow:0 1px 2px rgba(28,27,31,.07),0 4px 14px -8px rgba(28,27,31,.18);
-}
-.a2-button{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 17px;border-radius:19px;
-  font-size:13px;font-weight:600;line-height:1.15;border:1px solid transparent;background:transparent;
-  transition:.14s;width:auto;min-height:38px;
-}
-.a2-button.primary{background:#6750A4;color:#fff;box-shadow:0 2px 6px rgba(103,80,164,.24)}
-.a2-button.primary:hover{background:#7460b2}
-.a2-button.default{border-color:#79747E;color:#1C1B1F;background:transparent}
-.a2-button.default:hover{background:rgba(103,80,164,.06)}
-.a2-button.borderless{color:#6750A4;padding:7px 9px;min-height:34px}
-.a2-button.borderless:hover{background:rgba(103,80,164,.08)}
-.a2-button .a2-text{font-size:13px;color:inherit;font-weight:600;line-height:1.1}
-.a2-button:disabled{opacity:.45;cursor:not-allowed}
-.a2-field{
-  display:flex;flex-direction:column;gap:3px;width:100%;background:#fff;border:1px solid #938F99;
-  border-radius:11px;padding:6px 10px 7px;transition:.16s;min-width:0;
-}
-.a2-field:focus-within{border-color:#6750A4;box-shadow:0 0 0 1px #6750A4}
-.a2-field label{font-size:9.5px;color:#79747E;line-height:1.2;letter-spacing:.1px}
-.a2-field input,.a2-field textarea{
-  border:0;outline:0;background:transparent;font-size:12.5px;line-height:1.4;color:#1C1B1F;padding:1px 0;
-  width:100%;resize:none;min-width:0;
-}
-.a2-field input::placeholder,.a2-field textarea::placeholder{color:#cac4d0}
-.a2-check{display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;user-select:none;min-height:34px}
-.a2-check .box{
-  width:18px;height:18px;border-radius:4px;border:1.5px solid #79747E;display:flex;align-items:center;justify-content:center;
-  font-size:11px;color:transparent;flex:none;transition:.14s;background:transparent;
-}
-.a2-check[aria-checked="true"] .box{background:#6750A4;border-color:#6750A4;color:#fff}
-.a2-check .label{font-size:12.5px;line-height:1.3}
-.a2-slider{display:flex;flex-direction:column;gap:2px;width:100%}
-.a2-slider-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;line-height:1.4;gap:8px}
-.a2-slider-head b{color:#6750A4;font-size:11px;font-weight:600;font-family:var(--mono)}
-.a2-slider input{width:100%;accent-color:#6750A4;height:22px;margin:0}
-.a2-divider{width:100%;height:1px;background:#E7E0EC;margin:3px 0;flex:none}
-.a2-divider.vertical{width:1px;height:26px;margin:0;flex:none}
-.a2-image{
-  width:100%;height:150px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;background:linear-gradient(135deg,#0F4C81,#14B8A6);color:#fff;text-align:center;padding:14px;
-}
-.a2-image .emoji{font-size:27px;line-height:1}
-.a2-image .desc{font-size:12.5px;font-weight:600;line-height:1.35}
-.a2-image .note{font-size:9px;opacity:.72}
-.a2-icon{font-size:23px;line-height:1.1;display:inline-flex}
-.a2-list{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0}
-.a2-list.horizontal{flex-direction:row;overflow-x:auto;gap:12px;padding-bottom:2px}
-.a2-list.horizontal>*{flex:none}
-.a2-unknown{
-  border:1px dashed #B3261E;border-radius:8px;padding:9px 10px;font-family:var(--mono);font-size:10px;color:#B3261E;background:#FFF8F7;
-}
 .empty-state{
   min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   text-align:center;padding:18px 10px;color:#79747E;
@@ -374,15 +292,6 @@ button{cursor:pointer}
 .meta-pill{font-size:9.5px;color:#7a8aa2;border:1px solid var(--line);border-radius:99px;padding:3px 8px;background:rgba(15,21,30,.6);white-space:nowrap}
 .meta-pill b{color:#cbd5e1;font-family:var(--mono);font-weight:600}
 .meta-pill.bad{border-color:rgba(251,113,133,.3);color:#fda4af}
-.last-action{
-  flex:none;max-width:100%;display:flex;align-items:center;gap:6px;font-size:9.5px;color:#64748b;
-  padding:4px 9px;border-radius:8px;background:rgba(8,11,17,.55);border:1px solid var(--line);margin-top:5px;
-  overflow:hidden;white-space:nowrap;position:relative;z-index:2;
-}
-.last-action .tag{font-family:var(--mono);font-size:8px;color:#a5b4fc;border:1px solid rgba(129,140,248,.3);border-radius:4px;padding:1px 4px;letter-spacing:.5px}
-.last-action b{color:#dbe5f3;font-weight:600;font-size:10px}
-.last-action span{color:#5f6e84;font-family:var(--mono);overflow:hidden;text-overflow:ellipsis}
-
 /* --------------------------------- right -------------------------------- */
 .editor-toolbar{
   flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);
@@ -574,6 +483,10 @@ button{cursor:pointer}
 .hmi-sim.pending{border-color:rgba(251,191,36,.3);color:#e8c177}
 .hmi-sim.pending b{color:#fcd34d}
 .sim-row{margin-top:8px;padding:8px 10px;border:1px solid rgba(45,212,191,.22);border-radius:10px;background:rgba(45,212,191,.05)}
+.sim-extra{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.sim-extra input{width:76px}
+.sim-extra label{font-size:10px;color:#9ec7bf}
+.sim-hint{flex:1 1 100%;font-size:9.5px;line-height:1.5;color:#8fb6ad}
 .push-note{font-size:9.5px;line-height:1.55;color:#8fb6ad;border-left:2px solid rgba(45,212,191,.4);padding:2px 0 2px 8px}
 .push-note b{color:#d7fef6;font-weight:600}
 
@@ -655,7 +568,7 @@ button{cursor:pointer}
     <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="brand-text">
       <h1>A2UI <em>Studio</em></h1>
-      <p>自然语言 → A2UI v0.9 → 实时推送到 Android</p>
+      <p>自然语言 → A2UI v0.9 → 实时推送到 Android <span style="opacity:.55;font-family:var(--mono);font-size:10px;margin-left:8px">build 1201c</span></p>
     </div>
   </div>
   <div class="statusbar">
@@ -673,38 +586,18 @@ button{cursor:pointer}
 <main class="workspace">
   <aside class="panel left">
     <div class="panel-head">
-      <div><h2>需求描述</h2><p>用中文说出你想要的新界面</p></div>
+      <div><h2>需求描述</h2><p>用中文说出你想要的车机界面</p></div>
       <span class="step">01 / PROMPT</span>
     </div>
     <div class="left-scroll">
       <div class="field-label"><span>Prompt</span><span class="count" id="promptCount">0 / 4000</span></div>
       <div class="prompt-wrap">
-        <textarea id="prompt" maxlength="4000" placeholder="例如：做一个咖啡会员首页，展示积分、优惠券和本月权益，底部放一个升级按钮。">做一个咖啡会员首页：展示积分、优惠券和本月会员权益，底部放一个升级按钮。</textarea>
+        <textarea id="prompt" maxlength="4000" placeholder="例如：空调调到 22 度，开启座椅加热和除霜 / 找附近的充电站，空闲优先 / 小憩 30 分钟">空调调到 22 度，开启座椅加热和除霜</textarea>
         <div class="prompt-foot">Ctrl + Enter 生成</div>
       </div>
 
-      <div class="field-label"><span>目标界面</span><span class="count" id="surfaceHint">Basic Catalog</span></div>
-      <div class="seg surf" role="tablist" aria-label="目标界面">
-        <button id="surfaceBasic" class="active" role="tab" aria-selected="true"><span class="mini-dot"></span>通用界面（Basic Catalog）</button>
-        <button id="surfaceHmi" role="tab" aria-selected="false"><span class="mini-dot"></span>车机 HMI（1920×1200 组装）</button>
-      </div>
-
-      <div class="seg" role="tablist" aria-label="生成模式">
-        <button id="modeAi" class="active" role="tab" aria-selected="true"><span class="mini-dot"></span>AI 智能生成</button>
-        <button id="modeLocal" role="tab" aria-selected="false"><span class="mini-dot"></span>本地规则</button>
-      </div>
-
       <div class="eyebrow"><span>示例需求</span><span>点击即生成 · Shift 仅填入</span></div>
-      <div class="chips" id="chips">
-        <button class="chip" data-prompt="做一个咖啡会员首页：展示积分、优惠券和本月会员权益，底部放一个升级按钮。">咖啡会员首页</button>
-        <button class="chip" data-prompt="电商商品详情页：展示耳机图片、价格、三条卖点，底部加入购物车和立即购买按钮。">商品详情</button>
-        <button class="chip" data-prompt="一个登录页面：手机号、密码、记住我开关，以及注册入口。">登录表单</button>
-        <button class="chip" data-prompt="本周待办页面：3 项任务、完成进度、新增任务和清理已完成按钮。">本周待办</button>
-        <button class="chip" data-prompt="App 设置页：深色模式开关、字号缩放滑块、推送与邮件通知开关。">设置页</button>
-        <button class="chip" data-prompt="个人资料页：头像、简介、三项统计数据和关注按钮。">个人资料</button>
-        <button class="chip" data-prompt="运营看板：销售额、订单数、活跃用户三张 KPI 卡，加上最近订单列表和导出按钮。">运营看板</button>
-      </div>
-      <div class="chips" id="chipsHmi" hidden>
+      <div class="chips" id="chipsHmi">
         <button class="chip" data-prompt="找附近的停车场，时速 60">找车位</button>
         <button class="chip" data-prompt="导航去万达广场，剩余 3 公里 12 分钟，时速 80">导航去商场</button>
         <button class="chip" data-prompt="空调调到 22 度，开启除霜和座椅加热，音量 8">车控面板</button>
@@ -712,8 +605,8 @@ button{cursor:pointer}
       </div>
       <label class="opt-check" id="hmiIntentRow" hidden>
         <input type="checkbox" id="hmiIntent" checked>
-        <b>意图模式（自然语言 → SceneSpec）</b>
-        <span>默认开启：先识别场景、槽位和数字，再确定性编译，结果可解释；勾「模型写块」时自动让位。</span>
+        <b>参考库优先（自然语言 → 车机屏）</b>
+        <span>默认开启：先检索 73 屏参考库，命中直接用 Excel 真值版面（不现画坐标）；没命中回落到意图层 SceneSpec 编译。勾「模型写块」时自动让位。</span>
       </label>
       <label class="opt-check" id="hmiModelRow" hidden>
         <input type="checkbox" id="hmiUseModel">
@@ -734,6 +627,13 @@ button{cursor:pointer}
           <option value="rain-night">rain-night · 雨夜</option>
           <option value="fuel-city">fuel-city · 燃油车对照</option>
         </select>
+        <div class="sim-extra">
+          <label for="simAt">秒数 at</label>
+          <input type="number" id="simAt" min="0" step="30" placeholder="300">
+          <label for="simSeed">种子 seed</label>
+          <input type="number" id="simSeed" step="1" placeholder="7">
+          <span class="sim-hint">可选：同一个预设、同一秒数生成的是同一帧画面。点画面里的热区会把车控下发到模拟器，再按改了之后的快照重新生成。</span>
+        </div>
       </div>
 
       <div class="agent-box" id="agentBox" hidden>
@@ -775,7 +675,7 @@ button{cursor:pointer}
 
   <section class="stage">
     <div class="stage-head">
-      <div class="stage-title"><span class="live-dot"></span><span id="stageTitle">实时预览</span> <span class="muted" id="stageNote">Compose 渲染模拟</span></div>
+      <div class="stage-title"><span class="live-dot"></span><span id="stageTitle">实时预览</span> <span class="muted" id="stageNote">1920×1200 车机画面</span></div>
       <div class="stage-badges"><span class="mini-badge">MATERIAL 3</span><span class="mini-badge">v0.9</span><span class="mini-badge" id="hmiBadge" hidden>1920×1200</span></div>
     </div>
 
@@ -792,7 +692,7 @@ button{cursor:pointer}
             </span>
           </div>
           <div class="appbar">
-            <div><div class="appbar-title" id="phoneTitle">A2UI Android</div><div class="appbar-sub" id="phoneSub">JSON 驱动的 Compose 界面</div></div>
+            <div><div class="appbar-title" id="phoneTitle">A2UI 车机</div><div class="appbar-sub" id="phoneSub">1920 × 1200</div></div>
             <span class="live-chip" id="phoneLive"><i></i>PREVIEW</span>
           </div>
           <div class="surface" id="surface"></div>
@@ -807,12 +707,11 @@ button{cursor:pointer}
       <span class="meta-pill" id="statErrorsWrap"><b id="statErrors">0</b> 个错误</span>
       <span class="meta-pill"><b id="statClients">0</b> 台在线</span>
     </div>
-    <div class="last-action" id="lastAction" hidden><span class="tag">ACTION</span><b id="lastActionName">—</b><span id="lastActionContext"></span></div>
   </section>
 
   <aside class="panel right">
     <div class="panel-head">
-      <div><h2>JSON 工作台</h2><p id="editorKind">A2UI v0.9 · Basic Catalog</p></div>
+      <div><h2>JSON 工作台</h2><p id="editorKind">A2UI v0.9 · HMI catalog</p></div>
       <div class="head-actions"><button id="copyJson" title="复制当前 JSON">复制</button><button id="downloadJson" title="下载 JSON 文件">下载</button></div>
     </div>
 
@@ -833,7 +732,7 @@ button{cursor:pointer}
       <div class="hmi-slots" id="hmiSlots"></div>
       <div class="hmi-note" id="hmiNote"></div>
       <div class="hmi-intent" id="hmiIntentInfo" hidden>
-        <span class="hmi-intent-head" id="hmiIntentHead">意图编译</span>
+        <span class="hmi-intent-head" id="hmiIntentHead">参考库检索</span>
         <div class="hmi-intent-list" id="hmiIntentEvidence"></div>
       </div>
       <div class="hmi-model" id="hmiModelInfo" hidden>
@@ -866,7 +765,7 @@ button{cursor:pointer}
         </div>
       </div>
       <button class="push-btn" id="push" type="button">推送到 App <span id="pushCount"></span></button>
-      <div class="push-note" id="pushNote" hidden>车机场景走同一个 SSE 通道；App 里由 <b>HmiViewerActivity</b>（WebView）承接画面，Compose 渲染器不画 HMI 素材。</div>
+      <div class="push-note" id="pushNote" hidden>车机场景走同一个 SSE 通道；App 里由 <b>HmiViewerActivity</b>（WebView）承接画面。</div>
       <div class="sse-row"><span>SSE</span><input id="sseUrl" readonly value="http://127.0.0.1:8787/stream"><button id="copySse" type="button">复制</button></div>
       <div class="sse-row" id="hmiViewerRow" hidden><span>HMI</span><input id="hmiViewerCmd" readonly value="python -u android-demo/tools/hmi_live_viewer.py"><button data-copy="python -u android-demo/tools/hmi_live_viewer.py" type="button">复制</button></div>
     </div>
@@ -888,14 +787,14 @@ button{cursor:pointer}
         <div class="m-step"><span class="m-num">2</span><div><b>把模拟器的 8787 端口反代到本机</b><div class="code-row"><code>adb reverse tcp:8787 tcp:8787</code><button data-copy="adb reverse tcp:8787 tcp:8787">复制</button></div></div></div>
         <div class="m-step"><span class="m-num">3</span><div><b>App 中点击「实时流」</b>，地址填 <code>http://127.0.0.1:8787/stream</code>，再点「连接」。顶部出现 LIVE 即表示已就绪。</div></div>
         <div class="m-step"><span class="m-num">4</span><div><b>在控制台生成并推送</b>，App 会按所选间隔逐条接收消息、边收边渲染。</div></div>
-        <div class="m-step"><span class="m-num">5</span><div><b>车机 HMI 模式</b>：左栏选「车机 HMI（1920×1200）」后生成走 demo/server/hmi-cli.ts，推送仍是同一条 SSE；模拟器画面由 <code>HmiViewerActivity</code>（WebView）承接。<div class="code-row"><code>python -u android-demo/tools/hmi_live_viewer.py</code><button data-copy="python -u android-demo/tools/hmi_live_viewer.py">复制</button></div></div></div>
+        <div class="m-step"><span class="m-num">5</span><div><b>车机 HMI</b>：生成出来就是 1920×1200 的车机场景（hmi-cli.ts：参考库检索，没命中回落 SceneSpec 编译），推送仍是同一条 SSE；模拟器画面由 <code>HmiViewerActivity</code>（WebView）承接。<div class="code-row"><code>python -u android-demo/tools/hmi_live_viewer.py</code><button data-copy="python -u android-demo/tools/hmi_live_viewer.py">复制</button></div></div></div>
       </div>
       <div class="limit-grid">
-        <div class="limit-card"><b>生成模式</b><span>AI 模式调用 OpenAI 兼容接口；失败会自动回退本地规则。也可手动选「本地规则」离线生成。</span></div>
-        <div class="limit-card"><b>部件范围</b><span>Basic Catalog 子集：Text / Column / Row / Card / Button / TextField / CheckBox / Slider / Divider / Image / Icon / List。</span></div>
-        <div class="limit-card"><b>图片</b><span>Image 只渲染渐变占位和描述，不加载网络图片。</span></div>
-        <div class="limit-card"><b>动作</b><span>点击按钮只在本控制台提示 ACTION 和 context，不会回传到 App 或后端。</span></div>
-        <div class="limit-card"><b>车机 HMI 场景</b><span>选「车机 HMI」时由 hmi-cli.ts 确定性组装（原型 + 槽位 + 地图素材），中间预览只换成 16:10 横屏框，真实画面在 App 的 WebView 查看器里。勾上「模型写块（本地小模型）」后改由本地模型写块、服务端编译纠偏（失败自动回退），预览区会显示 provider / 模型 / 模型写的块 / 用时。</span></div>
+        <div class="limit-card"><b>生成方式</b><span>默认参考库优先：一句话先检索 73 屏参考库（Excel 真值版面、Python 预编译，坐标不在请求里生成），命中就出库里的屏；没命中才回落到意图层（SceneSpec 编译）。勾「模型写块」改由本地小模型写、服务端编译纠偏。</span></div>
+        <div class="limit-card"><b>部件范围</b><span>车机部件：HmiScreen / HmiPanel / HmiText / HmiHotspot（+ 车机素材库）。坐标、越界和绑定由编译器保证。</span></div>
+        <div class="limit-card"><b>素材</b><span>主视觉用图库切图，结构件（框、条、按钮）矢量绘制，不加载网络图片。</span></div>
+        <div class="limit-card"><b>动作</b><span>点击热区只在本控制台提示 ACTION 和 context，不会回传到 App 或后端。</span></div>
+        <div class="limit-card"><b>车机 HMI 场景</b><span>由 hmi-cli.ts 确定性组装（原型 + 槽位 + 地图素材），中间预览换成 16:10 横屏框，真实画面在 App 的 WebView 查看器里。勾上「模型写块（本地小模型）」后改由本地模型写块、服务端编译纠偏（失败自动回退），预览区会显示 provider / 模型 / 模型写的块 / 用时。</span></div>
       </div>
     </div>
   </div>

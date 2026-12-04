@@ -51,6 +51,8 @@ export type HmiRegistry = {
   groups: Record<string, number>;
   slots: Record<string, HmiSlot>;
   assets: HmiAssetEntry[];
+  /** 六族界面单元件：只参与素材存在性校验，不进槽位/部件统计。 */
+  units: HmiAssetEntry[];
   byKey: Map<string, HmiAssetEntry>;
   loaded: boolean;
 };
@@ -68,6 +70,7 @@ export function getHmiRegistry(): HmiRegistry {
   if (cached) return cached;
 
   let assets: HmiAssetEntry[] = [];
+  let units: HmiAssetEntry[] = [];
   let catalogId = FALLBACK_CATALOG_ID;
   let design = {width: 1920, height: 1200};
   let groups: Record<string, number> = {};
@@ -89,6 +92,15 @@ export function getHmiRegistry(): HmiRegistry {
       height: raw.design?.height ?? 1200,
     };
     groups = raw.groups ?? {};
+    // 六族界面单元件（结构件 + 主视觉切图）单独成表：只进 byKey，
+    // 这样 normalizeComponents 认这些 key，而 slots / parts 统计不受影响。
+    try {
+      const unitPath = path.resolve(here, '../shared/hmi-units.json');
+      const unitRaw = JSON.parse(readFileSync(unitPath, 'utf8')) as {assets?: HmiAssetEntry[]};
+      if (Array.isArray(unitRaw.assets)) units = unitRaw.assets.map(asset => ({...asset, group: 'units'}));
+    } catch {
+      // 没有单元件表时保持原行为
+    }
     slots = raw.slots ?? {};
     loaded = assets.length > 0;
   } catch {
@@ -98,6 +110,7 @@ export function getHmiRegistry(): HmiRegistry {
       groups,
       slots,
       assets,
+      units,
       byKey: new Map(),
       loaded: false,
     };
@@ -110,7 +123,8 @@ export function getHmiRegistry(): HmiRegistry {
     groups,
     slots,
     assets,
-    byKey: new Map(assets.map(asset => [asset.key, asset])),
+    units,
+    byKey: new Map([...assets, ...units].map(asset => [asset.key, asset])),
     loaded,
   };
   return cached;
@@ -196,9 +210,11 @@ export const ASSET_ALIASES: Record<string, string> = {
   车位: 'poi-parking',
   商场: 'poi-mall',
   购物中心: 'poi-mall',
+  万达广场: 'poi-mall',
   公园: 'poi-garden',
   花园: 'poi-garden',
   绿地: 'poi-garden',
+  山河花园: 'poi-garden',
   地标: 'poi-pin',
   终点: 'poi-pin',
   状态栏: 'status-bar-3d',
@@ -366,6 +382,14 @@ export function promptAssetText(variant: HmiVariant = '3d'): string {
       .map(asset => asset.key);
     if (keys.length) lines.push(`${label}：${keys.join(', ')}`);
   }
+  // 2D 控件件在 `parts` 组里（`2d-defrost` 这类），不在 `controls` 组，所以单列一行给 json 路线的模型。
+  // 3D 名也能用：`resolveAssetKey` 会用字形表把 `2d-defrost` 换回 `3d-defrost`。
+  if (variant === '2d') {
+    const keys = hmiAssetsOfGroup('parts', '2d')
+      .filter(asset => asset.slot === 'dash' && (asset.kind === 'icon-button' || asset.kind === 'text'))
+      .map(asset => asset.key);
+    if (keys.length) lines.push(`CONTROL 2D 控件（写这些名字，或直接写 3D 名）：${keys.join(', ')}`);
+  }
   return lines.join('\n');
 }
 
@@ -433,6 +457,8 @@ export function hmiComponentSpecs(): Map<string, ComponentSpec> {
         // 局部按钮的子界面清单（demo/server/hmi-children.ts 产出）：主界面先出，
         // 端上照着它在后台逐个预生成、建 surface 但不显示。
         {name: 'childScenes', type: 'array<object>', required: false},
+        {name: 'notice', type: 'object', required: false},
+        {name: 'fallback', type: 'object', required: false},
       ],
       ['children'],
     ),

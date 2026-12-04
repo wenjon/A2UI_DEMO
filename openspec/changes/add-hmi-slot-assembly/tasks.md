@@ -26,7 +26,7 @@
 - [x] 3.3 16 个块与 `needSlot` 自动补槽
 - [x] 3.4 `MODE 整块` 与 `SCREEN bare` 两条对照组分支
 - [x] 3.5 `data.state` 默认值来自带 `bind` 的热区
-- [ ] 3.6 让 `arrival` 与 `parking` 的中文提示词优先级有正向断言（目前靠示例生成器兜底）
+- [x] 3.6 `arrival` 与 `parking` 的中文优先级有正向断言：带「到达」的句子即使顺带提停车场也判 `arrival`（「快到了，旁边是停车场」「到达了，找个地方停车」），纯停车场句子仍判 `parking`（第 3 节 3 条）
 
 ## 4. 渲染端
 
@@ -34,7 +34,7 @@
 - [x] 4.2 `HmiScreen` 读 `mapAssets` / `hiddenAssets` / `variant`
 - [x] 4.3 `?fit=1` 等比缩放与 kiosk 布局
 - [x] 4.4 热区 `bind` 高亮与 `applyHmiAction` 本地状态机
-- [ ] 4.5 把热区 action 回传后台（需要新增接口面，未做）
+- [x] 4.5 把热区 action 回传后台：控制台预览走 `postMessage({kind:'hmi-preview-action'})` → `POST /api/sim/action` → 按新快照重新生成（车机端 App 的 WebView 仍然只改本地数据模型）
 
 ## 5. 校验与自检
 
@@ -42,7 +42,7 @@
 - [x] 5.2 root 推断与引用完整性 / 成环 / 可达性剪枝
 - [x] 5.3 自检：原型差异、容量、覆盖物、热区、`data.state`、HUD 绑定
 - [x] 5.4 基线对比：通用路线产物逐字节一致（唯一例外为卡文字绑定）
-- [ ] 5.5 给「HUD 卡 >6 静默丢弃」加一条可断言的告警（目前是静默）
+- [x] 5.5 「HUD 卡 >6」不再是静默：`composeHud` 在截断前推一条「HUD 卡 N 张超过槽位容量 6，多出的 M 张没画」，自检第 7 节断言 8 张只画 6 张且告警在（2 条）
 
 ## 6. 素材侧待办（已由 [finish-asset-variant-coverage](../finish-asset-variant-coverage/proposal.md) 关闭）
 

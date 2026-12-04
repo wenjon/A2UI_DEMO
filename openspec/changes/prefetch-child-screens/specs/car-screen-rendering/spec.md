@@ -4,10 +4,10 @@
 
 ### Requirement: 会打开另一个界面的热区 MUST 有预生成的子界面；主界面 MUST 先出，子界面 MUST 在后台顺序预取、预生成不展示；子界面自己的卡片详情 MUST 再下一层，返回 MUST 逐级
 
-服务端把「点了会换界面」的热区登记成 `root.childScenes`（清单由 `demo/server/hmi-children.ts` 产出，`demo/server/hmi-blocks.ts:779` 挂到 root；动作分两类：`open_media / open_phone / open_vehicle_menu / select_card / focus_route / exit_navigation` 归 `OPENS_SCREEN`，其余开关 / 调温 / 缩放 / 下一条引导归 `IN_PLACE`）。清单每条带 `key / label / actions / hotspots / prompt / script`，端上据此在**主界面渲染完之后**逐条预取。
+服务端把「点了会换界面」的热区登记成 `root.childScenes`（清单由 `demo/server/hmi-children.ts` 产出，`demo/server/hmi-blocks.ts:893` 挂到 root；动作分两类：`open_media / open_phone / open_vehicle_menu / select_card / focus_route / exit_navigation` 归 `OPENS_SCREEN`，其余开关 / 调温 / 缩放 / 下一条引导归 `IN_PLACE`）。清单每条带 `key / label / actions / hotspots / prompt / script`，端上据此在**主界面渲染完之后**逐条预取。
 
-端上的时序 MUST 是「主界面先出 → 子界面后台顺序预取」：`demo/src/App.tsx:783` `startPrefetch` 只在 `ingest`（`demo/src/App.tsx:479-539`）与示例加载 / 生成之后被调，一次只跑一条 `fetch(console + '/api/hmi/scene?prompt&script')`（队列 `runQueue` `demo/src/App.tsx:747`，单条 `fetchScene` `demo/src/App.tsx:680`），MUST NOT 并发；同一场戏（同 surfaceId + 同清单）只开一次工（签名 `prefetchRef`），旧场次在飞的请求按代号丢弃。取回的消息 MUST 把 `surfaceId` 改写成子界面自己的 `<父 surfaceId>#<key>`（控制台那条 GET 不带 `--surface`，消息里是默认 `hmi`；改名逻辑 `demo/src/App.tsx:130-144`），再 `processMessages` 建成 surface —— **建成但不显示**。
-渲染 MUST 只显示「当前这一屏」（`demo/src/App.tsx` 预览区：`activeId ? surfaces.filter(id === activeId) : surfaces`，`[a2ui view]` 日志在 `demo/src/App.tsx:643`），否则预取回来的子界面会盖在主界面上。
+端上的时序 MUST 是「主界面先出 → 子界面后台顺序预取」：`demo/src/App.tsx:783` `startPrefetch` 只在 `ingest`（`demo/src/App.tsx:479-539`）与示例加载 / 生成之后被调，一次只跑一条 `fetch(console + '/api/hmi/scene?prompt&script')`（队列 `runQueue` `demo/src/App.tsx:753`，单条 `fetchScene` `demo/src/App.tsx:777`），MUST NOT 并发；同一场戏（同 surfaceId + 同清单）只开一次工（签名 `prefetchRef`），旧场次在飞的请求按代号丢弃。取回的消息 MUST 把 `surfaceId` 改写成子界面自己的 `<父 surfaceId>#<key>`（控制台那条 GET 不带 `--surface`，消息里是默认 `hmi`；改名逻辑 `demo/src/App.tsx:130-144`），再 `processMessages` 建成 surface —— **建成但不显示**。
+渲染 MUST 只显示「当前这一屏」（`demo/src/App.tsx` 预览区：`activeId ? surfaces.filter(id === activeId) : surfaces`，`[a2ui view]` 日志在 `demo/src/App.tsx`），否则预取回来的子界面会盖在主界面上。
 点热区时 MUST 先判「这个热区/动作是不是某个子界面的触发热区」：先查**当前这一屏**自己那份清单（`screensRef`），再退到主界面的一级清单（`demo/src/App.tsx:384`）；已就绪就 `show`（`demo/src/App.tsx:653`）立刻切（实测点按到换屏 8–10 ms），还在预取就等那一条 promise（`pendingRef`）再切，MUST NOT 什么都不发生；子界面上的 `← 返回主界面` / `← 返回上一级` 角标（`.back-chip`，`demo/src/App.css:667`）走 `goBack`（`demo/src/App.tsx:662`）。
 子界面之间是**同级**关系：子界面车控栏里再点媒体 / 电话 / 车辆，切到主界面已预取好的另一张（同一个 surface），不再新起一层。
 子界面自己的 HUD 卡是另一种局部按钮：服务端编译子界面时同样会给它一份自己的 `root.childScenes`（实测 `home` / `vehicle` / `media` / `phone` 子界面各带 `card-0` / `card-1`，`route` 子界面是地图、没有卡所以是 0 条），端上在**一级子界面之后**继续串行预取这些「只在这一层才出现」的 key（`fetchScene` `demo/src/App.tsx:680-738`，二级 id = `<父 surfaceId>#<key>`，如 `hmi-navigation#media#card-0`），深度上限 2 —— 二级界面里的清单 MUST NOT 再下钻。返回是**逐级**的（历史栈 `historyRef`）：二级回它的一级父界面，一级回主界面；`navigate_back` 与左上角角标同义（角标文案按深度给：一级 `← 返回主界面`、二级 `← 返回上一级`）。
@@ -47,3 +47,4 @@
 - **THEN** 主界面照常渲染；每条失败 `console.warn('[a2ui prefetch] <key> 没能预生成：…')`，角标读作 `子界面 0/5 就绪 · 失败 5 · 点此重试` 且 `disabled === false`（可点）
 - **AND** 拦截还在时点一次角标 → 仍然 `失败 5`（只重取失败的那几条）；解除拦截后再点 → `子界面 13/13 就绪`、`disabled === true` —— 重试成功后连二级卡片详情一起补齐
 - **AND** 不重试也可以点：点到一张没就绪的屏会现场补取（`ensureScene`），补取再失败才落回就地读数，MUST NOT 出现空白屏
+

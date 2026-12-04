@@ -18,9 +18,9 @@
       }
     ]
   },
-  "generatedAt": "2026-11-05T15:03:04.786Z",
+  "generatedAt": "2026-11-24T00:46:23.020Z",
   "pngScale": 2,
-  "assetCount": 52,
+  "assetCount": 60,
   "assets": [
     {
       "id": "jKaZ0qqvngU75dIdpKbu9",
@@ -3077,6 +3077,421 @@
         }
       },
       "childCount": 0
+    },
+    {
+      "id": "cDfWfxrQYVgawnE8NLTMi",
+      "name": "图层 1",
+      "key": "wechat-2d",
+      "group": "status-glyphs",
+      "kind": "icon",
+      "artboard": "HMI概念导航Demo_2D",
+      "className": "group",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 48,
+        "height": 48
+      },
+      "canvasRect": {
+        "x": 124,
+        "y": 27,
+        "width": 48,
+        "height": 48
+      },
+      "svg": "svg/status-glyphs/wechat-2d.svg",
+      "png": "png/status-glyphs/wechat-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 96,
+        "height": 96
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(77,91,112,1)",
+            "layer": "路径",
+            "fillType": 0,
+            "color": "rgba(77,91,112,1)"
+          }
+        ]
+      },
+      "childCount": 1
+    },
+    {
+      "id": "xJuJWsgFlGNW681T3wQz-",
+      "name": "lock",
+      "key": "lock-2d",
+      "group": "status-glyphs",
+      "kind": "icon",
+      "artboard": "HMI概念导航Demo_2D",
+      "className": "group",
+      "frame": {
+        "x": 57,
+        "y": 1,
+        "width": 48,
+        "height": 48
+      },
+      "canvasRect": {
+        "x": 181,
+        "y": 28,
+        "width": 48,
+        "height": 48
+      },
+      "svg": "svg/status-glyphs/lock-2d.svg",
+      "png": "png/status-glyphs/lock-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 96,
+        "height": 96
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(77,91,112,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(77,91,112,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "Rectangle 10",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          }
+        ]
+      },
+      "childCount": 2
+    },
+    {
+      "id": "jEVzb7RAcu9G7LRU_r22f",
+      "name": "bluetooth",
+      "key": "bluetooth-2d",
+      "group": "status-glyphs",
+      "kind": "icon",
+      "artboard": "HMI概念导航Demo_2D",
+      "className": "group",
+      "frame": {
+        "x": 117,
+        "y": 1,
+        "width": 48,
+        "height": 48
+      },
+      "canvasRect": {
+        "x": 241,
+        "y": 28,
+        "width": 48,
+        "height": 48
+      },
+      "svg": "svg/status-glyphs/bluetooth-2d.svg",
+      "png": "png/status-glyphs/bluetooth-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 96,
+        "height": 96
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(77,91,112,1)",
+            "layer": "Subtract",
+            "fillType": 0,
+            "color": "rgba(77,91,112,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "Rectangle 10",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          }
+        ]
+      },
+      "childCount": 2
+    },
+    {
+      "id": "fNNGuwS0mvDiGvMJ2C6-m",
+      "name": "cell signal",
+      "key": "cell-signal-2d",
+      "group": "status-glyphs",
+      "kind": "icon",
+      "artboard": "HMI概念导航Demo_2D",
+      "className": "group",
+      "frame": {
+        "x": 177,
+        "y": 1,
+        "width": 48,
+        "height": 48
+      },
+      "canvasRect": {
+        "x": 301,
+        "y": 28,
+        "width": 48,
+        "height": 48
+      },
+      "svg": "svg/status-glyphs/cell-signal-2d.svg",
+      "png": "png/status-glyphs/cell-signal-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 96,
+        "height": 96
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(77,91,112,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(77,91,112,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          }
+        ]
+      },
+      "childCount": 2
+    },
+    {
+      "id": "t5dQNOwFGsXP6Oz58xjR-",
+      "name": "Group 35366",
+      "key": "poi-parking-2d",
+      "group": "map",
+      "kind": "poi",
+      "artboard": "HMI概念导航Demo_3D",
+      "className": "group",
+      "frame": {
+        "x": 307.9984408664067,
+        "y": 714.9984408664068,
+        "width": 116,
+        "height": 45.28
+      },
+      "canvasRect": {
+        "x": 308,
+        "y": 715,
+        "width": 116,
+        "height": 45.28
+      },
+      "svg": "svg/map/poi-parking-2d.svg",
+      "png": "png/map/poi-parking-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 232,
+        "height": 90
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(33,128,255,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(33,128,255,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "路径",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          }
+        ]
+      },
+      "childCount": 2
+    },
+    {
+      "id": "4WVCByNaqjSogo7d1wviw",
+      "name": "Group 35367",
+      "key": "poi-mall-2d",
+      "group": "map",
+      "kind": "poi",
+      "artboard": "HMI概念导航Demo_3D",
+      "className": "group",
+      "frame": {
+        "x": 739,
+        "y": 536,
+        "width": 140,
+        "height": 49
+      },
+      "canvasRect": {
+        "x": 739,
+        "y": 536,
+        "width": 140,
+        "height": 49
+      },
+      "svg": "svg/map/poi-mall-2d.svg",
+      "png": "png/map/poi-mall-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 280,
+        "height": 98
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(132,97,244,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(132,97,244,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "路径",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          },
+          {
+            "key": "0:rgba(255,255,255,1)",
+            "layer": "Subtract",
+            "fillType": 0,
+            "color": "rgba(255,255,255,1)"
+          }
+        ]
+      },
+      "childCount": 3
+    },
+    {
+      "id": "cCjpRBzI80wLeUnucX0J9",
+      "name": "Group 35368",
+      "key": "poi-garden-2d",
+      "group": "map",
+      "kind": "poi",
+      "artboard": "HMI概念导航Demo_3D",
+      "className": "group",
+      "frame": {
+        "x": 1392,
+        "y": 376,
+        "width": 140,
+        "height": 48
+      },
+      "canvasRect": {
+        "x": 1392,
+        "y": 376,
+        "width": 140,
+        "height": 48
+      },
+      "svg": "svg/map/poi-garden-2d.svg",
+      "png": "png/map/poi-garden-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 280,
+        "height": 96
+      },
+      "style": {
+        "fills": [],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(33,128,255,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(33,128,255,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "路径",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          },
+          {
+            "key": "0:rgba(255,255,255,1)",
+            "layer": "Subtract",
+            "fillType": 0,
+            "color": "rgba(255,255,255,1)"
+          }
+        ]
+      },
+      "childCount": 3
+    },
+    {
+      "id": "iS9S5-P_fF2oh-VaDGqQc",
+      "name": "Union",
+      "key": "poi-flag-2d",
+      "group": "map",
+      "kind": "poi",
+      "artboard": "HMI概念导航Demo_2D",
+      "className": "shapeGroup",
+      "frame": {
+        "x": 1407.007622203827,
+        "y": 390.797622308135,
+        "width": 15.99,
+        "height": 14.99
+      },
+      "canvasRect": {
+        "x": 1407.01,
+        "y": 390.8,
+        "width": 15.99,
+        "height": 14.99
+      },
+      "svg": "svg/map/poi-flag-2d.svg",
+      "png": "png/map/poi-flag-2d.png",
+      "pngScale": 2,
+      "pngSize": {
+        "width": 30,
+        "height": 28
+      },
+      "style": {
+        "fills": [
+          {
+            "type": 0,
+            "color": "rgba(255,255,255,1)",
+            "gradient": [
+              "rgba(255,255,255,1)@0",
+              "rgba(0,0,0,1)@1"
+            ]
+          }
+        ],
+        "borders": [],
+        "blur": null,
+        "opacity": 1,
+        "text": null,
+        "subtreeFills": [
+          {
+            "key": "0:rgba(255,255,255,1)",
+            "layer": "Union",
+            "fillType": 0,
+            "color": "rgba(255,255,255,1)"
+          },
+          {
+            "key": "0:rgba(196,196,196,1)",
+            "layer": "路径",
+            "fillType": 0,
+            "color": "rgba(196,196,196,1)"
+          }
+        ]
+      },
+      "childCount": 2
     }
   ]
 }

@@ -1,0 +1,7982 @@
+[
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D"
+  ],
+  "id": "jKaZ0qqvngU75dIdpKbu9",
+  "name": "HMI概念导航Demo_3D",
+  "cls": "artboard",
+  "w": 1920,
+  "h": 1200,
+  "x": 1391,
+  "y": -601,
+  "depth": 0
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Rectangle 89"
+  ],
+  "id": "JOzKiP_52_OUP4cjB7lad",
+  "name": "Rectangle 89",
+  "cls": "rectangle",
+  "w": 1920,
+  "h": 1080,
+  "x": 0,
+  "y": 0,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "组 2"
+  ],
+  "id": "wMKXK9GFYL8tjMTe1k8RZ",
+  "name": "组 2",
+  "cls": "rectangle",
+  "w": 2715,
+  "h": 1080,
+  "x": -548,
+  "y": 0,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "601640329172_ 1"
+  ],
+  "id": "MdSQr97_zYn5pMWbpcQil",
+  "name": "601640329172_ 1",
+  "cls": "rectangle",
+  "w": 2282,
+  "h": 1184.8,
+  "x": -74,
+  "y": -7,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "WechatIMG62 1"
+  ],
+  "id": "iz-qLV8VnFahVOPxjBeSo",
+  "name": "WechatIMG62 1",
+  "cls": "group",
+  "w": 1920,
+  "h": 1080,
+  "x": 0,
+  "y": 0,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "WechatIMG62 1",
+   "WechatIMG62 1 蒙版"
+  ],
+  "id": "ND-f_MEYA_BWJ7vI9_1o_",
+  "name": "WechatIMG62 1 蒙版",
+  "cls": "rectangle",
+  "w": 1920,
+  "h": 1080,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "WechatIMG62 1",
+   "WechatIMG62 1"
+  ],
+  "id": "F0WpYrTqCNaYGvw3GoVaP",
+  "name": "WechatIMG62 1",
+  "cls": "rectangle",
+  "w": 1920,
+  "h": 1080,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light"
+  ],
+  "id": "hbB09CsmlWmGEISy9s8NB",
+  "name": "main control bar / light",
+  "cls": "group",
+  "w": 1920,
+  "h": 120,
+  "x": 0,
+  "y": 1080,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "路径"
+  ],
+  "id": "eBUd-MY8OoGxjckwzDPeK",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 1920,
+  "h": 120,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone"
+  ],
+  "id": "StPQsz4ESf07IaVw57uuH",
+  "name": "phone",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 1560,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "路径"
+  ],
+  "id": "oTuIGd1yFoaXl3MmG_SKP",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "Subtract"
+  ],
+  "id": "Ht67X0RGcnCWMyku8qWIb",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 26,
+  "h": 40,
+  "x": 11,
+  "y": 4,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Rectangle 19"
+  ],
+  "id": "l4jLc2_rpj4ap-Fi29TnN",
+  "name": "Rectangle 19",
+  "cls": "rectangle",
+  "w": 26,
+  "h": 40,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union"
+  ],
+  "id": "x08TRLG4fz2qRvbxYBbXH",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 20,
+  "h": 37,
+  "x": 3,
+  "y": 2,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union",
+   "路径"
+  ],
+  "id": "P5VxpAwKmIBFfKcuSWR4L",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 3,
+  "h": 3,
+  "x": 8.5,
+  "y": 34,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union",
+   "路径"
+  ],
+  "id": "wpZvZ4ZSOJHHvvZhEE4yb",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 6,
+  "h": 1,
+  "x": 7,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union",
+   "Rectangle 19"
+  ],
+  "id": "jGmbmXvHd60NLrsxh7uK0",
+  "name": "Rectangle 19",
+  "cls": "rectangle",
+  "w": 20,
+  "h": 30,
+  "x": 0,
+  "y": 3,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume"
+  ],
+  "id": "Eg6lhrsLmb0oik_tFuXLQ",
+  "name": "Volume",
+  "cls": "group",
+  "w": 50,
+  "h": 112,
+  "x": 1710,
+  "y": 4,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "arrow"
+  ],
+  "id": "aNzmvZyKgOTDZoC4K7ycy",
+  "name": "arrow",
+  "cls": "group",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "arrow",
+   "路径"
+  ],
+  "id": "RYCiUef1WszeiHZeCG788",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "arrow"
+  ],
+  "id": "mcd_5yCj3a8Ic9597brY0",
+  "name": "arrow",
+  "cls": "group",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 82,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "arrow",
+   "路径"
+  ],
+  "id": "oznZrnxtFbTm4xLwVc1Zh",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume"
+  ],
+  "id": "677dXWJHv67hFU5SW0631",
+  "name": "volume",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 31,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "R2cq6cigZjMbmdFRLulp9",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "Union"
+  ],
+  "id": "3e3EFy6hIflrBWmEx2O16",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 18,
+  "h": 26,
+  "x": 0,
+  "y": 12,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "Union",
+   "路径"
+  ],
+  "id": "9FIXoiQ6hn70QKk19qZqS",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 12,
+  "h": 11.55,
+  "x": 0,
+  "y": 7.22,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "Union",
+   "路径"
+  ],
+  "id": "9XpTHpdkNJKtaDxUYgMCw",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 11,
+  "h": 26.00303629424246,
+  "x": 7,
+  "y": 0.003481852878769232,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "SOTncI4gc7aohlUUX-iVB",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 7.001322552275228,
+  "h": 22.08189410195962,
+  "x": 22.99867744772477,
+  "y": 12.99867744772477,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "3q1Ng1ftRaQ5ckej2O87m",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 7.997548071656249,
+  "h": 30.8662493370278,
+  "x": 30.00245192834375,
+  "y": 9.002451928343751,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "qORUi3dWuBvYQr4TE7_Ib",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 9.753253454086892,
+  "h": 42.12055066175638,
+  "x": 38.24674654591311,
+  "y": 2.996746545913109,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music"
+  ],
+  "id": "6HdD1-_0sQSUE-Xo3Te5T",
+  "name": "music",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 1410,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "路径"
+  ],
+  "id": "7p0CgL6Ua2kRC7md8YfhM",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "Union"
+  ],
+  "id": "mTVQgQxcD0vc_76nDq74a",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 32,
+  "h": 41,
+  "x": 7,
+  "y": 3.5,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "路径"
+  ],
+  "id": "nUnIWmAE_JWtoMN_PGBFk",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10,
+  "h": 10,
+  "x": 0,
+  "y": 31,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "路径"
+  ],
+  "id": "MNUZVotS4Nozp6wlLBTp4",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10,
+  "h": 10,
+  "x": 22,
+  "y": 26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "Rectangle 18"
+  ],
+  "id": "1qyft8-09RSqukbCdipPU",
+  "name": "Rectangle 18",
+  "cls": "rectangle",
+  "w": 2,
+  "h": 30,
+  "x": 8,
+  "y": 6,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "Rectangle 18"
+  ],
+  "id": "RotrD4j_WwXcIixO6zHzr",
+  "name": "Rectangle 18",
+  "cls": "rectangle",
+  "w": 2,
+  "h": 30,
+  "x": 30,
+  "y": 1,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "路径"
+  ],
+  "id": "K7prjwD0ZuBl_EiuR4xAp",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 24,
+  "h": 14,
+  "x": 8,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat"
+  ],
+  "id": "sRr8X9yJ07RCu3ztb7wpL",
+  "name": "seat",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 1262,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "路径"
+  ],
+  "id": "ZLYehN-pPSIfG3rTJCAfz",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36"
+  ],
+  "id": "rbaEucsjJudr2zPCk51tl",
+  "name": "Vector 36",
+  "cls": "shapeGroup",
+  "w": 28.2,
+  "h": 37,
+  "x": 10,
+  "y": 6,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "fcVUE-Nvm5gNaWs5Lk2MN",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10.47923841499711,
+  "h": 30.40113715701789,
+  "x": 17.72027021905976,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "KBFPH_j34_z-oQp_Avixw",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 21.48802763325977,
+  "h": 9.003606797749974,
+  "x": -0.00375,
+  "y": 28,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "48LsMj59tsY5HiVD-gepj",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.211550080587653,
+  "h": 3.334858572595106,
+  "x": 0.8363914274048907,
+  "y": 27.98875,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Passenger Temp"
+  ],
+  "id": "npjOma22CqAugiqUldQni",
+  "name": "Passenger Temp",
+  "cls": "group",
+  "w": 150,
+  "h": 56,
+  "x": 1035,
+  "y": 30,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Passenger Temp",
+   "38º"
+  ],
+  "id": "6CnV-F1q2ilcAAhGAEg8n",
+  "name": "38º",
+  "cls": "text",
+  "w": 150,
+  "h": 56,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Fan Level"
+  ],
+  "id": "9TLbCkYWBEgGkYH-eucbE",
+  "name": "Fan Level",
+  "cls": "group",
+  "w": 100,
+  "h": 75,
+  "x": 910,
+  "y": 23,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Fan Level",
+   "fan"
+  ],
+  "id": "BlDjKzFknk3G4xkuzAvSo",
+  "name": "fan",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 25,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Fan Level",
+   "fan",
+   "路径"
+  ],
+  "id": "jZRuYH-PIj9t1yHGZB3k9",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Fan Level",
+   "fan",
+   "路径"
+  ],
+  "id": "7HXNC9Qp-ytigXeLNtZbE",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 42,
+  "h": 42,
+  "x": 3,
+  "y": 3,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Fan Level",
+   "Remaining distance"
+  ],
+  "id": "PZMVxajJ-QZLk5Y-l146S",
+  "name": "Remaining distance",
+  "cls": "text",
+  "w": 100,
+  "h": 25,
+  "x": 0,
+  "y": 50,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Driver Temp"
+  ],
+  "id": "VwsmhsnIZKSkqV5P9w5bg",
+  "name": "Driver Temp",
+  "cls": "group",
+  "w": 150,
+  "h": 56,
+  "x": 735,
+  "y": 30,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "Driver Temp",
+   "20º"
+  ],
+  "id": "ZVFWSTDuiRiHdffeXSH8R",
+  "name": "20º",
+  "cls": "text",
+  "w": 150,
+  "h": 56,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat"
+  ],
+  "id": "884TtW5o6FOCPJVE9wV-G",
+  "name": "seat",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 610,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "路径"
+  ],
+  "id": "Up40KfXilvRJxcjCMsexk",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36"
+  ],
+  "id": "WBYvm5NjqWHrzsy4HSVqt",
+  "name": "Vector 36",
+  "cls": "shapeGroup",
+  "w": 28.2,
+  "h": 37,
+  "x": 9.8,
+  "y": 6,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "f7vpg4TR7Ht3FZpOdLT2I",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10.51263346544099,
+  "h": 30.37856781186548,
+  "x": 0.0004913659431214493,
+  "y": -0.007500000000000002,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "6qjtPyw6u2k8Smu4AAXoy",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.247423384375569,
+  "h": 3.267334054811812,
+  "x": 19.15205849200746,
+  "y": 28,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "9qVUBZwvWepqhTvdOrLd9",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 21.45114140076759,
+  "h": 9.011249999999997,
+  "x": 6.748858599232406,
+  "y": 28,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater"
+  ],
+  "id": "q8NqxyoVp3zjFS9bJX7Hj",
+  "name": "heater",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 460,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "路径"
+  ],
+  "id": "LHCh7gQbFxSejfYBoyaJo",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union"
+  ],
+  "id": "js3JEhheEX_dBUGzHe8Hj",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 36,
+  "h": 32,
+  "x": 6,
+  "y": 8,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "TPEtiH6GqByPOcbz1R8vk",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.62,
+  "h": 11.66,
+  "x": 7.5,
+  "y": 9.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "UI1jlLPnMC1WlhTih7ExG",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.62,
+  "h": 11.66,
+  "x": 15.5,
+  "y": 9.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "0L9aTmYJcyXtnf8dGMbAg",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.62,
+  "h": 11.66,
+  "x": 23.5,
+  "y": 9.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "EAYdAOx2eu-u4AT4dRDA8",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.1,
+  "h": 11.39,
+  "x": 8.71,
+  "y": 20.61,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "YZojJnwMxfkhThtn3mJzE",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.1,
+  "h": 11.39,
+  "x": 17.21,
+  "y": 20.61,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "rI1XwhMpxiAMeXY0j8mDI",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.1,
+  "h": 11.39,
+  "x": 25.21,
+  "y": 20.61,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "Rectangle 17"
+  ],
+  "id": "MYv6g8JjXh6jpyQla6myN",
+  "name": "Rectangle 17",
+  "cls": "rectangle",
+  "w": 36,
+  "h": 22.07,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost"
+  ],
+  "id": "4w3UMWq_WpbhWhEnTAYTh",
+  "name": "defrost",
+  "cls": "group",
+  "w": 50,
+  "h": 50,
+  "x": 310,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "路径"
+  ],
+  "id": "m0c2MMRPHUkrfq_CK4pjM",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 50,
+  "h": 50,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union"
+  ],
+  "id": "ogy7ibRqeoDfWzJKJwbrl",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 40,
+  "h": 34,
+  "x": 4,
+  "y": 8,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)"
+  ],
+  "id": "g1ViIs93OgdSLQJ__fnjf",
+  "name": "Vector 36 (Stroke)",
+  "cls": "shapeGroup",
+  "w": 40,
+  "h": 23.87,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "iE_oQX2x137ZH091mbjhv",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 40,
+  "h": 23.87,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "vIxCrEBRP86NlCl391yCx",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 34.75,
+  "h": 19.735,
+  "x": 2.65,
+  "y": 2.065,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "zIxK3c-vjlKvp683GYtPh",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 0.509999999999998,
+  "h": 0.8899999999999997,
+  "x": 35.5,
+  "y": 4.5,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "t8bHEh7QTvBi3T4_l0Kf_",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 0.5200000000000031,
+  "h": 0.8900000000000006,
+  "x": 34.98,
+  "y": 5.39,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "k0ZD95WwgxtTvcgM5RSRU",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.67,
+  "h": 12.01,
+  "x": 9.6,
+  "y": 11.35,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "DbJ9ZnTcA414nAqJkBaOw",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.67,
+  "h": 12.01,
+  "x": 17.68,
+  "y": 11.37,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "dOu9VW3nAOiwi7ycY39BM",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.67,
+  "h": 12.01,
+  "x": 25.25,
+  "y": 11.35,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "UH7IrHhqjSSOylsPDGV_B",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.14,
+  "h": 11.74,
+  "x": 9.81,
+  "y": 22.26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "P_Zif2WZncWYjS6_r0-pi",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.14,
+  "h": 11.74,
+  "x": 18.39,
+  "y": 22.26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "9631B4gMP2UYX8eJ6pUBi",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.14,
+  "h": 11.74,
+  "x": 26.48,
+  "y": 22.26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon"
+  ],
+  "id": "Ryo30cKxS4ZV_L2ME8Q4b",
+  "name": "model3-icon",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 160,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "路径"
+  ],
+  "id": "_nBDW6iB-_Dg_1FWspxcf",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla"
+  ],
+  "id": "mqZMAtgmxhH8FtQyOgfER",
+  "name": "tesla",
+  "cls": "shapeGroup",
+  "w": 46,
+  "h": 34.01485443115234,
+  "x": 1,
+  "y": 6.988749995827675,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "路径"
+  ],
+  "id": "3H54Wbca3mHlLFIxT9vC5",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 46,
+  "h": 34.01485679774997,
+  "x": 0,
+  "y": 4.172325134693677e-9,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union"
+  ],
+  "id": "vNXyDD3tqnFIAASYHiS4l",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 40.24296951293945,
+  "h": 27,
+  "x": 2.758655675426125,
+  "y": 2.011250004172325,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33"
+  ],
+  "id": "JDic2wq0lNukhmBeEwMQ1",
+  "name": "Vector 33",
+  "cls": "shapeGroup",
+  "w": 39.72,
+  "h": 5.87,
+  "x": 0.3013443245738745,
+  "y": 11.03,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "8TxavNHgGwjEW9M_7ECCo",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.720743819851995,
+  "h": 5.862892925366779,
+  "x": -0.0005926163019870261,
+  "y": -0.001580378993151568,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "aHeRKyMtaA-bSN1F88ZuR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.192685107182648,
+  "h": 5.871001808388609,
+  "x": 31.52949775525457,
+  "y": -0.001580378993151568,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "UsgBv2AYNM1MxcznbJ2hw",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.109999999999999,
+  "h": 3.24,
+  "x": 32.83,
+  "y": 0.29,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "YyNdixxSX7ygXoVHSH7Tr",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 1.81151015307185,
+  "h": 1.226381598545457,
+  "x": 31.01848984692815,
+  "y": 3.53,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "路径"
+  ],
+  "id": "kR4c-LyP6PY6w2tWqJiOG",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 32.62721762675731,
+  "h": 10.03359535535843,
+  "x": 4.134144324573874,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 35"
+  ],
+  "id": "2sNFgii36QKEoq122fSWv",
+  "name": "Vector 35",
+  "cls": "shapeGroup",
+  "w": 40.22,
+  "h": 2,
+  "x": 0.02134432457387447,
+  "y": 21,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 35",
+   "路径"
+  ],
+  "id": "9nKECmKcEJKomTeSRfkVP",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 6.241344327642055,
+  "h": 2,
+  "x": -0.02134432764205503,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 35",
+   "路径"
+  ],
+  "id": "wDAJTe__YXI3ubCGMxYZD",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 6.221625548283235,
+  "h": 2.00375,
+  "x": 34,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "路径"
+  ],
+  "id": "UitPwOWFt26_U488pk2MQ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 24.58878922221431,
+  "h": 2,
+  "x": 7.951949713466717,
+  "y": 25,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29"
+  ],
+  "id": "0YBdrYfEBGbczLF-mnlMB",
+  "name": "Group 29",
+  "cls": "group",
+  "w": 425,
+  "h": 49,
+  "x": 120,
+  "y": 30,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28"
+  ],
+  "id": "1m9f22hipJU3HLTOBM4jl",
+  "name": "Group 28",
+  "cls": "group",
+  "w": 225,
+  "h": 49,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "lock"
+  ],
+  "id": "Uxjk3nBSlHRFsdvkN1QfI",
+  "name": "lock",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 57,
+  "y": 1,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "路径"
+  ],
+  "id": "SdDBfaNYOvYiz-yQPSkz0",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "Union"
+  ],
+  "id": "Q5e1hv-eYFNcJl7ygBg5j",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 20,
+  "h": 28,
+  "x": 14,
+  "y": 10,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "Union",
+   "Rectangle 10"
+  ],
+  "id": "6taKXaHjLsvvtut6vFYQk",
+  "name": "Rectangle 10",
+  "cls": "rectangle",
+  "w": 20,
+  "h": 16,
+  "x": 0,
+  "y": 12,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "Union",
+   "Rectangle 10"
+  ],
+  "id": "6kYluJa-cN-CRO_b2ZpHI",
+  "name": "Rectangle 10",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 26,
+  "x": 2,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth"
+  ],
+  "id": "V9_Hk8Yxc4SSjuAf0PUS5",
+  "name": "bluetooth",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 117,
+  "y": 1,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "路径"
+  ],
+  "id": "f95pPvX4hDYPImfNaxL3K",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract"
+  ],
+  "id": "7WdZlb5K-x-nECJNindga",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 18,
+  "h": 28,
+  "x": 15,
+  "y": 10,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Rectangle 10"
+  ],
+  "id": "LO7jBGZlvuPePSsNYLsJj",
+  "name": "Rectangle 10",
+  "cls": "rectangle",
+  "w": 18,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28"
+  ],
+  "id": "IhO1snj0ShmsHE0QPHrpf",
+  "name": "Vector 28",
+  "cls": "shapeGroup",
+  "w": 13,
+  "h": 21,
+  "x": 2,
+  "y": 3,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28",
+   "路径"
+  ],
+  "id": "Mv7oW_1Fx6oOm9QbtW54K",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 12.05057864141416,
+  "h": 19.00075690373958,
+  "x": 0.41,
+  "y": 1.097434488959581,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28",
+   "路径"
+  ],
+  "id": "mQIkbSFZ-eBUYuDIWAill",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 2,
+  "h": 3.5,
+  "x": 8,
+  "y": 5,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28",
+   "路径"
+  ],
+  "id": "NN13ES-xlKZFzECl18Fh7",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 2,
+  "h": 3.5,
+  "x": 8,
+  "y": 13.5,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal"
+  ],
+  "id": "XWJBy3uHno8d0eZWO9NeC",
+  "name": "cell signal",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 177,
+  "y": 1,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "路径"
+  ],
+  "id": "bhJ7eSw8eZKUwhz6hgDcs",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union"
+  ],
+  "id": "CompOhpr9lrZa8Aq2vGgF",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 34.40625,
+  "h": 27.9765625,
+  "x": 9.593750133514405,
+  "y": 9.523437519073486,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union"
+  ],
+  "id": "_Uu0dvlGak2hjabBHRcP5",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 28,
+  "h": 22,
+  "x": 6.406249866485596,
+  "y": 5.976562480926514,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "BW6wVKzGesZXgP7p2xbb_",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 22,
+  "x": 24,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "LHphBiCTXLBd0hCXnWdJD",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 19,
+  "x": 18,
+  "y": 3,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "r6OS8FxVSMbyjeMjXCaQR",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 16,
+  "x": 12,
+  "y": 6,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "L4H4UHnoT-ukfW8l2FX57",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 13,
+  "x": 6,
+  "y": 9,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "2C0aYMOuBxBr1cykz06oY",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 10,
+  "x": 0,
+  "y": 12,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "5G"
+  ],
+  "id": "DRYsxK-LTZxQmwDqi0Z8J",
+  "name": "5G",
+  "cls": "text",
+  "w": 18,
+  "h": 19,
+  "x": -0.593750133514404,
+  "y": -3.523437519073486,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1"
+  ],
+  "id": "S-LOIJTSOxZ6DZnoW61eV",
+  "name": "图层 1",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock"
+  ],
+  "id": "v_VHukKl9O374k0N5qouW",
+  "name": "lock",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "路径"
+  ],
+  "id": "i02hIA8MRgfQieQNP8s22",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194"
+  ],
+  "id": "f2vnSJ_UR-nmltgrNhoZ4",
+  "name": "Group 35194",
+  "cls": "group",
+  "w": 33.12,
+  "h": 23.59,
+  "x": 7.88,
+  "y": 13,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "v1phMSbcr9pXWt-IubMf3",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 15.46,
+  "h": 17.39,
+  "x": 17.66,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "Lnsieiyj1fPQTnU358cyR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14.21,
+  "h": 7.1,
+  "x": 17.66,
+  "y": 16.49,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "yJaOJTUWe1hrRS_9dk-3g",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 15.46,
+  "h": 17.39,
+  "x": 0,
+  "y": 6.2,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "ljebIU_8dosnk-cMhuZaI",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14.21,
+  "h": 7.1,
+  "x": 1.25,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 29",
+   "Clock"
+  ],
+  "id": "fJ6ncUTXfsJtKONj5laXa",
+  "name": "Clock",
+  "cls": "text",
+  "w": 142,
+  "h": 25,
+  "x": 283,
+  "y": 13,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217"
+  ],
+  "id": "N0sOgILIhqnJr-Yi-XUBD",
+  "name": "Group 35217",
+  "cls": "group",
+  "w": 442,
+  "h": 192,
+  "x": 120,
+  "y": 120,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "button"
+  ],
+  "id": "nAKOBGkYBH1kOD0fQ080Y",
+  "name": "button",
+  "cls": "rectangle",
+  "w": 442,
+  "h": 192,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35215"
+  ],
+  "id": "w6k_dtWJ5tX5nzPtINEVA",
+  "name": "Group 35215",
+  "cls": "group",
+  "w": 207,
+  "h": 118,
+  "x": 188,
+  "y": 37,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35215",
+   "Group 35214"
+  ],
+  "id": "rtHcl_G79vepWTZIV_d_2",
+  "name": "Group 35214",
+  "cls": "group",
+  "w": 207,
+  "h": 67,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35215",
+   "Group 35214",
+   "268 米后"
+  ],
+  "id": "8RwU0EEJ7eATER6_XGdnA",
+  "name": "268 米后",
+  "cls": "text",
+  "w": 129,
+  "h": 67,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35215",
+   "Group 35214",
+   "进入"
+  ],
+  "id": "HhS1rYdRdQ96dwgpYpO_d",
+  "name": "进入",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 159,
+  "y": 33,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35215",
+   "世纪大道西辅路"
+  ],
+  "id": "AYjTrxz-2LB2PWinEK_UN",
+  "name": "世纪大道西辅路",
+  "cls": "text",
+  "w": 207,
+  "h": 42,
+  "x": 0,
+  "y": 76,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35213"
+  ],
+  "id": "Njua5ceEdpD7t8dIBvUX5",
+  "name": "Group 35213",
+  "cls": "group",
+  "w": 96.88,
+  "h": 141,
+  "x": 78,
+  "y": 15,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35213",
+   "Union"
+  ],
+  "id": "aABg9eIXYW7nowC35b4aS",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 0,
+  "h": 0,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35213",
+   "路径"
+  ],
+  "id": "zqWiDwZ-NAII0SysJjm_B",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 110,
+  "h": 16,
+  "x": -47,
+  "y": 78,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35213",
+   "路径"
+  ],
+  "id": "VCgS1KF9irdGUChXgQ74Q",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 48.5,
+  "h": 102,
+  "x": 8,
+  "y": 39,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35217",
+   "Group 35213",
+   "路径"
+  ],
+  "id": "MFnNVCoBduPvk-KQXjDyQ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 46.21554188593908,
+  "h": 42.84754151327456,
+  "x": 39.83222905703046,
+  "y": 13.12,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355"
+  ],
+  "id": "dI-6cEFI2iNEatfpStvtd",
+  "name": "Group 35355",
+  "cls": "group",
+  "w": 442,
+  "h": 72,
+  "x": 120,
+  "y": 342,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "button"
+  ],
+  "id": "wUML4O5NW8nV4I_eG03Fv",
+  "name": "button",
+  "cls": "rectangle",
+  "w": 442,
+  "h": 72,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "Rectangle 3745"
+  ],
+  "id": "HQ7CYtzEUq6mtZ50nd8ls",
+  "name": "Rectangle 3745",
+  "cls": "rectangle",
+  "w": 2,
+  "h": 30,
+  "x": 360,
+  "y": 21,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "剩余"
+  ],
+  "id": "EHJb-4760tEitvfYHLamS",
+  "name": "剩余",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 16,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "20"
+  ],
+  "id": "CdS1BMUEr7Y2BsblRsOlK",
+  "name": "20",
+  "cls": "text",
+  "w": 36,
+  "h": 40,
+  "x": 88,
+  "y": 11,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "公里"
+  ],
+  "id": "FpfE8wkRnSaejSkZu_n4M",
+  "name": "公里",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 124,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "分钟"
+  ],
+  "id": "y5DmsGGl_Q_OXGNH-r4Ix",
+  "name": "分钟",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 224,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "36"
+  ],
+  "id": "IEWLOT1aNQQFam96yfTXE",
+  "name": "36",
+  "cls": "text",
+  "w": 37,
+  "h": 40,
+  "x": 188,
+  "y": 11,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "退出"
+  ],
+  "id": "f_iG9leNYNlHpX6ue2YZo",
+  "name": "退出",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 378,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35355",
+   "暂停"
+  ],
+  "id": "l-6mWwih7qCvM54mhFiXf",
+  "name": "暂停",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 296,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35356"
+  ],
+  "id": "O55CBQEyJRIux8iZotDpg",
+  "name": "Group 35356",
+  "cls": "group",
+  "w": 100,
+  "h": 100,
+  "x": 120,
+  "y": 450,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35356",
+   "路径"
+  ],
+  "id": "XpyZmKEHCB2tA3eBGUeSP",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 100,
+  "h": 100,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35356",
+   "Group 35357"
+  ],
+  "id": "yZOTEDGDC5vtOTaQ5sokm",
+  "name": "Group 35357",
+  "cls": "group",
+  "w": 45,
+  "h": 69,
+  "x": 30,
+  "y": 16,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35356",
+   "Group 35357",
+   "63"
+  ],
+  "id": "Sh1JY9fP_8FasS-4_qRMr",
+  "name": "63",
+  "cls": "text",
+  "w": 45,
+  "h": 53,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35356",
+   "Group 35357",
+   "KM/H"
+  ],
+  "id": "BsWFoVngcuGtQ0Kj8wANo",
+  "name": "KM/H",
+  "cls": "text",
+  "w": 29,
+  "h": 16,
+  "x": 6,
+  "y": 53,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211"
+  ],
+  "id": "5V2Iuyg-VJKMDGakz7XQW",
+  "name": "Group 35211",
+  "cls": "group",
+  "w": 60,
+  "h": 220,
+  "x": 120,
+  "y": 585,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35197"
+  ],
+  "id": "GHdefDecGjVcxrRH7D5ag",
+  "name": "Group 35197",
+  "cls": "group",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35197",
+   "路径"
+  ],
+  "id": "-Rqz0zD0LQ4zQ1R_iJ_DR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564"
+  ],
+  "id": "xLPxJBKPgYzs2VMt6eVap",
+  "name": "Group 564",
+  "cls": "group",
+  "w": 28,
+  "h": 28,
+  "x": 16,
+  "y": 16,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564",
+   "Group 561"
+  ],
+  "id": "udc7N_4fnVQfLw1PBpsbg",
+  "name": "Group 561",
+  "cls": "group",
+  "w": 28,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564",
+   "Group 561",
+   "路径"
+  ],
+  "id": "WdGisBsadh1gKphAS4WLs",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 28,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564",
+   "Group 561",
+   "路径"
+  ],
+  "id": "hsrrNhxi9Ib3aTBXfsdi1",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14,
+  "h": 14,
+  "x": 7,
+  "y": 7,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208"
+  ],
+  "id": "icYWNJpO-fi7jyica_c6j",
+  "name": "Group 35208",
+  "cls": "group",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 80,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "路径"
+  ],
+  "id": "WGdq4AH9tQe2TgffM4hOh",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206"
+  ],
+  "id": "_Z_sLNgnsADGwMG-TC2hz",
+  "name": "Group 35206",
+  "cls": "group",
+  "w": 36,
+  "h": 16,
+  "x": 12,
+  "y": 22,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Rectangle 3739"
+  ],
+  "id": "XxINutonMdLwsjBHlGaIj",
+  "name": "Rectangle 3739",
+  "cls": "rectangle",
+  "w": 36,
+  "h": 16,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207"
+  ],
+  "id": "ORtVawuKDmvoXLoHIHOhu",
+  "name": "Group 35207",
+  "cls": "group",
+  "w": 26,
+  "h": 8,
+  "x": 5,
+  "y": 4,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207",
+   "路径"
+  ],
+  "id": "lIelyZIkFC5h6gCrU5K6q",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8,
+  "h": 8,
+  "x": 18,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207",
+   "路径"
+  ],
+  "id": "qIHN3e0Q-ESer9f8DYJLY",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8,
+  "h": 8,
+  "x": 9,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207",
+   "路径"
+  ],
+  "id": "U2I8gbs9mAVf4nmIWD7Gc",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8,
+  "h": 8,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35209"
+  ],
+  "id": "hUivMJt2LWiuOX7Gg8Hx4",
+  "name": "Group 35209",
+  "cls": "group",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 160,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35209",
+   "路径"
+  ],
+  "id": "Hr04G7vSzMSWBWTkmXYgc",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35209",
+   "Group 35360"
+  ],
+  "id": "y4SVjxW_hY5g7MaDJYLUB",
+  "name": "Group 35360",
+  "cls": "group",
+  "w": 28,
+  "h": 28,
+  "x": 16,
+  "y": 16,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35209",
+   "Group 35360",
+   "Polygon 13"
+  ],
+  "id": "50QMurbrv7ieI6KozxbF4",
+  "name": "Polygon 13",
+  "cls": "polygon",
+  "w": 28,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35211",
+   "Group 35209",
+   "Group 35360",
+   "路径"
+  ],
+  "id": "17YH9PUbQGakk7Dz6yFz1",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 9.33,
+  "h": 9.33,
+  "x": 9.33,
+  "y": 9.33,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361"
+  ],
+  "id": "sxFoBOk23aFXj5RurC9id",
+  "name": "Group 35361",
+  "cls": "group",
+  "w": 60,
+  "h": 120,
+  "x": 120,
+  "y": 840,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361",
+   "Rectangle 3746"
+  ],
+  "id": "KO0882LnQKA_zk4atwyWv",
+  "name": "Rectangle 3746",
+  "cls": "rectangle",
+  "w": 60,
+  "h": 120,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361",
+   "Group 35358"
+  ],
+  "id": "Ng6-BOzymfk89rAeQtTb6",
+  "name": "Group 35358",
+  "cls": "group",
+  "w": 16,
+  "h": 16,
+  "x": 22,
+  "y": 30,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361",
+   "Group 35358",
+   "Rectangle 3747"
+  ],
+  "id": "aASyqzaI5Ya_dxB311Gxp",
+  "name": "Rectangle 3747",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 2,
+  "x": 0,
+  "y": 7,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361",
+   "Group 35358",
+   "Rectangle 3748"
+  ],
+  "id": "mMbdcuiA1zwILFaVNQg0O",
+  "name": "Rectangle 3748",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 2,
+  "x": 0,
+  "y": 7,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361",
+   "Group 35359"
+  ],
+  "id": "WYpmbTNk9cAPnWkVkqV3d",
+  "name": "Group 35359",
+  "cls": "group",
+  "w": 16,
+  "h": 2,
+  "x": 22,
+  "y": 88,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35361",
+   "Group 35359",
+   "Rectangle 3747"
+  ],
+  "id": "1mTwouo-D_SLIKp5d45ls",
+  "name": "Rectangle 3747",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 2,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364"
+  ],
+  "id": "AWmJy-NH8f6gZ-RtJGSp9",
+  "name": "Group 35364",
+  "cls": "group",
+  "w": 36,
+  "h": 685,
+  "x": 1764,
+  "y": 120,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35362"
+  ],
+  "id": "5bdO8yg_MnpTJmxdYq1Mv",
+  "name": "Group 35362",
+  "cls": "group",
+  "w": 16,
+  "h": 685,
+  "x": 10,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35362",
+   "Rectangle 3749"
+  ],
+  "id": "8f66mFoitYIU2m4iHcfKy",
+  "name": "Rectangle 3749",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 685,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35362",
+   "路径"
+  ],
+  "id": "v-7q82tlFi0D2UIS4Av2l",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16,
+  "h": 533,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35362",
+   "Rectangle 3751"
+  ],
+  "id": "ZKk429vTsSV5SOcjmdU9X",
+  "name": "Rectangle 3751",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 112,
+  "x": 0,
+  "y": 152,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35362",
+   "Rectangle 3752"
+  ],
+  "id": "dturGxCBjc67C2D7Hqmyk",
+  "name": "Rectangle 3752",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 56,
+  "x": 0,
+  "y": 96,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35363"
+  ],
+  "id": "TtgtS4xB0W5q47U6b44mv",
+  "name": "Group 35363",
+  "cls": "group",
+  "w": 36,
+  "h": 36,
+  "x": 0,
+  "y": 505,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35363",
+   "路径"
+  ],
+  "id": "70FIUu9AOZ1zQUJuGJK3q",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 36,
+  "h": 36,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35364",
+   "Group 35363",
+   "路径"
+  ],
+  "id": "Oc14ad-wnoU6ssOO-FLAg",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16.58074970170276,
+  "h": 20.2199340947125,
+  "x": 9.709625149148618,
+  "y": 7.68,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366"
+  ],
+  "id": "t5dQNOwFGsXP6Oz58xjR-",
+  "name": "Group 35366",
+  "cls": "group",
+  "w": 116.0015591335932,
+  "h": 45.28311826718651,
+  "x": 307.9984408664067,
+  "y": 714.9984408664068,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366",
+   "Group 35365"
+  ],
+  "id": "Jg8-06u7k7BvGQ46Rtmyl",
+  "name": "Group 35365",
+  "cls": "group",
+  "w": 45.28311826718651,
+  "h": 45.28311826718651,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366",
+   "Group 35365",
+   "Union"
+  ],
+  "id": "EClW6zN_HOkMG7iwWQj1E",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 32.02,
+  "h": 32.02,
+  "x": 6.631559133593253,
+  "y": 6.631559133593253,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366",
+   "Group 35365",
+   "Union",
+   "路径"
+  ],
+  "id": "0HeQaSQ2jyEk5zlR496wR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 32.02,
+  "h": 32.02,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366",
+   "Group 35365",
+   "Union",
+   "Rectangle 3753"
+  ],
+  "id": "MMjhkCExmFYDzcSTWw7KG",
+  "name": "Rectangle 3753",
+  "cls": "rectangle",
+  "w": 16.01,
+  "h": 16.01,
+  "x": 16.01,
+  "y": 16.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366",
+   "Group 35365",
+   "P"
+  ],
+  "id": "gaC0f8q5MJWSdoWkv0WQV",
+  "name": "P",
+  "cls": "text",
+  "w": 11,
+  "h": 27,
+  "x": 18.28155913359326,
+  "y": 9.641559133593255,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35366",
+   "停车场"
+  ],
+  "id": "eSFVQ6PlKkveI4yeB8NEk",
+  "name": "停车场",
+  "cls": "text",
+  "w": 71,
+  "h": 34,
+  "x": 45.00155913359325,
+  "y": 6.001559133593253,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367"
+  ],
+  "id": "4WVCByNaqjSogo7d1wviw",
+  "name": "Group 35367",
+  "cls": "group",
+  "w": 140,
+  "h": 49,
+  "x": 739,
+  "y": 536,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365"
+  ],
+  "id": "G8LE-h-mQqOeHDG39tBt3",
+  "name": "Group 35365",
+  "cls": "group",
+  "w": 45.28,
+  "h": 45.28,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365",
+   "Union"
+  ],
+  "id": "jtYxAI2pYdZMubEWKp4zy",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 32.02,
+  "h": 32.02,
+  "x": 6.63,
+  "y": 6.63,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365",
+   "Union",
+   "路径"
+  ],
+  "id": "ZLKZsL1YVdWjwo4OUYykJ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 32.02,
+  "h": 32.02,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365",
+   "Union",
+   "Rectangle 3753"
+  ],
+  "id": "CKYjAfJaYKOb8JFmWw0qJ",
+  "name": "Rectangle 3753",
+  "cls": "rectangle",
+  "w": 16.01,
+  "h": 16.01,
+  "x": 16.01,
+  "y": 16.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365",
+   "Subtract"
+  ],
+  "id": "t_vsDHslCq_CYXXun2heU",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 14.31,
+  "h": 13,
+  "x": 15,
+  "y": 16,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365",
+   "Subtract",
+   "路径"
+  ],
+  "id": "jEIUAAYrh8S_76W4zuEG9",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14.31416244914961,
+  "h": 13,
+  "x": -0.002081224574807805,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "Group 35365",
+   "Subtract",
+   "路径"
+  ],
+  "id": "F_PKYaYGsttB3AJ-xu-1I",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.69,
+  "h": 3.25,
+  "x": 4.72,
+  "y": 2.44,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "万达广场"
+  ],
+  "id": "eRW8fEIbAbW5SUfDQAmim",
+  "name": "万达广场",
+  "cls": "text",
+  "w": 95,
+  "h": 34,
+  "x": 45,
+  "y": 6,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35367",
+   "路径"
+  ],
+  "id": "0rvf4OZdGTl57BR8l9lj2",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16,
+  "h": 5,
+  "x": 15,
+  "y": 44,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368"
+  ],
+  "id": "cCjpRBzI80wLeUnucX0J9",
+  "name": "Group 35368",
+  "cls": "group",
+  "w": 140,
+  "h": 48,
+  "x": 1392,
+  "y": 376,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "Group 35365"
+  ],
+  "id": "91gCkkZJSdpAM6CmYAioM",
+  "name": "Group 35365",
+  "cls": "group",
+  "w": 45.28,
+  "h": 45.28,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "Group 35365",
+   "Union"
+  ],
+  "id": "RTVqa_hxh6iOa3pkR3XJN",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 32.02,
+  "h": 32.02,
+  "x": 6.63,
+  "y": 6.63,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "Group 35365",
+   "Union",
+   "路径"
+  ],
+  "id": "gI4rDY3Gp3wdqRahdfen_",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 32.02,
+  "h": 32.02,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "Group 35365",
+   "Union",
+   "Rectangle 3753"
+  ],
+  "id": "l-s_YoaxHH5VrpzsyRAjf",
+  "name": "Rectangle 3753",
+  "cls": "rectangle",
+  "w": 16.01,
+  "h": 16.01,
+  "x": 16.01,
+  "y": 16.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "Group 35365",
+   "Subtract"
+  ],
+  "id": "aBgsetEHeuDdfZY2NStzC",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 0,
+  "h": 0,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "山河花园"
+  ],
+  "id": "UuTJejsol3STkmUByD2x3",
+  "name": "山河花园",
+  "cls": "text",
+  "w": 95,
+  "h": 34,
+  "x": 45,
+  "y": 6,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35368",
+   "路径"
+  ],
+  "id": "A9Dhlxeu_XEPdZKdU-1DO",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16,
+  "h": 5,
+  "x": 15,
+  "y": 43,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Union"
+  ],
+  "id": "ALvNBRuoYU6MEyQVW0sSm",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 15.99475574493408,
+  "h": 14.99237823486328,
+  "x": 1407.007622203827,
+  "y": 390.797622308135,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Union",
+   "路径"
+  ],
+  "id": "fMveYqSYDoGR8PzjZcOdU",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 11.31,
+  "h": 11.31,
+  "x": 2.342377796173095,
+  "y": 2.342377691864967,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Union",
+   "Subtract"
+  ],
+  "id": "UoKaQu7L3KIcFx99ONWHW",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 10,
+  "h": 9,
+  "x": 2.992377796173096,
+  "y": 5.992377691864967,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Union",
+   "Subtract",
+   "Rectangle 3756"
+  ],
+  "id": "zATpLzrUd_t-xHQFl99kk",
+  "name": "Rectangle 3756",
+  "cls": "rectangle",
+  "w": 10,
+  "h": 9,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Union",
+   "Subtract",
+   "Rectangle 3757"
+  ],
+  "id": "g0Hd-zdOPQLQOiU_Z2ds6",
+  "name": "Rectangle 3757",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 3,
+  "x": 3,
+  "y": 6,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369"
+  ],
+  "id": "7IcHD02w9PNdGR552QTMj",
+  "name": "Group 35369",
+  "cls": "group",
+  "w": 556.09,
+  "h": 635.93,
+  "x": 685.04,
+  "y": 223.29,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Subtract"
+  ],
+  "id": "AZX_gkKcdX2CtZUXG5Pgi",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 556.09,
+  "h": 635.93,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Subtract",
+   "Subtract"
+  ],
+  "id": "QvLhwZheLw-pYiIb7Bd-H",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 556.09,
+  "h": 635.93,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Subtract",
+   "Subtract",
+   "路径"
+  ],
+  "id": "v24FlfGkFebew7ejbrbN-",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 556.0901189074191,
+  "h": 645.89,
+  "x": 0,
+  "y": -9.96,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Subtract",
+   "Subtract",
+   "Rectangle 3758"
+  ],
+  "id": "PIHM6FjyVQGnUL9Ssh-WF",
+  "name": "Rectangle 3758",
+  "cls": "rectangle",
+  "w": 28,
+  "h": 60,
+  "x": 491.96,
+  "y": -29.29,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Subtract",
+   "Rectangle 3759"
+  ],
+  "id": "BGY96UJSqGgc9rg3DCm9Y",
+  "name": "Rectangle 3759",
+  "cls": "rectangle",
+  "w": 101,
+  "h": 97,
+  "x": 417.96,
+  "y": 29.71,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Intersect"
+  ],
+  "id": "GLGu6g2V4mU_MSsMgD6cn",
+  "name": "Intersect",
+  "cls": "shapeGroup",
+  "w": 101,
+  "h": 60.25,
+  "x": 417.96,
+  "y": 63.99,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Intersect",
+   "Rectangle 3759"
+  ],
+  "id": "KxHhf3H2kZOgYfnHB5cVU",
+  "name": "Rectangle 3759",
+  "cls": "rectangle",
+  "w": 101,
+  "h": 97,
+  "x": 0,
+  "y": -34.28,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Intersect",
+   "Subtract"
+  ],
+  "id": "CQD1k_UgrcIrUX1In6ASF",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 556.09,
+  "h": 635.93,
+  "x": -417.96,
+  "y": -63.99,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Intersect",
+   "Subtract",
+   "路径"
+  ],
+  "id": "ngny6dnJGAQi4jOykA0_3",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 556.0901189074191,
+  "h": 645.89,
+  "x": 0,
+  "y": -9.96,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35369",
+   "Intersect",
+   "Subtract",
+   "Rectangle 3758"
+  ],
+  "id": "r5dtzKB69tqzPk_zCnr1Z",
+  "name": "Rectangle 3758",
+  "cls": "rectangle",
+  "w": 28,
+  "h": 60,
+  "x": 491.96,
+  "y": -29.29,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35212"
+  ],
+  "id": "FVjjg9FfY-kDpKVf3n3zY",
+  "name": "Group 35212",
+  "cls": "group",
+  "w": 129.04,
+  "h": 129.04,
+  "x": 627.62,
+  "y": 789.62,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35212",
+   "Group 35219"
+  ],
+  "id": "AjsDCUdcmdGav9nuP1peI",
+  "name": "Group 35219",
+  "cls": "group",
+  "w": 120,
+  "h": 120,
+  "x": 4.52,
+  "y": 4.52,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35105"
+  ],
+  "id": "Q7IPViCcL2yWmOeDfsQ6u",
+  "name": "Group 35105",
+  "cls": "group",
+  "w": 120,
+  "h": 120,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35105",
+   "路径"
+  ],
+  "id": "ulf6ntoQVfM2I_L1nRPeV",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 120,
+  "h": 120,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35105",
+   "路径"
+  ],
+  "id": "08aQTMWyKPB3t0xWehn7o",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 70,
+  "h": 70,
+  "x": 25.19,
+  "y": 24.05,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35372"
+  ],
+  "id": "wMLFcKZAlYyEkgtKCDsqo",
+  "name": "Group 35372",
+  "cls": "group",
+  "w": 23.79,
+  "h": 23.41,
+  "x": 681.19,
+  "y": 841.45,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35372",
+   "路径"
+  ],
+  "id": "sE0Xodw1BcAjic3vE27Nr",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 23.77,
+  "h": 17.22,
+  "x": 0.01,
+  "y": 6.19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35372",
+   "路径"
+  ],
+  "id": "EfS3QWRfzh0IdAAF_pUmZ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 11.9,
+  "h": 23.41,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35372",
+   "路径"
+  ],
+  "id": "3Zof_XT-vdd6T8eVUNyDo",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 11.9,
+  "h": 23.41,
+  "x": 11.89,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35371"
+  ],
+  "id": "fr5t7M3dBWHyQmgg9vGz3",
+  "name": "Group 35371",
+  "cls": "group",
+  "w": 32.21,
+  "h": 31.71,
+  "x": 681.68,
+  "y": 832.02,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35371",
+   "路径"
+  ],
+  "id": "bMrPoekutSjcmJR83vM3H",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 32.19,
+  "h": 23.33,
+  "x": 0.01,
+  "y": 8.38,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35371",
+   "路径"
+  ],
+  "id": "nw5F-b3u1MB89Jpk8e9-s",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16.12,
+  "h": 31.71,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "Group 35371",
+   "路径"
+  ],
+  "id": "srGmIDOm_2tzbTPSq02kl",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16.12,
+  "h": 31.71,
+  "x": 16.1,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_3D",
+  "path": [
+   "HMI概念导航Demo_3D",
+   "路径"
+  ],
+  "id": "UKNhrkzur5KVBRuaGS3NC",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16,
+  "h": 5,
+  "x": 323,
+  "y": 758,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D"
+  ],
+  "id": "UuCw5ydt6FyulGp7mGuoQ",
+  "name": "HMI概念导航Demo_2D",
+  "cls": "artboard",
+  "w": 1920,
+  "h": 1200,
+  "x": 1391,
+  "y": 850,
+  "depth": 0
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Rectangle 89"
+  ],
+  "id": "rInGCriAlw_X0bgXezRyJ",
+  "name": "Rectangle 89",
+  "cls": "rectangle",
+  "w": 1920,
+  "h": 1080,
+  "x": 0,
+  "y": 0,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "image 78"
+  ],
+  "id": "Q7h9_dWaDxqqMi4K2VAOF",
+  "name": "image 78",
+  "cls": "rectangle",
+  "w": 2302,
+  "h": 1592,
+  "x": -216,
+  "y": -221,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light"
+  ],
+  "id": "7pG35acyjPQUiNo24M14R",
+  "name": "main control bar / light",
+  "cls": "group",
+  "w": 1920,
+  "h": 120,
+  "x": 0,
+  "y": 1080,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "路径"
+  ],
+  "id": "yim2s_xVjqumzK5y7dFj1",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 1920,
+  "h": 120,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone"
+  ],
+  "id": "7Axlh9HoMBUtyMT4UUIgh",
+  "name": "phone",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 1560,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "路径"
+  ],
+  "id": "RMeYQX_x-vwD1YVsiI580",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "Subtract"
+  ],
+  "id": "s5Z56HrnhSBH68bYsagmm",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 26,
+  "h": 40,
+  "x": 11,
+  "y": 4,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Rectangle 19"
+  ],
+  "id": "fa84ikWpztmDG73DgiXW1",
+  "name": "Rectangle 19",
+  "cls": "rectangle",
+  "w": 26,
+  "h": 40,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union"
+  ],
+  "id": "eYDMx-JLzL9H1_fDiyM-9",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 20,
+  "h": 37,
+  "x": 3,
+  "y": 2,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union",
+   "路径"
+  ],
+  "id": "F69yn2SQbj34qblQTXcuQ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 3,
+  "h": 3,
+  "x": 8.5,
+  "y": 34,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union",
+   "路径"
+  ],
+  "id": "af67w8bYI6980tm7Eww6w",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 6,
+  "h": 1,
+  "x": 7,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "phone",
+   "Subtract",
+   "Union",
+   "Rectangle 19"
+  ],
+  "id": "XHh1EGpBBRs0kjD7wrGXS",
+  "name": "Rectangle 19",
+  "cls": "rectangle",
+  "w": 20,
+  "h": 30,
+  "x": 0,
+  "y": 3,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume"
+  ],
+  "id": "4uYpGx25a6zesCQL_ZL-4",
+  "name": "Volume",
+  "cls": "group",
+  "w": 50,
+  "h": 112,
+  "x": 1710,
+  "y": 4,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "arrow"
+  ],
+  "id": "1LSjazzJhWH1DvZMu06FY",
+  "name": "arrow",
+  "cls": "group",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "arrow",
+   "路径"
+  ],
+  "id": "1FmMz_KD7MweAnpdEKtn6",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "arrow"
+  ],
+  "id": "pHp1XOT66KSEmeb3V61nM",
+  "name": "arrow",
+  "cls": "group",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 82,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "arrow",
+   "路径"
+  ],
+  "id": "m5a1vyVbWQO1sXn5gt2Z0",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 50,
+  "h": 30,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume"
+  ],
+  "id": "44A7sZrNV3NxZB3KENwKZ",
+  "name": "volume",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 31,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "QocH0BRNFzPH-okPv6TGN",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "Union"
+  ],
+  "id": "fPshcJ7WOYzEH7tn5_qZA",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 18,
+  "h": 26,
+  "x": 0,
+  "y": 12,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "Union",
+   "路径"
+  ],
+  "id": "sfpzwIwsnkSjBrLDV0ihe",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 12,
+  "h": 11.55,
+  "x": 0,
+  "y": 7.22,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "Union",
+   "路径"
+  ],
+  "id": "XSrWkYTv3i1wg1Foir5D1",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 11,
+  "h": 26.00303629424246,
+  "x": 7,
+  "y": 0.003481852878769232,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "Q6XuQs1SX4CQFctP1RqBm",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 7.001322552275228,
+  "h": 22.08189410195962,
+  "x": 22.99867744772477,
+  "y": 12.99867744772477,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "dLpnoGokNsWmPmTVbWNcI",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 7.997548071656249,
+  "h": 30.8662493370278,
+  "x": 30.00245192834375,
+  "y": 9.002451928343751,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Volume",
+   "volume",
+   "路径"
+  ],
+  "id": "YgyOyVmEtQ9jOIxzEF59Z",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 9.753253454086892,
+  "h": 42.12055066175638,
+  "x": 38.24674654591311,
+  "y": 2.996746545913109,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music"
+  ],
+  "id": "1nTJwxJMYhuxIbzEAM_K0",
+  "name": "music",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 1410,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "路径"
+  ],
+  "id": "VYgJxaR9TEm_l33FquFoU",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "Union"
+  ],
+  "id": "fYrm82GbG8L3VhcP8nP5y",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 32,
+  "h": 41,
+  "x": 7,
+  "y": 3.5,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "路径"
+  ],
+  "id": "_JDQHaYP7Bdb5mA9k79Zf",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10,
+  "h": 10,
+  "x": 0,
+  "y": 31,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "路径"
+  ],
+  "id": "nvVCtaOnnn0LgYp--wQ2z",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10,
+  "h": 10,
+  "x": 22,
+  "y": 26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "Rectangle 18"
+  ],
+  "id": "8wguOrKj2QYB1ItOaI7H2",
+  "name": "Rectangle 18",
+  "cls": "rectangle",
+  "w": 2,
+  "h": 30,
+  "x": 8,
+  "y": 6,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "Rectangle 18"
+  ],
+  "id": "v61P_X8qd0j581eMaCOjU",
+  "name": "Rectangle 18",
+  "cls": "rectangle",
+  "w": 2,
+  "h": 30,
+  "x": 30,
+  "y": 1,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "music",
+   "Union",
+   "路径"
+  ],
+  "id": "X_FgiCTB4PCGU0ai2v0NB",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 24,
+  "h": 14,
+  "x": 8,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat"
+  ],
+  "id": "TJBdc0zWROU9i0JDbw7iM",
+  "name": "seat",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 1262,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "路径"
+  ],
+  "id": "g77YDUwmRyhZTF890am-X",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36"
+  ],
+  "id": "8uON4lElzxOugyeT5L9E_",
+  "name": "Vector 36",
+  "cls": "shapeGroup",
+  "w": 28.2,
+  "h": 37,
+  "x": 10,
+  "y": 6,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "pQFntA7_DNR_h1AeFS5up",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10.5878365882413,
+  "h": 30.37074169187997,
+  "x": 17.72027021905976,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "2WMr2LSkkaNPo6-4iqfnJ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 21.48802763325977,
+  "h": 9.003606797749974,
+  "x": -0.00375,
+  "y": 28,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "-HFK44lGVUuD_0-pxLLLQ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.165492189839338,
+  "h": 3.278584054811812,
+  "x": 0.8824493181532065,
+  "y": 27.98875,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Passenger Temp"
+  ],
+  "id": "d-kBHY0W6vANp2IZ5tbel",
+  "name": "Passenger Temp",
+  "cls": "group",
+  "w": 150,
+  "h": 56,
+  "x": 1035,
+  "y": 30,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Passenger Temp",
+   "38º"
+  ],
+  "id": "KqGg6widO1PwPKoEAcfdg",
+  "name": "38º",
+  "cls": "text",
+  "w": 150,
+  "h": 56,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Fan Level"
+  ],
+  "id": "ObJ1cpjDlXdfAZzlgr-mC",
+  "name": "Fan Level",
+  "cls": "group",
+  "w": 100,
+  "h": 75,
+  "x": 910,
+  "y": 23,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Fan Level",
+   "fan"
+  ],
+  "id": "3xxLrdU34W5NY-hlwp9CF",
+  "name": "fan",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 25,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Fan Level",
+   "fan",
+   "路径"
+  ],
+  "id": "04S9y3fl_axnXBI-QWCoh",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Fan Level",
+   "fan",
+   "路径"
+  ],
+  "id": "orWJTpZDnN1kHKXZnklSR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 42,
+  "h": 42,
+  "x": 3,
+  "y": 3,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Fan Level",
+   "Remaining distance"
+  ],
+  "id": "T95-QIhk2A8RV5MvPZ1ZF",
+  "name": "Remaining distance",
+  "cls": "text",
+  "w": 100,
+  "h": 25,
+  "x": 0,
+  "y": 50,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Driver Temp"
+  ],
+  "id": "GPrLnyj3TnP3MGJBAbNZR",
+  "name": "Driver Temp",
+  "cls": "group",
+  "w": 150,
+  "h": 56,
+  "x": 735,
+  "y": 30,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "Driver Temp",
+   "20º"
+  ],
+  "id": "bo8MDFS3UJwsMSzWXufuN",
+  "name": "20º",
+  "cls": "text",
+  "w": 150,
+  "h": 56,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat"
+  ],
+  "id": "7iBI-WqHt2GsuCPCWMHAu",
+  "name": "seat",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 610,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "路径"
+  ],
+  "id": "yEsM_Wq4Jas8RQHcU5D40",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36"
+  ],
+  "id": "oRd4qz0q78z8vmI7U260X",
+  "name": "Vector 36",
+  "cls": "shapeGroup",
+  "w": 28.2,
+  "h": 37,
+  "x": 9.8,
+  "y": 6,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "EWTGTfteZt4t5Si6nV4xN",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 10.51263346544099,
+  "h": 30.37856781186548,
+  "x": 0.0004913659431214493,
+  "y": -0.007500000000000002,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "8sErsW646YTZZbC_BG5Dy",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.247423384375569,
+  "h": 3.267334054811812,
+  "x": 19.15205849200746,
+  "y": 28,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "seat",
+   "Vector 36",
+   "路径"
+  ],
+  "id": "ZdmX4Xd01L5Xwcxd0UTcQ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 21.45114140076759,
+  "h": 9.011249999999997,
+  "x": 6.748858599232406,
+  "y": 28,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater"
+  ],
+  "id": "egP8jgkbsY0ZG-73_PlzG",
+  "name": "heater",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 460,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "路径"
+  ],
+  "id": "b5BXcUQ3Hv1Qw_0F_AX_H",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union"
+  ],
+  "id": "-DdaXc0pnWpDp8qMnwKhU",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 36,
+  "h": 32,
+  "x": 6,
+  "y": 8,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "DKpXeiudhWEOJUuOrN_za",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.62,
+  "h": 11.66,
+  "x": 7.5,
+  "y": 9.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "mWU2ggtOml8tfRJLqhQW8",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.62,
+  "h": 11.66,
+  "x": 15.5,
+  "y": 9.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "skN5g1KyNOBkNDUvoKnml",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.62,
+  "h": 11.66,
+  "x": 23.5,
+  "y": 9.01,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "U7u9U06ofC3gy6Ou5ri_Y",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.1,
+  "h": 11.39,
+  "x": 8.71,
+  "y": 20.61,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "bkqgOGDmlPt9tOkpjR3yL",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.1,
+  "h": 11.39,
+  "x": 17.21,
+  "y": 20.61,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "路径"
+  ],
+  "id": "0dJVY67hs8gQXcXk85WkB",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.1,
+  "h": 11.39,
+  "x": 25.21,
+  "y": 20.61,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "heater",
+   "Union",
+   "Rectangle 17"
+  ],
+  "id": "dw715awPuOiF7WcD25ukX",
+  "name": "Rectangle 17",
+  "cls": "rectangle",
+  "w": 36,
+  "h": 22.07,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost"
+  ],
+  "id": "6wBZfdCyjPU-FoONobjIq",
+  "name": "defrost",
+  "cls": "group",
+  "w": 50,
+  "h": 50,
+  "x": 310,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "路径"
+  ],
+  "id": "r8ubshPCo1k5RNivfc_YN",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 50,
+  "h": 50,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union"
+  ],
+  "id": "XPN9oTqHJc_beI6IK3PUG",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 40,
+  "h": 34,
+  "x": 4,
+  "y": 8,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)"
+  ],
+  "id": "mOrX-G91uhQLEWeQY8_2O",
+  "name": "Vector 36 (Stroke)",
+  "cls": "shapeGroup",
+  "w": 40,
+  "h": 23.87,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "-EfAwo9mGUBzNQ1lv6EpA",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 40,
+  "h": 23.87,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "TrWx07QQAWaoqMiLRl5X1",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 34.75,
+  "h": 19.735,
+  "x": 2.65,
+  "y": 2.065,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "qmSc0C5CpwjL0LjQtjbun",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 0.509999999999998,
+  "h": 0.8899999999999997,
+  "x": 35.5,
+  "y": 4.5,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "Vector 36 (Stroke)",
+   "路径"
+  ],
+  "id": "tu5eH_j3HMSu7AjO_L1ra",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 0.5200000000000031,
+  "h": 0.8900000000000006,
+  "x": 34.98,
+  "y": 5.39,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "Sy35MOouhLU02lgOBmnvk",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.67,
+  "h": 12.01,
+  "x": 9.6,
+  "y": 11.35,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "4oQ2KSNQ6Ueal0Y8zsf9f",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.67,
+  "h": 12.01,
+  "x": 17.68,
+  "y": 11.37,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "KYrnhABm4gb80Zbbp7asT",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 5.67,
+  "h": 12.01,
+  "x": 25.25,
+  "y": 11.35,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "RsvJeIJtGIdYCpRr_3IKT",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.14,
+  "h": 11.74,
+  "x": 9.81,
+  "y": 22.26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "3NP3u-iBuqxcLUoR_K0bC",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.14,
+  "h": 11.74,
+  "x": 18.39,
+  "y": 22.26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "defrost",
+   "Union",
+   "路径"
+  ],
+  "id": "eZM3HbiTk_Dip3aK1wf1J",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.14,
+  "h": 11.74,
+  "x": 26.48,
+  "y": 22.26,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon"
+  ],
+  "id": "nnxAkvpIc3sjlRQm53VGS",
+  "name": "model3-icon",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 160,
+  "y": 35,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "路径"
+  ],
+  "id": "b7IO_kp2tDHWcqo_Iumrc",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla"
+  ],
+  "id": "mhliLC2jremH8cB9Pbg74",
+  "name": "tesla",
+  "cls": "shapeGroup",
+  "w": 46,
+  "h": 34.01485443115234,
+  "x": 1,
+  "y": 6.988749995827675,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "路径"
+  ],
+  "id": "AU6StSFPWlrqv8NVMC_Ut",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 46,
+  "h": 34.01485679774997,
+  "x": 0,
+  "y": 4.172325134693677e-9,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union"
+  ],
+  "id": "UfZY5gtu_SgwNgL6wRF9K",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 40.24296951293945,
+  "h": 27,
+  "x": 2.758655675426125,
+  "y": 2.011250004172325,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33"
+  ],
+  "id": "F4xnuYkwY7enI2IT70THG",
+  "name": "Vector 33",
+  "cls": "shapeGroup",
+  "w": 39.72,
+  "h": 5.87,
+  "x": 0.3013443245738745,
+  "y": 11.03,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "BhLjypBbdVUGFOscTwl7N",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.720743819851995,
+  "h": 5.862892925366779,
+  "x": -0.0005926163019870261,
+  "y": -0.001580378993151568,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "C1SpohKwstiDBGcwdED-0",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8.192685107182648,
+  "h": 5.885683920889974,
+  "x": 31.52949775525457,
+  "y": -0.01626249149451657,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "xX92qsB75fJHS3zK9576O",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 1.81151015307185,
+  "h": 1.226381598545457,
+  "x": 31.01848984692815,
+  "y": 3.53,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 33",
+   "路径"
+  ],
+  "id": "tLhavFVOgHuYlN1D7jZS4",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 4.109999999999999,
+  "h": 3.24,
+  "x": 32.83,
+  "y": 0.29,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "路径"
+  ],
+  "id": "MWw-Q81gyQ8fo5qkO9uYm",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 32.62721762675731,
+  "h": 10.03359535535843,
+  "x": 4.134144324573874,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 35"
+  ],
+  "id": "2b-GIwNJw-8vs7a188Iuv",
+  "name": "Vector 35",
+  "cls": "shapeGroup",
+  "w": 40.22,
+  "h": 2,
+  "x": 0.02134432457387447,
+  "y": 21,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 35",
+   "路径"
+  ],
+  "id": "5pAda_ImokFSVrw0Ys0zJ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 6.241344327642055,
+  "h": 2,
+  "x": -0.02134432764205503,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "Vector 35",
+   "路径"
+  ],
+  "id": "ioPgbv8D0fR2Q9wqKv63P",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 6.221625548283235,
+  "h": 2.00375,
+  "x": 34,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "main control bar / light",
+   "model3-icon",
+   "tesla",
+   "Union",
+   "路径"
+  ],
+  "id": "O7CDzU90LCZKHJbW6Nosh",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 24.58878922221431,
+  "h": 2,
+  "x": 7.951949713466717,
+  "y": 25,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29"
+  ],
+  "id": "rClNxAfzbwlFwJXNBWzvz",
+  "name": "Group 29",
+  "cls": "group",
+  "w": 425,
+  "h": 49,
+  "x": 124,
+  "y": 27,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28"
+  ],
+  "id": "3EcPitbE6buKamWTJSzRn",
+  "name": "Group 28",
+  "cls": "group",
+  "w": 225,
+  "h": 49,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "lock"
+  ],
+  "id": "xJuJWsgFlGNW681T3wQz-",
+  "name": "lock",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 57,
+  "y": 1,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "路径"
+  ],
+  "id": "gOBfum1HthzEg6dnAwuVa",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "Union"
+  ],
+  "id": "2uRD1WVN0jtcj84djRJ51",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 20,
+  "h": 28,
+  "x": 14,
+  "y": 10,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "Union",
+   "Rectangle 10"
+  ],
+  "id": "ktkFu6QqzNEP6boxGNz2S",
+  "name": "Rectangle 10",
+  "cls": "rectangle",
+  "w": 20,
+  "h": 16,
+  "x": 0,
+  "y": 12,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "lock",
+   "Union",
+   "Rectangle 10"
+  ],
+  "id": "0mpcCvazJPPO2ps8pwKSC",
+  "name": "Rectangle 10",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 26,
+  "x": 2,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth"
+  ],
+  "id": "jEVzb7RAcu9G7LRU_r22f",
+  "name": "bluetooth",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 117,
+  "y": 1,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "路径"
+  ],
+  "id": "nI4hUEF5uY6_2TnyLmSI9",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract"
+  ],
+  "id": "sUMmMO_s5-Rb5bLWnOzg-",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 18,
+  "h": 28,
+  "x": 15,
+  "y": 10,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Rectangle 10"
+  ],
+  "id": "R3yVLEJhncQSkirMvtDwu",
+  "name": "Rectangle 10",
+  "cls": "rectangle",
+  "w": 18,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28"
+  ],
+  "id": "uEyXXa60vJNI0tzn2ruE1",
+  "name": "Vector 28",
+  "cls": "shapeGroup",
+  "w": 13,
+  "h": 21,
+  "x": 2,
+  "y": 3,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28",
+   "路径"
+  ],
+  "id": "osnrkjeKJKLmu5em-T4Aw",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 12.05057864141416,
+  "h": 19.00075690373958,
+  "x": 0.41,
+  "y": 1.097434488959581,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28",
+   "路径"
+  ],
+  "id": "9Wgaqe9S9FD2fNSSFQcuw",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 2,
+  "h": 3.5,
+  "x": 8,
+  "y": 13.5,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "bluetooth",
+   "Subtract",
+   "Vector 28",
+   "路径"
+  ],
+  "id": "7rMkYKsewMvAwNC4RASUz",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 2,
+  "h": 3.5,
+  "x": 8,
+  "y": 5,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal"
+  ],
+  "id": "fNNGuwS0mvDiGvMJ2C6-m",
+  "name": "cell signal",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 177,
+  "y": 1,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "路径"
+  ],
+  "id": "BE9nNlOl0pQeyLeuDTBlB",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union"
+  ],
+  "id": "4i6YXdOweepSItvpYmc0W",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 34.40625,
+  "h": 27.9765625,
+  "x": 9.593750133514405,
+  "y": 9.523437519073486,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union"
+  ],
+  "id": "t2i1Aa_9LPFv7iSsRmIZJ",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 28,
+  "h": 22,
+  "x": 6.406249866485596,
+  "y": 5.976562480926514,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "umiAhxu3JKX8R5fUZ1jvX",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 22,
+  "x": 24,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "iBjaFoMAtQGEA_ezwY_od",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 19,
+  "x": 18,
+  "y": 3,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "28oylwczGXBre5H7PBtc1",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 16,
+  "x": 12,
+  "y": 6,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "JFfA_uMNo74mPCtIMR087",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 13,
+  "x": 6,
+  "y": 9,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "Union",
+   "Rectangle 13"
+  ],
+  "id": "PtlKFOSHDuZpRScUIzj-2",
+  "name": "Rectangle 13",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 10,
+  "x": 0,
+  "y": 12,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "cell signal",
+   "Union",
+   "5G"
+  ],
+  "id": "9a_HxhA9pGo9TEVbcGPZ5",
+  "name": "5G",
+  "cls": "text",
+  "w": 18,
+  "h": 19,
+  "x": -0.593750133514404,
+  "y": -3.523437519073486,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1"
+  ],
+  "id": "cDfWfxrQYVgawnE8NLTMi",
+  "name": "图层 1",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock"
+  ],
+  "id": "F1ESaysE9ZIRvX6t4E0-R",
+  "name": "lock",
+  "cls": "group",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "路径"
+  ],
+  "id": "MscA7nO9OzyyD5e28GLKF",
+  "name": "路径",
+  "cls": "rectangle",
+  "w": 48,
+  "h": 48,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194"
+  ],
+  "id": "OxgqREIbMHedicLcOIeXu",
+  "name": "Group 35194",
+  "cls": "group",
+  "w": 33.12,
+  "h": 23.59,
+  "x": 7.88,
+  "y": 13,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "m4J6Y4sFYi3659HHZbcHG",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 15.46,
+  "h": 17.39,
+  "x": 17.66,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "JU2KGFxny75R9yW54pIn8",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14.21,
+  "h": 7.1,
+  "x": 17.66,
+  "y": 16.49,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "U20Niy-8LVw04-EApH94D",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 15.46,
+  "h": 17.39,
+  "x": 0,
+  "y": 6.2,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Group 28",
+   "图层 1",
+   "lock",
+   "Group 35194",
+   "路径"
+  ],
+  "id": "txTh0z_j3TiJBm4HYRUDi",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14.21,
+  "h": 7.1,
+  "x": 1.25,
+  "y": 0,
+  "depth": 6
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 29",
+   "Clock"
+  ],
+  "id": "_Ag8QJDoM6Jjfre7sPGD7",
+  "name": "Clock",
+  "cls": "text",
+  "w": 142,
+  "h": 25,
+  "x": 283,
+  "y": 13,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217"
+  ],
+  "id": "ZglkkMjh_D6KNoOGp8o-J",
+  "name": "Group 35217",
+  "cls": "group",
+  "w": 442,
+  "h": 192,
+  "x": 120,
+  "y": 120,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "button"
+  ],
+  "id": "CnsKwJwXNN8_kJT9wG4u8",
+  "name": "button",
+  "cls": "rectangle",
+  "w": 442,
+  "h": 192,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35215"
+  ],
+  "id": "A5ZlYst4TEbrKh9wTDhD2",
+  "name": "Group 35215",
+  "cls": "group",
+  "w": 207,
+  "h": 118,
+  "x": 188,
+  "y": 37,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35215",
+   "Group 35214"
+  ],
+  "id": "XwAqvwSyoRpuHW8eX3hhR",
+  "name": "Group 35214",
+  "cls": "group",
+  "w": 207,
+  "h": 67,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35215",
+   "Group 35214",
+   "268 米后"
+  ],
+  "id": "4uz4ybK-ykC_yViA4gpCg",
+  "name": "268 米后",
+  "cls": "text",
+  "w": 129,
+  "h": 67,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35215",
+   "Group 35214",
+   "进入"
+  ],
+  "id": "XMJSnpNDSaGCDbRkgneE0",
+  "name": "进入",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 159,
+  "y": 33,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35215",
+   "世纪大道西辅路"
+  ],
+  "id": "DjvKHBXaQwiZYo8nCGU69",
+  "name": "世纪大道西辅路",
+  "cls": "text",
+  "w": 207,
+  "h": 42,
+  "x": 0,
+  "y": 76,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35213"
+  ],
+  "id": "5eNTRcHy-wPGNwtxwtXfy",
+  "name": "Group 35213",
+  "cls": "group",
+  "w": 96.88,
+  "h": 141,
+  "x": 78,
+  "y": 15,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35213",
+   "Union"
+  ],
+  "id": "yQmVnuTB-aT9aAu0ugCNB",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 0,
+  "h": 0,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35213",
+   "路径"
+  ],
+  "id": "tEXoFaZjvFqgKrgZ2cxLo",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 110,
+  "h": 16,
+  "x": -47,
+  "y": 78,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35213",
+   "路径"
+  ],
+  "id": "npEXDFgCACnk2LgKWFui8",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 48.5,
+  "h": 102,
+  "x": 8,
+  "y": 39,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35217",
+   "Group 35213",
+   "路径"
+  ],
+  "id": "DgSE6CGw71ryA0gShVxKU",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 46.21554188593908,
+  "h": 42.84754151327456,
+  "x": 39.83222905703046,
+  "y": 13.12,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355"
+  ],
+  "id": "jzzFZKstn_5S-e5r5oYQw",
+  "name": "Group 35355",
+  "cls": "group",
+  "w": 442,
+  "h": 72,
+  "x": 120,
+  "y": 342,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "button"
+  ],
+  "id": "95UqPSfafDAkfWKcctu30",
+  "name": "button",
+  "cls": "rectangle",
+  "w": 442,
+  "h": 72,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "Rectangle 3745"
+  ],
+  "id": "0gCxLNHx-NRTUVzgUmC4U",
+  "name": "Rectangle 3745",
+  "cls": "rectangle",
+  "w": 2,
+  "h": 30,
+  "x": 360,
+  "y": 21,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "剩余"
+  ],
+  "id": "xB0LCwZ_WQ1LVfI6P1uPd",
+  "name": "剩余",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 16,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "20"
+  ],
+  "id": "MwATTAEPlBaFM9r0HQ3Mc",
+  "name": "20",
+  "cls": "text",
+  "w": 36,
+  "h": 40,
+  "x": 88,
+  "y": 11,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "公里"
+  ],
+  "id": "lyqozTD2SLvngwc6QVIbk",
+  "name": "公里",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 124,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "分钟"
+  ],
+  "id": "OlrdfSavDQVPCSlRcoxF1",
+  "name": "分钟",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 224,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "36"
+  ],
+  "id": "eRf0Wm06273u4yX_TAaQ-",
+  "name": "36",
+  "cls": "text",
+  "w": 37,
+  "h": 40,
+  "x": 188,
+  "y": 11,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "退出"
+  ],
+  "id": "Hq-m74VnwQZsa3K_aimlz",
+  "name": "退出",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 378,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35355",
+   "暂停"
+  ],
+  "id": "JsV4WQAHW_4TWp6o0g46M",
+  "name": "暂停",
+  "cls": "text",
+  "w": 48,
+  "h": 34,
+  "x": 296,
+  "y": 19,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35356"
+  ],
+  "id": "vmutIeeERU_emMvPSx_Ip",
+  "name": "Group 35356",
+  "cls": "group",
+  "w": 100,
+  "h": 100,
+  "x": 120,
+  "y": 450,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35356",
+   "路径"
+  ],
+  "id": "WCnF4TIBKl0FgpLYE3fW2",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 100,
+  "h": 100,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35356",
+   "Group 35357"
+  ],
+  "id": "gFCKl_RJLeUV23t7tFAbq",
+  "name": "Group 35357",
+  "cls": "group",
+  "w": 45,
+  "h": 69,
+  "x": 30,
+  "y": 16,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35356",
+   "Group 35357",
+   "63"
+  ],
+  "id": "d5ngRUNWxpVpbHWMimStd",
+  "name": "63",
+  "cls": "text",
+  "w": 45,
+  "h": 53,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35356",
+   "Group 35357",
+   "KM/H"
+  ],
+  "id": "4zOe2pQcJ39Hre3RXMwQ6",
+  "name": "KM/H",
+  "cls": "text",
+  "w": 29,
+  "h": 16,
+  "x": 6,
+  "y": 53,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211"
+  ],
+  "id": "_yg8f_eypaBGpFOvCYF6j",
+  "name": "Group 35211",
+  "cls": "group",
+  "w": 60,
+  "h": 220,
+  "x": 120,
+  "y": 585,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35197"
+  ],
+  "id": "s3cApIQNNhQFLzFVEmPto",
+  "name": "Group 35197",
+  "cls": "group",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35197",
+   "路径"
+  ],
+  "id": "54MZh0LTiss_AMzb7D1Po",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564"
+  ],
+  "id": "_Pij-iO-JHceEvXnvBBwz",
+  "name": "Group 564",
+  "cls": "group",
+  "w": 28,
+  "h": 28,
+  "x": 16,
+  "y": 16,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564",
+   "Group 561"
+  ],
+  "id": "O2evGe_Q3o4RJAYWKYi2-",
+  "name": "Group 561",
+  "cls": "group",
+  "w": 28,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564",
+   "Group 561",
+   "路径"
+  ],
+  "id": "KnnSNlRQ07S7-ieEa1-4Z",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 28,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35197",
+   "Group 564",
+   "Group 561",
+   "路径"
+  ],
+  "id": "BWpg1xQmOgz62iwWkodmk",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 14,
+  "h": 14,
+  "x": 7,
+  "y": 7,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208"
+  ],
+  "id": "VCi9oJh7yv9z2E6Ka8GNG",
+  "name": "Group 35208",
+  "cls": "group",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 80,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "路径"
+  ],
+  "id": "ntOS3cfpEy6B2h6qUYfay",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206"
+  ],
+  "id": "IlRx_tbiFHRlHlkWEqnrs",
+  "name": "Group 35206",
+  "cls": "group",
+  "w": 36,
+  "h": 16,
+  "x": 12,
+  "y": 22,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Rectangle 3739"
+  ],
+  "id": "XRY8aplDDoEe8L3kz3Nq7",
+  "name": "Rectangle 3739",
+  "cls": "rectangle",
+  "w": 36,
+  "h": 16,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207"
+  ],
+  "id": "l18mdHKSa66FyBWUs-cHw",
+  "name": "Group 35207",
+  "cls": "group",
+  "w": 26,
+  "h": 8,
+  "x": 5,
+  "y": 4,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207",
+   "路径"
+  ],
+  "id": "Uq2ysqtbkkwB7Qr9boOKS",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8,
+  "h": 8,
+  "x": 18,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207",
+   "路径"
+  ],
+  "id": "KcG0cU3nX5jFfblZWsfMt",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8,
+  "h": 8,
+  "x": 9,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35208",
+   "Group 35206",
+   "Group 35207",
+   "路径"
+  ],
+  "id": "TJYPomW7isgA6jkPdwqdQ",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 8,
+  "h": 8,
+  "x": 0,
+  "y": 0,
+  "depth": 5
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35209"
+  ],
+  "id": "mwdJzzkO-vAL-5x6RW6BC",
+  "name": "Group 35209",
+  "cls": "group",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 160,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35209",
+   "路径"
+  ],
+  "id": "j7QdxgIuQsm3BRS0DY4KA",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 60,
+  "h": 60,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35209",
+   "Group 35360"
+  ],
+  "id": "6mszP0hY8a2DUPhQnU4_7",
+  "name": "Group 35360",
+  "cls": "group",
+  "w": 28,
+  "h": 28,
+  "x": 16,
+  "y": 16,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35209",
+   "Group 35360",
+   "Polygon 13"
+  ],
+  "id": "urHNc4cjH0RYVGnW_vsW3",
+  "name": "Polygon 13",
+  "cls": "polygon",
+  "w": 28,
+  "h": 28,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35211",
+   "Group 35209",
+   "Group 35360",
+   "路径"
+  ],
+  "id": "6SoDYFGe7vZ4zsPY6AwO5",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 9.33,
+  "h": 9.33,
+  "x": 9.33,
+  "y": 9.33,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361"
+  ],
+  "id": "IFcBoO1HWUaikzmjRo-rP",
+  "name": "Group 35361",
+  "cls": "group",
+  "w": 60,
+  "h": 120,
+  "x": 120,
+  "y": 840,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361",
+   "Rectangle 3746"
+  ],
+  "id": "MX2XRnowglKDUcjximpj_",
+  "name": "Rectangle 3746",
+  "cls": "rectangle",
+  "w": 60,
+  "h": 120,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361",
+   "Group 35358"
+  ],
+  "id": "nU4R0WzMoWcZ750yuDxp4",
+  "name": "Group 35358",
+  "cls": "group",
+  "w": 16,
+  "h": 16,
+  "x": 22,
+  "y": 30,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361",
+   "Group 35358",
+   "Rectangle 3747"
+  ],
+  "id": "KwqeuExVTnUEt-4MK2nPy",
+  "name": "Rectangle 3747",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 2,
+  "x": 0,
+  "y": 7,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361",
+   "Group 35358",
+   "Rectangle 3748"
+  ],
+  "id": "AC62USjXiFSbHDcP4rDz1",
+  "name": "Rectangle 3748",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 2,
+  "x": 0,
+  "y": 7,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361",
+   "Group 35359"
+  ],
+  "id": "QhggELsQ0ooi3_vsTw8Ep",
+  "name": "Group 35359",
+  "cls": "group",
+  "w": 16,
+  "h": 2,
+  "x": 22,
+  "y": 88,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35361",
+   "Group 35359",
+   "Rectangle 3747"
+  ],
+  "id": "5zVdvWZRNcx2C2bHJPQrt",
+  "name": "Rectangle 3747",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 2,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364"
+  ],
+  "id": "aX-wVIOneZRCyXqaW2DQ9",
+  "name": "Group 35364",
+  "cls": "group",
+  "w": 36,
+  "h": 685,
+  "x": 1764,
+  "y": 120,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35362"
+  ],
+  "id": "wUvRmGwonRO3l4Li57-Ui",
+  "name": "Group 35362",
+  "cls": "group",
+  "w": 16,
+  "h": 685,
+  "x": 10,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35362",
+   "Rectangle 3749"
+  ],
+  "id": "-0X7RJBOWFjIxlF5PU99e",
+  "name": "Rectangle 3749",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 685,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35362",
+   "路径"
+  ],
+  "id": "1B5rEA3ZcUc9qVMIht82q",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16,
+  "h": 533,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35362",
+   "Rectangle 3751"
+  ],
+  "id": "wKWj1xS6hqJz79fSTcNgH",
+  "name": "Rectangle 3751",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 112,
+  "x": 0,
+  "y": 152,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35362",
+   "Rectangle 3752"
+  ],
+  "id": "9VCfq23dtnFOrDdi0NDLW",
+  "name": "Rectangle 3752",
+  "cls": "rectangle",
+  "w": 16,
+  "h": 56,
+  "x": 0,
+  "y": 96,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35363"
+  ],
+  "id": "eOMr2g9dw2IyZXQAGKlFd",
+  "name": "Group 35363",
+  "cls": "group",
+  "w": 36,
+  "h": 36,
+  "x": 0,
+  "y": 505,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35363",
+   "路径"
+  ],
+  "id": "KNipyHibafRkN0XV7R6jy",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 36,
+  "h": 36,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35364",
+   "Group 35363",
+   "路径"
+  ],
+  "id": "tvhy-iLQL6yICx41b5UtH",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 16.58074970170276,
+  "h": 20.2199340947125,
+  "x": 9.709625149148618,
+  "y": 7.68,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Union"
+  ],
+  "id": "iS9S5-P_fF2oh-VaDGqQc",
+  "name": "Union",
+  "cls": "shapeGroup",
+  "w": 15.99475574493408,
+  "h": 14.99237823486328,
+  "x": 1407.007622203827,
+  "y": 390.797622308135,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Union",
+   "路径"
+  ],
+  "id": "1vdEdM98G0Yylz4o5Yrii",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 11.31,
+  "h": 11.31,
+  "x": 2.342377796173095,
+  "y": 2.342377691864967,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Union",
+   "Subtract"
+  ],
+  "id": "MyNbR0XOWvAaYlN8a7yGz",
+  "name": "Subtract",
+  "cls": "shapeGroup",
+  "w": 10,
+  "h": 9,
+  "x": 2.992377796173096,
+  "y": 5.992377691864967,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Union",
+   "Subtract",
+   "Rectangle 3756"
+  ],
+  "id": "Hlno4leKics4IUBzzFfgL",
+  "name": "Rectangle 3756",
+  "cls": "rectangle",
+  "w": 10,
+  "h": 9,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Union",
+   "Subtract",
+   "Rectangle 3757"
+  ],
+  "id": "VKGXXQPxX56uK0GRNIxXa",
+  "name": "Rectangle 3757",
+  "cls": "rectangle",
+  "w": 4,
+  "h": 3,
+  "x": 3,
+  "y": 6,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "路径"
+  ],
+  "id": "IQoisso18r6mE9PbknJ_y",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 448.5,
+  "h": 454,
+  "x": 650,
+  "y": 330,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35218"
+  ],
+  "id": "dXsAF4KbRB2i7DNiC3i--",
+  "name": "Group 35218",
+  "cls": "group",
+  "w": 74,
+  "h": 74,
+  "x": 1058,
+  "y": 295,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35218",
+   "路径"
+  ],
+  "id": "GrkWj9jqfUVel7shPSRwR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 74,
+  "h": 74,
+  "x": 0,
+  "y": 0,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35218",
+   "路径"
+  ],
+  "id": "RPWBM6y60WiwRzH3llsIL",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 42,
+  "h": 42,
+  "x": 16,
+  "y": 16,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35218",
+   "路径"
+  ],
+  "id": "PGQoDidJaWdB6VhH3fnC0",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 17,
+  "h": 17,
+  "x": 29,
+  "y": 28,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212"
+  ],
+  "id": "GLl7zMi5EESTk0wrqzarr",
+  "name": "Group 35212",
+  "cls": "group",
+  "w": 198.96,
+  "h": 198.96,
+  "x": 542.04,
+  "y": 685.04,
+  "depth": 1
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219"
+  ],
+  "id": "pSihlLUfoDm87d_gXv_by",
+  "name": "Group 35219",
+  "cls": "group",
+  "w": 185.02,
+  "h": 185.02,
+  "x": 6.969999999999999,
+  "y": 6.969999999999999,
+  "depth": 2
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35105"
+  ],
+  "id": "e31_TXBT8D6UYpd4R2LkN",
+  "name": "Group 35105",
+  "cls": "group",
+  "w": 185.02,
+  "h": 185.02,
+  "x": 0,
+  "y": 0,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35105",
+   "路径"
+  ],
+  "id": "hl2jLsIYeL1cTyFCzL2Lk",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 185.02,
+  "h": 185.02,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35105",
+   "路径"
+  ],
+  "id": "xJIoE9VtD6udOJlBLWf9e",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 107.93,
+  "h": 107.93,
+  "x": 38.25,
+  "y": 40.01000000000002,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35100"
+  ],
+  "id": "cRmmUZfzBSjoaQK2qsZDO",
+  "name": "Group 35100",
+  "cls": "group",
+  "w": 49.34,
+  "h": 69.08,
+  "x": 68.13000000000001,
+  "y": 70.26000000000002,
+  "depth": 3
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35100",
+   "Polygon 5"
+  ],
+  "id": "j63NCA-U42ZJn1Bvbgm_6",
+  "name": "Polygon 5",
+  "cls": "polygon",
+  "w": 34.54,
+  "h": 34.54,
+  "x": 7.400000000000006,
+  "y": 34.54,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35100",
+   "路径"
+  ],
+  "id": "N7hjm5KZi4wJru20KU4gD",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 49.34,
+  "h": 49.34,
+  "x": 0,
+  "y": 0,
+  "depth": 4
+ },
+ {
+  "root": "HMI概念导航Demo_2D",
+  "path": [
+   "HMI概念导航Demo_2D",
+   "Group 35212",
+   "Group 35219",
+   "Group 35100",
+   "路径"
+  ],
+  "id": "661nSJ58I3rBt3JvmW7IR",
+  "name": "路径",
+  "cls": "shapePath",
+  "w": 19.74,
+  "h": 19.74,
+  "x": 14.8,
+  "y": 14.8,
+  "depth": 4
+ }
+]

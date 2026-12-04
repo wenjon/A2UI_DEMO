@@ -11,14 +11,14 @@
   python android-demo/tools/console_push.py --hmi --prompt "找附近的停车场，时速 60" --sim jam --sim-at 2520 --seed 7   # 带「车辆状态模拟数据」
   python android-demo/tools/console_push.py --agent-request "现在市区堵车，快没电了，就近找停车场充电"   # 只进 Agent 收件箱
 
-两条推送路线（同一条 SSE 通道 /stream，App 侧谁接住画面不同）：
-  · 通用场景（默认，Basic Catalog）  -> App 的 Compose 渲染器：MainActivity「实时流」-> 连接
-  · 车机 HMI 场景（--hmi，1920×1200） -> App 里的 **HmiViewerActivity（WebView）** 承接：
-      Compose 渲染器只实现 Basic Catalog，画不了 HMI 素材，所以车机画面走 WebView 查看器。
-      --hmi-model = --hmi + useModel:true：块脚本由控制台后台配的本地模型写，服务端 compileHmiBlocks 纠偏。
+推送路线（同一条 SSE 通道 /stream）：
+  · 车机 HMI 场景（默认，1920×1200） -> App 里的 **HmiViewerActivity（WebView）** 承接：
+      App 端没有原生渲染器（通用界面的 Compose 渲染器已删除），画面全在 WebView 里画。
+      --hmi-model = useModel:true：块脚本由控制台后台配的本地模型写，服务端 compileHmiBlocks 纠偏。
       模型的地址 / 名字在启动控制台时指定：--llm-base http://127.0.0.1:11434 --llm-model qwen2.5:0.5b
       一键把车机预览推到模拟器（端口反代 + 横屏 + 打开 HmiViewerActivity）：
         python android-demo/tools/hmi_live_viewer.py
+  · 通用场景（--basic）只剩一个兼容入口：后台会返回 400「通用界面已下线」，不会再生成 Basic 场景。
  第三条路「交给 Agent 推理」（--agent-request）：
    只 POST /api/agent/request 把场景描述记进控制台收件箱 —— 后台不生成、不推理、不推送。
    写块的是 DeepSeek Harness 会话里的 Agent：它 GET /api/agent/pending + POST /api/agent/claim 捞单，
@@ -73,16 +73,18 @@ def looks_hmi(messages):
 def main():
     parser = argparse.ArgumentParser(
         description='向 A2UI 控制台提交场景并推送到已连接的 App',
-        epilog='通用场景由 Compose 渲染；--hmi 的车机场景由 App 里的 HmiViewerActivity（WebView）承接。',
+        epilog='默认生成车机场景（1920×1200），由 App 里的 HmiViewerActivity（WebView）承接；--basic 只为让老脚本拿到明确的「已下线」报错。',
     )
     parser.add_argument('--base', default='http://127.0.0.1:8787')
     parser.add_argument('--prompt')
     parser.add_argument('--last', action='store_true')
     parser.add_argument('--llm', action='store_true')
     parser.add_argument('--hmi', action='store_true',
-                        help='走车机 HMI 模式（surfaceKind=hmi，后台调 demo/server/hmi-cli.ts 组装 1920×1200 场景）')
+                        help='车机 HMI 模式（默认；保留这个开关做兼容）：后台调 demo/server/hmi-cli.ts 组装 1920×1200 场景')
+    parser.add_argument('--basic', action='store_true',
+                        help='老的通用场景入口（Basic Catalog）；后台已下线，会返回 400')
     parser.add_argument('--hmi-model', action='store_true',
-                        help='等价于 --hmi + useModel:true：车机块脚本由本地模型写、后台编译纠偏（可能要几十秒）')
+                        help='等价于车机模式 + useModel:true：车机块脚本由本地模型写、后台编译纠偏（可能要几十秒）')
     parser.add_argument('--script', help='车机场景的块脚本，例如 "CARD 座舱温度 主驾 22"（仅 --hmi 时生效；--hmi-model 时后台走模型分支，会忽略它）')
     parser.add_argument('--sim', metavar='预设名',
                         help='车辆状态模拟预设（city-cruise / jam / highway-acc / parking-search / charging / arrival / rain-night / fuel-city）：'
@@ -107,7 +109,7 @@ def main():
             parser.error('--agent-request 的场景描述不能为空')
         ignored = [name for name, value in (
             ('--prompt', args.prompt), ('--last', args.last), ('--hmi', args.hmi),
-            ('--hmi-model', args.hmi_model), ('--script', args.script), ('--llm', args.llm),
+            ('--basic', args.basic), ('--hmi-model', args.hmi_model), ('--script', args.script), ('--llm', args.llm),
             ('--sim', args.sim), ('--sim-at', args.sim_at), ('--seed', args.seed),
             ('--no-push', args.no_push), ('--health', args.health), ('--title', args.title),
             ('--delay', args.delay if args.delay != 120 else None),
@@ -129,7 +131,7 @@ def main():
         print(json.dumps(status, ensure_ascii=False, indent=2))
         return
 
-    hmi = bool(args.hmi or args.hmi_model)
+    hmi = bool(args.hmi or args.hmi_model or not args.basic)
     sim_option = None
     if args.sim:
         sim_option = {'preset': args.sim.strip()}
@@ -140,7 +142,7 @@ def main():
     if (args.sim_at is not None or args.seed is not None) and not args.sim:
         parser.error('--sim-at / --seed 要配 --sim <预设名> 一起用')
     if sim_option and not hmi and not args.agent_request:
-        parser.error('--sim 只作用于 --hmi / --hmi-model 分支（通用界面不带模拟车况）')
+        parser.error('--sim 只作用于车机模式（--basic 的通用场景不带模拟车况）')
     if args.last and sim_option:
         print('  · --last 只重推最近场景，--sim 没有生效')
     if args.last:
@@ -159,7 +161,7 @@ def main():
             if sim_option:
                 request['sim'] = sim_option
         else:
-            request = {'prompt': args.prompt, 'preferLlm': bool(args.llm)}
+            request = {'prompt': args.prompt, 'surfaceKind': 'basic', 'preferLlm': bool(args.llm)}
         gen = call(args.base, '/api/generate', request, timeout=300 if args.hmi_model else 180)
         messages = gen.get('messages') or []
         title = args.title or gen.get('title') or args.prompt
@@ -221,7 +223,7 @@ def main():
     if pushed.get('clients', 0) == 0:
         print('警告：没有 App 连着 SSE，消息只进了队列（App 里点「实时流」→「连接」）', file=sys.stderr)
     if hmi:
-        print('车机场景：画面由 App 里的 HmiViewerActivity（WebView）承接，Compose 渲染器不画 HMI 素材。')
+        print('车机场景：画面由 App 里的 HmiViewerActivity（WebView）承接，App 端没有原生渲染器。')
         print('  一键预览：python android-demo/tools/hmi_live_viewer.py'
               '   （含 adb reverse tcp:8787 / tcp:5173、横屏、am start -n com.example.a2uidemo/.HmiViewerActivity）')
 

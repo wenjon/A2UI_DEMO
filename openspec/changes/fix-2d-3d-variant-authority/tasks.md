@@ -49,7 +49,7 @@
 - [x] 7.4 五个原型 composed 件数 56 / 40 / 36 / 36 / 49；示例 42–46 件数 59 / 48 / 41 / 38 / 13，`hiddenAssets` 19 / 15 / 13 / 12 / 0
 - [x] 7.5 HUD 1..6 张卡卡高 150 / 150 / 129 / 93 / 71 / 56，底边 290 / 456 / 559 / 560 / 559 / 556；正文在 1..5 张画出，第 6 张只出告警
 - [x] 7.6 `MODE 整块`：9 个组件、`assembly=panel`、0 个 `HmiAsset`
-- [x] 7.7 进度热区 `36×685 @1764,120`
+- [x] 7.7 进度热区 `1760,120,44×685`（该轮是 `36×685 @1764,120`，后续按最小可点宽度放宽）
 
 ## 8. 文档
 
@@ -62,11 +62,11 @@
 - [x] 8.7 live `car-screen-rendering`：`App.tsx` 等引用写全路径、新增端上墨色要求与边界 7–8
 - [x] 8.8 `openspec/project.md`：`A2UI_HMI_REGISTRY` 锚点 `:61-63`、缓存不变量 `:65-68`、常用命令与验收口径补两条门
 - [x] 8.9 `openspec/changes/finish-asset-variant-coverage`：delta 标题对齐 live、补 `hmi-archetypes` delta、8,072 B → 8,602 B、登记未复核的基线结论
-- [ ] 8.10 `README.md` / `demo/README.md` 的 2D 段落尚未提到「部件名不跨变体」这条新约束（live spec 已写，README 未同步）
+- [x] 8.10 `README.md` / `demo/README.md` 的 2D 段落补上「部件名不跨变体」（`README.md` 的 §拆解→槽位→组装、`demo/README.md` 的注册表小节；live spec 与 README 现在一致）
 
 ## 9. 没做（记进 live spec 的已知边界）
 
-- [ ] 9.1 2D 语义 POI 仍只有一个图钉（`poi-pin-2d`）
-- [ ] 9.2 `promptAssetText('2d')` 不列 2D 控件名，json 路线的模型写不出 `2d-defrost`
-- [ ] 9.3 `地标` 这类词没有别名，只会给「未知素材」
-- [ ] 9.4 替身语义折叠（同一个 `poi-pin-2d` 画两次）没有视觉区分手段
+- [x] 9.1 已解决（2D 语义 POI 那轮）：停车场 / 万达广场 / 山河花园 各有一枚 2D 徽章（`poi-parking-2d / poi-mall-2d / poi-garden-2d`），`poi-pin-2d` 只做「替身兜底」，真机 `.shots/mumu-2d-poi.png` 可见三者形状各异
+- [x] 9.2 `promptAssetText('2d')` 列 2D 控件名（`2d-defrost` 等 11 件），并且 `2d-defrost` 在 3D 画面能换回 `3d-defrost`（自检第 0 节）
+- [x] 9.3 `地标` 有别名（`ASSET_ALIASES` 里 `地标 → poi-pin`）：2D 画面落到 `poi-pin-2d`；3D 没有图钉素材，仍是明确的「未知素材」而不是乱指（自检第 0 节 2 条断言）
+- [x] 9.4 现已走不到这条折叠：`MAP_VARIANT_SUBSTITUTE['2d']` 的每个词干都有真孪生（`poi-parking` / `poi-mall` / `poi-garden`），门禁 `check-asset-variants.mjs` 的「替身表留着但必须走不到：每个替身词干都得有真孪生」在守；真走到替身时画面也只有一枚图钉 + 告警说明，不会有「两个一样的替身」同时画出来

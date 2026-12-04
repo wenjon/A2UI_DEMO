@@ -1,0 +1,411 @@
+{
+ "version": 1,
+ "canvas": {
+  "w": 1920,
+  "h": 1200
+ },
+ "tokens": {
+  "bg": "#0E1626",
+  "line": "#2B3A55",
+  "text": "#E8EEF8",
+  "sub": "#9FB0C8",
+  "accent": "#36E0C8",
+  "accent2": "#4A8DFF"
+ },
+ "units": [
+  {
+   "key": "panel-base",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/panel-base.svg",
+   "w": 1440,
+   "h": 900,
+   "slot": "panel",
+   "note": "整屏底板，顶部渐变标题区"
+  },
+  {
+   "key": "header-bar",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/header-bar.svg",
+   "w": 1440,
+   "h": 88,
+   "slot": "header",
+   "note": "标题条：状态点 + 标题/副标题插槽"
+  },
+  {
+   "key": "section-label",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/section-label.svg",
+   "w": 220,
+   "h": 32,
+   "slot": "section",
+   "note": "分区标题前的强调竖条"
+  },
+  {
+   "key": "divider",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/divider.svg",
+   "w": 1200,
+   "h": 2,
+   "slot": "section",
+   "note": "分隔线"
+  },
+  {
+   "key": "tile",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/tile.svg",
+   "w": 380,
+   "h": 220,
+   "slot": "tile",
+   "note": "功能瓦片（底 + 图标环），标题/数值由文字层叠加"
+  },
+  {
+   "key": "tile-active",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/tile-active.svg",
+   "w": 380,
+   "h": 220,
+   "slot": "tile",
+   "note": "选中态瓦片（强调描边 + 微光"
+  },
+  {
+   "key": "tile-icon",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/tile-icon.svg",
+   "w": 72,
+   "h": 72,
+   "slot": "tile",
+   "note": "通用图标底座（圆环 + 占位图形）"
+  },
+  {
+   "key": "stat-block",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/stat-block.svg",
+   "w": 300,
+   "h": 120,
+   "slot": "stat",
+   "note": "数字块：左强调条 + 标题/数值插槽"
+  },
+  {
+   "key": "list-row",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/list-row.svg",
+   "w": 900,
+   "h": 96,
+   "slot": "list",
+   "note": "列表行：时间轴圆点 + 主/副文案插槽"
+  },
+  {
+   "key": "list-thumb",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/list-thumb.svg",
+   "w": 72,
+   "h": 72,
+   "slot": "list",
+   "note": "记录缩略图底板（视频/照片占位）"
+  },
+  {
+   "key": "timeline-item",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/timeline-item.svg",
+   "w": 900,
+   "h": 76,
+   "slot": "list",
+   "note": "时间轴节点（记录事件）"
+  },
+  {
+   "key": "seg-2",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/seg-2.svg",
+   "w": 320,
+   "h": 64,
+   "slot": "seg",
+   "note": "2 段分段控件（首段选中态）"
+  },
+  {
+   "key": "seg-3",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/seg-3.svg",
+   "w": 480,
+   "h": 64,
+   "slot": "seg",
+   "note": "3 段分段控件（首段选中态）"
+  },
+  {
+   "key": "seg-4",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/seg-4.svg",
+   "w": 640,
+   "h": 64,
+   "slot": "seg",
+   "note": "4 段分段控件（首段选中态）"
+  },
+  {
+   "key": "toggle-on",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/toggle-on.svg",
+   "w": 96,
+   "h": 48,
+   "slot": "toggle",
+   "note": "开关打开态"
+  },
+  {
+   "key": "toggle-off",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/toggle-off.svg",
+   "w": 96,
+   "h": 48,
+   "slot": "toggle",
+   "note": "开关关闭态"
+  },
+  {
+   "key": "slider",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/slider.svg",
+   "w": 420,
+   "h": 32,
+   "slot": "slider",
+   "note": "滑杆（已走 60% + 滑块）"
+  },
+  {
+   "key": "knob",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/knob.svg",
+   "w": 36,
+   "h": 36,
+   "slot": "slider",
+   "note": "滑块"
+  },
+  {
+   "key": "btn-primary",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/btn-primary.svg",
+   "w": 240,
+   "h": 64,
+   "slot": "action",
+   "note": "主按钮底（文字叠加）"
+  },
+  {
+   "key": "btn-ghost",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/btn-ghost.svg",
+   "w": 240,
+   "h": 64,
+   "slot": "action",
+   "note": "次按钮底（文字叠加）"
+  },
+  {
+   "key": "chip",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/chip.svg",
+   "w": 120,
+   "h": 44,
+   "slot": "chip",
+   "note": "胶囊标签底"
+  },
+  {
+   "key": "status-pill",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/status-pill.svg",
+   "w": 140,
+   "h": 36,
+   "slot": "status",
+   "note": "状态胶囊（录像中/已开启）"
+  },
+  {
+   "key": "step-node-on",
+   "family": "swap",
+   "kind": "vector",
+   "file": "structural/step-node-on.svg",
+   "w": 64,
+   "h": 64,
+   "slot": "step",
+   "note": "流程节点：激活"
+  },
+  {
+   "key": "step-node-off",
+   "family": "swap",
+   "kind": "vector",
+   "file": "structural/step-node-off.svg",
+   "w": 64,
+   "h": 64,
+   "slot": "step",
+   "note": "流程节点：未到"
+  },
+  {
+   "key": "step-line",
+   "family": "swap",
+   "kind": "vector",
+   "file": "structural/step-line.svg",
+   "w": 180,
+   "h": 4,
+   "slot": "step",
+   "note": "流程连接线（已走 60%）"
+  },
+  {
+   "key": "battery-ring",
+   "family": "swap",
+   "kind": "vector",
+   "file": "structural/battery-ring.svg",
+   "w": 260,
+   "h": 260,
+   "slot": "battery",
+   "note": "电量环（68% 弧段），中间数值由文字层叠加"
+  },
+  {
+   "key": "chart-grid",
+   "family": "trip",
+   "kind": "vector",
+   "file": "structural/chart-grid.svg",
+   "w": 760,
+   "h": 280,
+   "slot": "chart",
+   "note": "图表网格（6 行）"
+  },
+  {
+   "key": "spark-area",
+   "family": "trip",
+   "kind": "vector",
+   "file": "structural/spark-area.svg",
+   "w": 760,
+   "h": 280,
+   "slot": "chart",
+   "note": "能耗曲线（面积 + 折线）"
+  },
+  {
+   "key": "bar-pair",
+   "family": "trip",
+   "kind": "vector",
+   "file": "structural/bar-pair.svg",
+   "w": 240,
+   "h": 120,
+   "slot": "chart",
+   "note": "双柱对比（本次/上次）"
+  },
+  {
+   "key": "voice-orb",
+   "family": "voice",
+   "kind": "vector",
+   "file": "structural/voice-orb.svg",
+   "w": 300,
+   "h": 300,
+   "slot": "voice",
+   "note": "声纹环（三层同心圆），中央为语音状态球"
+  },
+  {
+   "key": "screen-base",
+   "family": "base",
+   "kind": "vector",
+   "file": "structural/screen-base.svg",
+   "w": 1920,
+   "h": 1200,
+   "slot": "screen",
+   "note": "整屏底板：深色背景 + 顶栏 + 底栏，盖住 HmiScreen 自带地图"
+  },
+  {
+   "key": "hero-seat",
+   "family": "seat",
+   "kind": "photo",
+   "file": "hero/hero-seat.png",
+   "w": 720,
+   "h": 417,
+   "slot": "hero",
+   "note": "座椅 3D 示意（主驾视角）",
+   "source": "seat-main.jpg",
+   "rect": [
+    368,
+    204,
+    792,
+    450
+   ]
+  },
+  {
+   "key": "hero-vehicle",
+   "family": "space",
+   "kind": "photo",
+   "file": "hero/hero-vehicle.png",
+   "w": 720,
+   "h": 298,
+   "slot": "hero",
+   "note": "3D 车模（电池页渲染）",
+   "source": "car-3d.jpg",
+   "rect": [
+    562,
+    212,
+    890,
+    348
+   ]
+  },
+  {
+   "key": "status-strip",
+   "family": "shell",
+   "kind": "vector",
+   "file": "structural/status-strip.svg",
+   "w": 1920,
+   "h": 56,
+   "slot": "shell",
+   "note": "状态栏底板：时间/挡位/温度由文字层填"
+  },
+  {
+   "key": "nav-rail",
+   "family": "shell",
+   "kind": "vector",
+   "file": "structural/nav-rail.svg",
+   "w": 88,
+   "h": 1040,
+   "slot": "shell",
+   "note": "左侧导航轨：6 个入口，当前页高亮由 nav-active 叠加"
+  },
+  {
+   "key": "nav-active",
+   "family": "shell",
+   "kind": "vector",
+   "file": "structural/nav-active.svg",
+   "w": 88,
+   "h": 64,
+   "slot": "shell",
+   "note": "当前页高亮：叠在导航轨对应槽位上"
+  },
+  {
+   "key": "dock",
+   "family": "shell",
+   "kind": "vector",
+   "file": "structural/dock.svg",
+   "w": 1920,
+   "h": 104,
+   "slot": "shell",
+   "note": "底栏：4 个常驻入口，不随功能页变化"
+  },
+  {
+   "key": "map-underlay",
+   "family": "shell",
+   "kind": "vector",
+   "file": "structural/map-underlay.svg",
+   "w": 1920,
+   "h": 1040,
+   "slot": "shell",
+   "note": "地图底：暗色路网 + 一条高亮路线，供面板浮在上面"
+  }
+ ]
+}

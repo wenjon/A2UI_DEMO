@@ -13,8 +13,8 @@ import {
   type SlotName,
 } from './hmi-archetypes.ts';
 import {compileHmiBlocks, parseHmiBlocks, variantFromRequest} from './hmi-blocks.ts';
+import type {FreeElement} from './hmi-freeform.ts';
 import type {HmiVariant} from './hmi-registry.ts';
-
 export type SceneSurface = 'center' | 'cluster' | 'passenger' | 'hud';
 
 /** 槽位值只表达「这里放什么」，编译层按原型决定具体部件。 */
@@ -28,6 +28,8 @@ export type SceneSpec = {
   variant: HmiVariant;
   slots: Partial<Record<SlotName, SceneSlotValue>>;
   data: Record<string, unknown>;
+  /** 自由拼装层（M1 只支持卡片区）；缺省 = 模板通道，行为与旧 spec 一致。 */
+  freeform?: {zone: 'cards'; elements: FreeElement[]};
   locale: string;
   source?: {
     request?: string;
@@ -152,6 +154,24 @@ export function normalizeSceneSpec(raw: unknown): {spec: SceneSpec | null; issue
     issues.push({path: '$.data', message: 'data 必须是对象，已按空对象处理', severity: 'warning'});
   }
 
+  let freeform: SceneSpec['freeform'];
+  if (isObject(raw.freeform)) {
+    const zone = String(raw.freeform.zone ?? 'cards');
+    if (zone !== 'cards') issues.push({path: '$.freeform.zone', message: `zone 只支持 cards，收到 ${zone}`, severity: 'warning'});
+    // 只做结构判断，不在这里 parse / 清洗：非法 kind 原样透传给编译层，
+    // 让 SceneSpec 通道和块通道一样走 free_bad_json 回退，而不是静默丢元素。
+    const elements = raw.freeform.elements;
+    if (!Array.isArray(elements)) {
+      issues.push({path: '$.freeform.elements', message: 'elements 必须是数组，已忽略 freeform', severity: 'warning'});
+    } else if (!elements.length) {
+      issues.push({path: '$.freeform.elements', message: 'elements 为空，已忽略 freeform', severity: 'warning'});
+    } else {
+      freeform = {zone: 'cards', elements: elements as FreeElement[]};
+    }
+  } else if (raw.freeform !== undefined) {
+    issues.push({path: '$.freeform', message: 'freeform 必须是对象，已忽略', severity: 'warning'});
+  }
+
   const locale = typeof raw.locale === 'string' && raw.locale.trim() ? raw.locale.trim() : 'zh-CN';
 
   const sourceRaw = isObject(raw.source) ? raw.source : undefined;
@@ -173,6 +193,7 @@ export function normalizeSceneSpec(raw: unknown): {spec: SceneSpec | null; issue
     slots,
     data,
     locale,
+    ...(freeform ? {freeform} : {}),
     ...(source ? {source} : {}),
   };
   return {spec, issues};
@@ -235,6 +256,7 @@ export function compileSceneSpec(raw: unknown): SceneCompileResult {
       if (!archetypeSlots.includes(slot)) lines.push(`SHOW ${slot}`);
     }
   }
+  if (spec.freeform?.elements.length) lines.push(`FREE ${JSON.stringify(spec.freeform)}`);
 
   const parsed = parseHmiBlocks(lines.join('\n'));
   const compiled = compileHmiBlocks(parsed.blocks, spec.source?.request ?? spec.archetype);

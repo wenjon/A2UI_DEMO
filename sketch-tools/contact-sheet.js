@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-const ROOT = path.join(__dirname, '..', 'inventory', 'hmi-demo');
+const ROOT = 'D:\\Ai\\A2UI\\inventory\\hmi-demo';
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
 
 async function main() {

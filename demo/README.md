@@ -1,12 +1,13 @@
 # A2UI 本地模型 Demo
 
-在官方 Basic Catalog Gallery 上接了一条本地小模型链路：
+在官方 A2UI 渲染器上接了一条本地小模型链路，**现在只出车机界面**：
+左侧示例列表只剩 HMI 场景（40–49）；「通用界面（Basic Catalog）」那条链路已经删除，没有入口也没有代码。
 
 ```text
 自然语言
   -> 本地模型（默认 qwen3.8-flash-next @ 127.0.0.1:8090，也可 ollama / flm 的 qwen3.5:4b）
-  -> 扁平语义块（TITLE / FIELD / BUTTON …，车机模式是 SPEED / NAV / POI / CARD …）
-  -> 服务端确定性编译（车机模式：原型 → 槽位 → 部件级组装）
+  -> 车机块脚本（SPEED / NAV / POI / CARD …）
+  -> 服务端确定性编译（原型 → 槽位 → 部件级组装）
   -> A2UI v0.9 消息
   -> 校验与自动修复
   -> A2uiSurface 渲染
@@ -18,10 +19,10 @@
 组件等问题。即使开启 `response_format: json_object`，也只能保证“是 JSON”，不能保证
 符合 A2UI 的组件和引用约束。
 
-所以默认模式是 **语义块**：模型只负责理解需求并写少量扁平行，组件选择、数据绑定、
+所以模型只负责理解需求并写少量扁平行（车机块脚本），组件选择、数据绑定、
 组件 ID、初始值和 action 结构由服务端生成。最终页面仍然是标准 A2UI v0.9 JSON。
 
-“直出 JSON”模式保留在界面上，仅用于对比实验，不作为默认链路。
+通用界面（Basic Catalog）那套已经**整条下线并删除**：`blocks` / `json` 两档生成模式、语义块编译器、basic 组件校验、44 份官方 basic 示例都不在仓库里了，服务端只剩车机 HMI 一条链路。
 
 ## 启动
 
@@ -54,41 +55,9 @@ npm run dev
 | `A2UI_LLM_MAX_TOKENS` | `1200` | 单次最大输出 token |
 | `A2UI_LLM_THINKING` | 关闭 | 设 `1` 时不再向本地 Qwen 服务传 `enable_thinking=false`（保留思考链） |
 
-## 语义块语法
-
-```text
-TITLE 文案
-SUBTITLE 文案
-TEXT 文案
-CAPTION 文案
-IMAGE URL
-ICON 图标名
-DIVIDER
-
-FIELD 标签 字段名 [password|number|long]
-CHECK 标签 字段名
-SELECT 标签 字段名 选项1|选项2
-SLIDER 标签 字段名 最大值
-DATE 标签 字段名 [date|time|datetime]
-BUTTON 文案 动作名
-```
-
-示例：
-
-```text
-TITLE 账号登录
-FIELD 邮箱 email
-FIELD 密码 password password
-CHECK 记住我 remember
-BUTTON 登录 login
-```
-
-服务端会把 `email`、`password`、`remember` 变成 A2UI 数据绑定和初始数据模型；
-点击按钮时 action 回调会带上当前表单值。
-
 ## 车机 HMI 模式（拆解 → 槽位 → 组装）
 
-`mode: "hmi"`。小模型只写车机上要变的那几行，画面由服务端按素材注册表**组装**出来：
+`POST /api/generate` 的 body 只认 `prompt`（旧的 `mode: "hmi"` 字段不再解析）。小模型只写车机上要变的那几行，画面由服务端按素材注册表**组装**出来：
 
 ```text
 拆解   60 个原稿素材 + 74 个细粒度部件（group:"parts"）→ 注册表 demo/shared/hmi-registry.json（134 条目 + 10 个带 capacity 的槽位）
@@ -218,7 +187,7 @@ node demo/server/hmi-cli.ts --model --prompt "空调调到 26 度，风量 1 档
 | `45_hmi-climate.json` | climate 组装版：38 件（含 `HIDE 时速表`），槽位 status,hud,dash |
 | `46_hmi-navigation-panel.json` | `MODE 整块` 对照：13 件，8 个整块挂件 + 活字时钟 + 音量热区 |
 
-`40`–`46` 全部由 `node demo/server/gen-example-hmi.ts` 用同一台编译器生成（7 份 / 311 个组件 / 0 条 warning），每份都带 `updateDataModel`；加上 44 份官方 basic catalog 示例，左侧一共 51 个示例。
+`40`–`46` 全部由 `node demo/server/gen-example-hmi.ts` 用同一台编译器生成（7 份 / 311 个组件 / 0 条 warning），每份都带 `updateDataModel`。左侧列表只列 HMI 示例（40–49，10 份）；官方 basic catalog 的 44 份示例随通用界面一起删了。
 
 验证这条链路：
 
@@ -228,26 +197,26 @@ node sketch-tools/gen-hmi-registry.js              # 重建注册表（134 条�
 node sketch-tools/sync-demo-assets.js              # 把 SVG（含 parts/）同步到 demo/public/hmi
 node demo/server/hmi-cli.ts --prompt "找附近的停车场，时速 60"
 node demo/server/hmi-cli.ts --prompt "我要听音乐"   # 整屏播放器（music 原型，66 件）
-node demo/server/gen-example-hmi.ts                # 重建示例 40–46 和 manifest.json
+node demo/server/gen-example-hmi.ts                # 重建示例 40–49 和 manifest.json
 node demo/server/selftest-hmi.ts                   # 不依赖模型和浏览器的编译 / 校验自检（应输出「全部通过」）
 node sketch-tools/check-hmi-layout.js              # 浏览器实测坐标 vs 注册表坐标（偏差必须为 0）
 ```
 
 ## 局部按钮的子界面（预生成、不展示、点了立刻切）
 
-车机画面上的「换一屏」热区（车控栏的车辆 / 媒体 / 电话、HUD 卡片、导航卡的全程、地图上的退出）在服务端就登记成 `root.childScenes`：`key / label / actions / hotspots / prompt / script`。端上主界面先出，再按清单**串行**（并发 1）`GET /api/hmi/scene?prompt&script` 取回，建好 surface 但只画当前一屏，点按钮时切过去（实测 8–10 ms）。
+车机画面上的「换一屏」热区（车控栏的车辆 / 媒体 / 电话、卡片区的卡、导航卡的全程、地图上的退出）在服务端就登记成 `root.childScenes`：`key / label / actions / hotspots / prompt / script`。端上主界面先出，再按清单**串行**（并发 1）`GET /api/hmi/scene?prompt&script` 取回，建好 surface 但只画当前一屏，点按钮时切过去（实测 8–10 ms）。
 
-深度是**两层**：一级子界面（`media / vehicle / phone / card-<i>`）之间是同级切换，一级界面自己的 HUD 卡再下一层到卡片详情（`<父>#<key>`），二级不再下钻。40 号例因此是 13 张（5 张一级 + 8 张卡片详情）。`music` 播放器没有卡片，只有车控栏的 `vehicle / media / phone` 三张。
+深度是**两层**：一级子界面（`media / vehicle / phone / card-<i>`）之间是同级切换，一级界面里卡片区的卡再下一层到卡片详情（`<父>#<key>`），二级不再下钻。40 号例因此是 13 张（5 张一级 + 8 张卡片详情）。`music` 播放器没有卡片，只有车控栏的 `vehicle / media / phone` 三张。
 
 动作分档在 `server/hmi-children.ts`：`OPENS_SCREEN`（点了换一屏）与 `IN_PLACE`（就地改读数，含 `toggle_*`、播放器的 `prev_track / next_track`）；两边都没登记的动作名会被自检判 FAIL。
 
 ## 后台控制台（`android-demo/server/a2ui_console_server.py`）
 
-`127.0.0.1:8787` 的中枢：`GET /stream` 是长连接（车机页面 `?fit=1&live=1&console=http://127.0.0.1:8787`），发布走 `POST /api/generate {prompt, surfaceKind:'hmi'|…, useModel}` → `POST /api/push {messages}`。车机专用捷径是 `GET /api/hmi/scene?prompt=…&script=…`，返回 `surfaceId="hmi"`、HMI catalog 和完整消息。后台每次生成新起一个 node 进程，所以改了编译器 / 注册表不用重启后台。
+`127.0.0.1:8787` 的中枢：`GET /stream` 是长连接（车机页面 `?fit=1&live=1&console=http://127.0.0.1:8787`），发布走 `POST /api/generate {prompt, surfaceKind:'hmi', useModel}`（传 `basic` 会被 400 拒绝） → `POST /api/push {messages}`。车机专用捷径是 `GET /api/hmi/scene?prompt=…&script=…`，返回 `surfaceId="hmi"`、HMI catalog 和完整消息。后台每次生成新起一个 node 进程，所以改了编译器 / 注册表不用重启后台。
 
-车机端（`?fit=1`）只渲染 HMI catalog：控制台「通用界面」或模型直出的 basic catalog 计划卡（`Column / Card / List / Button`）推到车机上时，`src/App.tsx` 的 `ingest` 会把同一 surfaceId 的消息整场丢掉，画面保持上一屏并显示 `通用场景已忽略 · 非车机界面`。桌面预览不受影响。
+车机端（`?fit=1`）只渲染 HMI catalog：如果老调用方还推非 HMI catalog 的消息（通用界面那套已下线，外部脚本可能还在发），`src/App.tsx` 的 `ingest` 会把同一 surfaceId 的消息整场丢掉，画面保持上一屏并显示 `通用场景已忽略 · 非车机界面`。
 
-**控制台里要看播放器，目标界面必须选「车机 HMI」**（请求带 `surfaceKind:"hmi"`）；「通用界面」那一栏仍出 basic catalog 计划卡，到车机上会被上面这条规则拦掉。
+控制台只出车机界面（固定带 `surfaceKind:"hmi"`），`console_push.py` 默认走车机；`--basic` 只为兼容老脚本保留，后台会直接报「通用界面已下线」。
 
 ```powershell
 python -u android-demo/tools/console_push.py --hmi --prompt "我要听音乐"   # 生成并推送到车机
@@ -262,12 +231,12 @@ python -u android-demo/tools/hmi_live_viewer.py --device 127.0.0.1:16384    # Mu
 
 ```json
 {
-  "prompt": "做一个邮箱和密码登录表单，带记住我和登录按钮",
-  "mode": "blocks"
+  "prompt": "导航去人民广场，时速 60",
+  "mode": "hmi"
 }
 ```
 
-`mode` 可选 `blocks`（默认，网页界面）、`hmi`（车机横屏界面）或 `json`（实验）。
+`mode` 只有 `hmi` 一种；不传或传别的值都按 `hmi` 处理（通用界面的 `blocks` / `json` 已删除）。
 
 `GET /api/hmi/assets` 返回素材注册表（`groups` 分组计数 + 每条素材的 key / 分组 / 种类 / 视角 / src / rect / bleed / text），用来核对提示词里给模型的素材表和渲染用的是不是同一份；槽位与容量看 `shared/hmi-registry.json` 的 `slots`（或 `node demo/server/hmi-cli.ts --pretty` 输出里的 `slots` / `mapAssets`）。
 
@@ -283,9 +252,8 @@ python -u android-demo/tools/hmi_live_viewer.py --device 127.0.0.1:16384    # Mu
 
 ## 文件
 
-- `server/prompt.ts`：语义块 / 车机模式的提示词和 few-shot
+- `server/prompt.ts`：车机模式的提示词和 few-shot
 - `server/llm.ts`：模型调用与容错解析
-- `server/blocks.ts`：语义块解析与 A2UI 组件树编译
 - `server/hmi-registry.ts`：读 `shared/hmi-registry.json`，素材别名解析、坐标补齐、HMI 组件属性表
 - `server/hmi-archetypes.ts`：场景原型（navigation / parking / media / music / climate / arrival）、槽位清单与配方、覆盖物
 - `server/hmi-composer.ts`：部件级组装（底板 / 拆解部件 / 活文字 / 热区 / 面板），按槽位容量投放；`composePlayer` 画整屏播放器
@@ -293,25 +261,24 @@ python -u android-demo/tools/hmi_live_viewer.py --device 127.0.0.1:16384    # Mu
 - `server/hmi-sim.ts`：车辆状态模拟器（预设 / 快照 / 指令），后台 `/api/sim/*` 与示例共用
 - `server/hmi-blocks.ts`：车机语义块解析与整套 1920×1200 构图编译（含 `MODE 整块` 回退和兜底画面）
 - `server/hmi-cli.ts`：命令行入口，需求文本 → A2UI v0.9 消息（控制台后台的 `surfaceKind:"hmi"` 走这里）
-- `server/gen-example-hmi.ts`：用同一台编译器生成示例 40–46 与 `manifest.json`
+- `server/gen-example-hmi.ts`：用同一台编译器生成示例 40–49 与 `manifest.json`
 - `server/selftest-hmi.ts`：离线自检（注册表 / 组装 / 原型 / 槽位开关 / 回退 / 子界面 / 播放器）
-- `server/catalog.ts`：从官方 basic catalog 提取组件属性，并合并 HMI 组件
+- `server/catalog.ts`：组件规格（只有 HMI catalog 一份，`hmi-registry.ts` 是唯一来源）
 - `server/validate.ts`：组件白名单、引用/环/必填校验、素材坐标补齐、v0.9 消息生成
 - `server/generate.ts`：生成流程、失败重试、回退界面
 - `server/plugin.ts`：Vite 中间件接口
 - `shared/hmi-registry.json`：素材注册表（生成物，别手改）
 - `src/hmi/asset-registry.ts`：渲染端读取同一份注册表
 - `src/hmi/hmi-catalog.tsx`：HMI Catalog 组件实现（`HmiScreen` 按需覆盖物、`HmiPanel`、`HmiHotspot` 状态机、`?live=1` EventSource 订阅）
-- `src/App.tsx`：生成面板、三种模式、渲染、状态与诊断展示
+- `src/App.tsx`：生成面板（只出车机 HMI）、渲染、状态与诊断展示
 
 ## 限制
 
-- 语义块编译器覆盖基础表单和卡片场景，不覆盖 Tabs、Modal、List、动态模板等完整
-  Catalog 能力。扩展时先改 `server/blocks.ts` 和提示词，再补校验规则。
+- 车机块编译器覆盖注册表里的槽位与原型；要加新场景就先加原型 / 槽位（`hmi-archetypes.ts`），再补提示词与校验。
 - 车机模式只能用注册表里已有的 134 个条目（60 个原稿素材 + 74 个拆解部件 + 10 个槽位）；Sketch 里新增素材后跑
   `sketch-tools/decompose-artboard.js` → `sketch-tools/sync-demo-assets.js` → `sketch-tools/gen-hmi-registry.js`，
   提示词、校验、渲染会自动跟上。控件图标（`controls` 组）只导出了 3D 版本，2D 界面的热区沿用同一套，
-  2D 自己的拆解部件另有 33 件（3D 41 件）。
+  2D 自己的拆解部件另有 33 件（3D 41 件）。部件名不跨变体：合成时只查 `<variant>-<name>`，2D 屏缺哪件就空哪格，MUST NOT 拿 3D 部件硬凑。
 - 播放器（`music` 原型）是唯一没有原稿画板的界面：Sketch 源文件只有 3D / 2D 两张导航画板，注册表里也只有一个
   `music` 图标，所以封面 / 黑胶盘 / 播放键都是 `HmiPanel` + `HmiText`（`♪`、`‹ ▶ ›`）画的，坐标写死在
   `server/hmi-composer.ts` 的 `composePlayer`。要换真封面图，得先在 Sketch 补画板再走导出。
@@ -321,4 +288,68 @@ python -u android-demo/tools/hmi_live_viewer.py --device 127.0.0.1:16384    # Mu
 - 4B 的强项是短结构化输出；需求越具体、字段越明确，结果越稳定。
 - 当前 demo 面向演示和验证，没有鉴权、限流和持久化。
 
-实测结果见 [EVAL.md](EVAL.md)。
+## 三层解析器（`server/hmi-resolver.ts`）
+
+把 `inventory/resolver/resolve.py` 的三层结构端口到 TS（`resolveIntent` 是 `async`，推理层要 `await` 模型），服务端只依赖 `shared/hmi-resolver.json`（Python 预编译产物）和只读的 `inventory/taskcard-v3.0.json`（卡片名，用来把「用户说的那句话」也当检索键）：
+
+1. **参考库检索**：屏幕名 + 卡片名做 bigram Dice，加「名字整体出现在句子里」的加分（屏幕 +0.45 / 卡片 +0.35）；再叠关键词证据（专属词决定「哪一屏」、同族词只决定「哪一族」，区域词如座椅/后排/主驾不算族证据）。最高分 ≥ 阈值（`thresholds.libHit`）就复用已交付版面。
+2. **推理层**（`resolveIntent(text, {llm:true})` 打开；调用方决定默认值——8787 控制台与 5173 生成面板默认开，`/api/hmi/compose` 默认关）：检索不够像时让模型只选 `genre` + 填槽位文案，**版面来源仍是 `fallbackTemplates[genre]`**。模型自己编的屏名（实测会出现「座舱舒适」「空调舒适」）**不能**直接当 `envelope.screen`，否则下游按名字查版面会落空；服务端把它的 `screen_guess` 当锚定线索，在同 genre 的参考库屏幕里挑一屏（排序：专属词命中×3 + 族词命中 + 与 guess/title/subtitle 的 bigram 交集×2，再看 cards、name），`envelope.screen` 一定是库里的真名，`envelope.inferred_name` 里留模型的原话便于排查。
+   模板替换是**整棵消息树**扫哨兵：热区按钮的 `label`（文案）和 `action.event.name`（动作名）也带 `⟪…⟫`，只按 `patch` 的 id 改 `text` 会漏掉，
+   端上会看到 `⟪actions.0.0⟫` 这种原始占位符；槽位缺口按约定显示 `—`，不编数。
+3. **关键词兜底**：都没命中时按 `fallbackKeywords` 选骨架，驻车深度操作在行车中降级成摘要卡（`degraded:true`），版面名固定 `临时版面`。
+
+### `POST /api/hmi/compose` 的三种引擎
+
+```json
+{"text": "导航去人民广场", "engine": "resolver", "bind": true,
+ "environment": {"gear": "P", "speed": 0, "mode": "parked"}}
+```
+
+`environment` 里 `gear` 不是 `P` 或 `speed >= 3`（或显式 `mode:"driving"`）就算行车态；行车态下驻车专属屏会降级成摘要卡、兜底族也只允许 `drivingSafe` 那几族。
+
+- `engine: "resolver"`（默认）：走上面三层。返回 `engine:"resolver"` + `envelope`（`tier / screen / genre / confidence / degraded / ok / components / evidence / reasons / errors`），同时给 `messages` 和 `family / page / title / score` 供老渲染链路用。`ok:false` 也返回 HTTP 200（比如落到 `genre:"none"` 的纯 App 场景），由调用方看 `ok` / `messages`。
+- `engine: "legacy"`：原来的六族编排（`inventory/units/intent.py` 出版面 + 覆盖物）一字未改，状态码仍是 200/400/409/422/502；解析器出问题时可整体回滚到这一档。
+- `engine: "compare"`：一次请求跑两条链路，返回 `{engine:"compare", resolver:{...}, legacy:{...}, sameScreen}`，`sameScreen` 只做「族级」近似比较（遗留链路给的是族页面名，没有屏名），拿不到时给 `false`，不要当严格对账用。
+
+`bind: true` 时若有预绑定的数据槽位（`with_bind` 的 32 屏，如换电进度、充电主界面、首页卡片），用 `messagesBind` 替换 `messages`，并把 `bind` 映射放在 `envelope.bindings`；没有绑定就照常返回 `messages`。
+
+### 与 Python 对账
+
+```powershell
+node demo/server/resolver-parity.ts                      # 默认只跑确定性部分
+$env:A2UI_PARITY_LLM='1'; node demo/server/resolver-parity.ts   # 额外实跑推理行（调模型，慢）
+```
+
+全量中文明细写 `server/resolver-parity.json`，控制台只打 ASCII 摘要（Windows 控制台中文乱码）：`messagesOk`（每个有消息的屏都过 `server/validate.ts`，0 error）、`assetMissing`（消息里的素材 key 是否都能在 `shared/hmi-registry.json` 解析）、`evalMatch`（对 `build/eval-lib.json`，目标 43/43）、`inferenceRows`（`build/eval.json` 里的推理行：`screen` 必须是 76 屏里的真名且 genre 一致；`A2UI_PARITY_LLM=1` 时再实跑比 tier/screen，模型每次给的 `screen_guess` 不同，锚定换屏属已知非确定性）、`batchMatch`（对 `build/resolve-batch-name.json` / `resolve-batch-desc.json`，各 249 条，目标 100%）。
+
+`demo` 的 `validate.ts` 会把组件 id 归一成 ASCII，而 Python 编译出的 id 含中文和 `/`（`lib-导航-主界面-1`），归一化后 `root.children` 里的原 id 全被认为不可达而移除（是 warning 不是 error）。所以对账脚本除了跑 demo 的完整校验链，还额外用**原始组件**跑了一遍几何闸（`geometryRaw`），两条都 0 error 才算这屏真能渲染。
+
+环境变量：`A2UI_HMI_RESOLVER` 换索引文件（默认 `demo/shared/hmi-resolver.json`），`A2UI_TASKCARD` 换卡片表（默认 `inventory/taskcard-v3.0.json`，缺文件时退化成只用屏名检索）。
+
+**控制台也走这条**：8787 的 `POST /api/generate`（纯自然语言、不带 `sim`）默认先 `node demo/server/hmi-cli.ts --resolver`，
+`provider = resolver`、响应带 `resolver{tier,screen,confidence,evidence,reasons}`；控制台还会叠第二层（`--resolver-llm`，模型可用时默认开），
+参考库没命中（`tier=fallback` 或空结果）才回落 `--intent` 意图编译。命令行等价物：`node demo/server/hmi-cli.ts --resolver --prompt "空调调到 22 度"`。
+
+**5173 生成面板也走这条**：`POST /api/generate`（`server/plugin.ts`）先 `resolveIntent(prompt, {llm:true})`，
+`tier=library / inference` 且消息非空就直接返回库里的屏（`provider:"resolver"`，另带 `resolver{...}` 与 `tier`，
+字段和 `GenerateResult` 对齐，前端不用改消息处理），`warnings` 放 `reasons`；`tier=fallback` / 空结果才走原来的模型写块（`generateUi`）。
+面板摘要栏显示「第一层 · 参考库命中 / 第二层 · 推理锚定」+ 屏名 + 置信度，「参考库检索（Excel 真值屏）」详情里列层/屏/族/证据/说明。
+实测：空调类命中约 50 ms，库里没有的句子走推理 3–9 s（本地 `127.0.0.1:8090`）。
+`inventory/resolver/prompts/scene-spec.md` 里新增「先对照用户要什么再选 genre」对照表 + 「slots 必须填齐」，减少推理层选错骨架。
+
+### 多轮上下文（最近 5 轮）
+
+「我选第一个吧」「就它」「换一个」这种回答单看一句是没法解析的，所以加了一层**会话窗口 + 确定性指代解析**（`server/hmi-context.ts`，不调模型）：
+
+- 5173 面板与 8787 控制台都按 `sessionId` 记最近 5 轮（面板存 `sessionStorage`，控制台存 `localStorage`）；每轮存「用户原话 / 层 / 屏名 / genre / 候选 ≤6 项」。
+- 候选从 `updateDataModel.value` 的结构化数据取，优先级 `rows` → `options` → `pins` → `bubbles` → `actions`，都没有才用 `HmiText` 几何兜底（屏头/底栏在停止词表里，不会当成可选项）。
+- 指代命中时先合成一句完整意图（`导航去「人民广场」` / `把「暮光紫」设到「氛围灯-色轮」`），再走原来的三层解析；`envelope.text` 仍是用户原话，`resolver.context` 里给「窗口轮数 + 选中项 + 上一屏」。
+- 窗口非空时，`buildInferenceUser` 会多一段「最近 N 轮 + 候选编号」；窗口为空时提示词与单轮完全一致（所以单句 parity 不受影响）。
+- 开关：`A2UI_CONTEXT_TURNS=0` 整体关闭上下文（回到单句行为）；`A2UI_CONTEXT_TTL_MIN` 默认 30 分钟，超时的会话窗口自动清掉。
+- 命令行：`node demo/server/hmi-cli.ts --resolver --prompt "我选第一个吧" --history window.json`（文件是 `{"turns":[...]}`，用上一次输出的 `resolver.nextTurn` 拼）。
+- 自测：`npm run selftest:context`（候选四类抽取 / 滑窗 / 序号与「换一个」/ 合成句 / resolver 链路）。
+
+### 边界
+
+**布局由 Python 预编译，TS 只做检索。** 76 屏的版面（`messages` / `messagesBind`）和 12 族兜底骨架都来自 `inventory/resolver/export.py` 的产物 `shared/hmi-resolver.json`，TS 侧不画版、不拼坐标、不改文案结构，只做「选哪一屏 + 选哪一族骨架 + 填槽位文字」。改版面要去改 Python 的编译器再重新导出，改检索/兜底策略才动 `hmi-resolver.ts`。对账以 Python 为准：`resolve.py` 的分数、阈值、排序、兜底文案是唯一标准，TS 只允许跟着它改。
+

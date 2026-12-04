@@ -21,10 +21,12 @@ import {childScenesOf} from './hmi-children.ts';
 import {
   archetypeSlots,
   composeScreenSlots,
+  composeSlot,
   mapOverlayBudget,
   type ComposeContext,
   type ComposedComponent,
 } from './hmi-composer.ts';
+import {compileFreeform, parseFreeElements, type FreeIssue} from './hmi-freeform.ts';
 
 /**
  * HMI semantic blocks.
@@ -53,7 +55,8 @@ export type HmiBlockKind =
   | 'ICON'
   | 'MODE'
   | 'CLIMATE'
-  | 'MEDIA';
+  | 'MEDIA'
+  | 'FREE';
 
 export type ParsedHmiBlock = {
   kind: HmiBlockKind;
@@ -66,6 +69,8 @@ export type HmiCompileResult = {
   data: Record<string, unknown>;
   variant: HmiVariant;
   warnings: string[];
+  /** 自由层失败时的回退来源与原因码（成功或没写 FREE 时不存在）。 */
+  fallback?: {from: 'free'; codes: string[]};
 };
 
 const KINDS = new Set<string>([
@@ -85,6 +90,7 @@ const KINDS = new Set<string>([
   'MODE',
   'CLIMATE',
   'MEDIA',
+  'FREE',
 ]);
 
 const ALIASES: Record<string, HmiBlockKind> = {
@@ -208,7 +214,9 @@ export function parseHmiBlocks(text: string): {blocks: ParsedHmiBlock[]; warning
     }
 
     const rest = match[2].trim().replace(/\uFF5C/g, '|');
-    if (!rest && kind !== 'SCREEN') {
+    // FREE 允许空载荷：那是「自由层解析失败」的合法信号，不能在这里当缺内容丢掉——
+    // 否则用户永远看不到回退 notice。
+    if (!rest && kind !== 'SCREEN' && kind !== 'FREE') {
       warnings.push(`第 ${index + 1} 行 ${kind} 缺少内容，已跳过`);
       return;
     }
@@ -225,10 +233,12 @@ export function parseHmiBlocks(text: string): {blocks: ParsedHmiBlock[]; warning
     }
     seen.add(signature);
 
+    // FREE 的载荷是一整行 JSON（含空格），不能按空白切分，原样保留给 JSON.parse。
+    const blockArgs = kind === 'FREE' ? [rest] : rest.split(/\s+/).filter(Boolean).map(unquote);
     blocks.push({
       kind,
       raw: rawLine.trim(),
-      args: rest.split(/\s+/).filter(Boolean).map(unquote),
+      args: blockArgs,
     });
   });
 
@@ -296,8 +306,14 @@ export function compileHmiBlocks(
   let bare = false;
   /** 部件级组装（默认）还是直接用整块原稿。 */
   let mode: 'composed' | 'panel' = 'composed';
+  let panelHotspots = false;
   let archetypeKey = archetypeFromRequest(request);
   let archetypeExplicit = false;
+  // 自由通道：FREE 块成功时接管卡片区，失败时整屏回退到最接近的原型模板。
+  let freeformRequested = false;
+  const freeformIssues: FreeIssue[] = [];
+  // 「全有或全无」：先收集，等循环结束确认所有 FREE 块都通过，才一次性落树。
+  const freeComponents: Record<string, unknown>[] = [];
   const hiddenSlots = new Set<SlotName>();
   const shownSlots = new Set<SlotName>();
   const cards: {title: string; body: string; group: string}[] = [];
@@ -347,8 +363,39 @@ export function compileHmiBlocks(
 
     if (kind === 'MODE') {
       const value = (args[0] ?? '').toLowerCase();
-      if (value === 'panel' || value === '整块' || value === '整块原稿') mode = 'panel';
-      else mode = 'composed';
+      if (value === 'panel' || value === '整块' || value === '整块原稿') {
+        mode = 'panel';
+        // 「可点」是可选的第二个词：整块外观不变，只是把部件级热区叠在挂件上（47 号示例的对照）。
+        panelHotspots = args.slice(1).some(arg => ['可点', 'tappable', 'hotspots'].includes(arg.toLowerCase()));
+      } else {
+        mode = 'composed';
+      }
+      continue;
+    }
+
+    if (kind === 'FREE') {
+      freeformRequested = true;
+      const parsedFree = parseFreeElements(args[0] ?? '');
+      warnings.push(...parsedFree.warnings);
+      // 非法元素会被 parse 层静默跳过（只留 warning）。只要有 free_bad_json，就整行作废：
+      // 否则会出现「坏元素被丢、其余照编译、卡片被抑制、用户也没有 notice」的假成功。
+      const structuralWarning = parsedFree.warnings.find(warning => warning.includes('free_bad_json'));
+      if (structuralWarning) {
+        freeformIssues.push({code: 'free_bad_json', detail: `FREE 行结构不合法：${structuralWarning}`});
+        continue;
+      }
+      if (!parsedFree.elements.length) {
+        freeformIssues.push({code: 'free_bad_json', detail: 'FREE 行没有可用元素'});
+        continue;
+      }
+      const compiledFree = compileFreeform(parsedFree.elements, {variant, nextId});
+      if (compiledFree.issues.length) {
+        freeformIssues.push(...compiledFree.issues);
+        for (const issue of compiledFree.issues) warnings.push(`自由层校验：${issue.code} ${issue.detail}`);
+        continue;
+      }
+      // 先收集：多 FREE 块时只要有一块失败，整片自由层都要丢弃（循环结束后统一落树）。
+      for (const component of compiledFree.components) freeComponents.push(component);
       continue;
     }
 
@@ -356,7 +403,7 @@ export function compileHmiBlocks(
       for (const arg of args) {
         const slot = SLOT_ALIASES[arg.trim()] ?? SLOT_ALIASES[arg.trim().toLowerCase()];
         if (!slot) {
-          warnings.push(`${kind} 不认识挂件“${arg}”，已跳过（可用：状态栏/导航卡/路线条/时速表/按钮组/缩放/进度条/车控栏/卡片）`);
+          warnings.push(`${kind} 不认识挂件“${arg}”，已跳过（可用：状态栏/导航卡/路线条/时速表/按钮组/缩放/进度条/车控栏/卡片，或槽位本名；地图层由 MAP 块与 hiddenAssets 控制，不在槽位里）`);
           continue;
         }
         if (kind === 'HIDE') {
@@ -383,6 +430,8 @@ export function compileHmiBlocks(
 
     if (kind === 'ICON') {
       const resolved = resolveAssetKey(args[0] ?? '', variant);
+      // 解析层的告警原样透出（未知素材 / 只有 2D 素材 / 同变体孪生），别只留自己这句。
+      if (resolved.warning) warnings.push(resolved.warning);
       if (!resolved.key) {
         warnings.push(`ICON“${args[0] ?? ''}”没有对应素材，已跳过`);
         continue;
@@ -548,7 +597,8 @@ export function compileHmiBlocks(
       let key = resolved.key;
       if (resolved.warning) warnings.push(resolved.warning);
       if (!key) {
-        const pool = hmiAssetsOfGroup('controls').filter(asset => !usedAssets.has(asset.key));
+        // 兜底池只看本变体的控件：2D 画面不能落 3D 光栅件（否则就是跨变体串画）。
+        const pool = hmiAssetsOfGroup('controls', variant).filter(asset => !usedAssets.has(asset.key));
         key = pool[0]?.key ?? null;
         if (key) warnings.push(`控件“${args[0] ?? ''}”没有对应素材，已改用 ${key}`);
       }
@@ -613,10 +663,21 @@ export function compileHmiBlocks(
     }
   }
 
+  // 自由层落树：所有 FREE 块都通过才一起进 extras / extraIds；任一失败则整片丢弃。
+  if (!freeformIssues.length && freeComponents.length) {
+    for (const component of freeComponents) {
+      extras.push(component);
+      extraIds.push(component.id as string);
+    }
+  }
+
   const archetype = ARCHETYPES[archetypeKey] ?? ARCHETYPES.navigation;
 
   // 原型先给出这套界面该有的数据，模型写的行覆盖它。
   Object.assign(data, archetype.data());
+  // 车控栏的三条活文字（`/climate/driver` / `/climate/passenger` / `/climate/fan`）每一屏都画，
+  // 所以原型必须给初值——不然没有 CLIMATE 块的场景（导航 / 找车位 / 播放器）上那三个读数框是空的。
+  data.climate = {driver: '24°', passenger: '22°', fan: '2 档', ...((data.climate as Record<string, unknown>) ?? {})};
   if (Object.keys(climate).length) data.climate = {...((data.climate as Record<string, unknown>) ?? {}), ...climate};
   if (Object.keys(media).length) data.media = {...((data.media as Record<string, unknown>) ?? {}), ...media};
   // 「我要听音乐」这类请求里，MEDIA 块常常只写成一个泛化的词（音乐 / 播放器 / 歌）。
@@ -639,10 +700,14 @@ export function compileHmiBlocks(
       });
     }
   }
-  if (cards.length) data.cards = cards;
-  else {
-    const seeded = archetypeCards(archetypeKey, data);
-    if (seeded.length) data.cards = seeded;
+  // 自由层成功时卡片区归自由层，骨架卡让位；失败或没自由层时照旧给卡片。
+  const freeOk = freeformRequested && freeformIssues.length === 0;
+  if (!freeOk) {
+    if (cards.length) data.cards = cards;
+    else {
+      const seeded = archetypeCards(archetypeKey, data);
+      if (seeded.length) data.cards = seeded;
+    }
   }
   data['nav'] = {...((data.nav as Record<string, unknown>) ?? {}), distance: nav.distance, label: nav.label, road: nav.road};
   data['route'] = {...((data.route as Record<string, unknown>) ?? {}), distance: route.distance, time: route.time};
@@ -666,7 +731,14 @@ export function compileHmiBlocks(
   };
   needSlot('nav', navWritten, '导航卡');
   needSlot('route', routeWritten, '路线条');
-  needSlot('hud', cards.length > 0, '卡片');
+  // 自由层成功时卡片区归自由层：不能把 hud 槽加回来（否则骨架卡会压在自由卡上），
+  // 也不能用「卡片有数据…已自动加回」这种假告警。显式 CARD / sim 注入的卡确实被丢弃时，
+  // 给一条能看懂的说明。
+  if (freeOk) {
+    if (cards.length) warnings.push(`自由层接管卡片区，本屏 ${cards.length} 张 CARD 未画出（来自脚本或模拟注入）`);
+  } else {
+    needSlot('hud', cards.length > 0, '卡片');
+  }
 
   // 整屏播放器（music）的窗口被 player 槽占满了。把 HUD 卡叠上去只会糊在封面/歌单上，
   // 所以卡片改走「播放列表」：模拟车况的卡在这里就是一屏右边的歌单，而不是压在主内容上的方块。
@@ -716,6 +788,16 @@ export function compileHmiBlocks(
       if (!spec) continue;
       push({id: spec.id, component: spec.component, variant});
     }
+    // 「MODE 整块 可点」：外观仍是原稿整块挂件，热区直接借部件级组装那套（同一个动作、同一个绑定），
+    // 所以整块对照屏点下去和部件级屏一样会改数据模型。
+    if (panelHotspots) {
+      for (const slot of activeSlots) {
+        if (!compositeFor[slot]) continue;
+        for (const component of composeSlot(slot, composeContext)) {
+          if (component.component === 'HmiHotspot') push(component);
+        }
+      }
+    }
     if (cards.length) {
       for (const component of composeScreenSlots(['hud'], composeContext)) push(component);
     }
@@ -726,8 +808,9 @@ export function compileHmiBlocks(
   }
 
   // 每个热区的状态在数据模型里都有初值，端上第一次点击就有东西可改。
+  // extras 也要扫：自由层的 HmiHotspot 带 bind:/state/*，不能等 components.push(...extras) 之后才播种。
   const stateDefaults: Record<string, unknown> = {};
-  for (const component of components) {
+  for (const component of [...components, ...extras]) {
     const bind = component.bind as {path?: string} | undefined;
     if (component.component !== 'HmiHotspot' || !bind?.path) continue;
     const name = bind.path.split('/').pop() ?? '';
@@ -806,6 +889,12 @@ export function compileHmiBlocks(
     variant,
     children: [...chromeIds, ...extraIds],
   };
+  // 自由层失败：整屏已按最接近的原型模板组装，补一条可展示的 notice 与机器可读的 fallback 原因码。
+  if (freeformIssues.length) {
+    const name = ARCHETYPES[archetypeKey]?.name ?? '导航中';
+    root.fallback = {from: 'free', codes: [...new Set(freeformIssues.map(issue => issue.code))]};
+    root.notice = {text: `没识别出这个场景，已用最接近的模板（${name}）`};
+  }
   // 局部按钮的子界面清单：主界面先出，端上照着这份清单在后台预取（建 surface 但不显示）。
   // 放组件上而不是 dataModel 里：它和 slots / mapAssets 一样是「服务端组装元数据」，不是绑定数据。
   const childScenes = childScenesOf(components, {variant, data});
@@ -835,15 +924,25 @@ export function compileHmiBlocks(
     data,
     variant,
     warnings,
+    fallback: freeformIssues.length
+      ? {from: 'free' as const, codes: [...new Set(freeformIssues.map(issue => issue.code))]}
+      : undefined,
   };
 }
 
 /** A car screen is always a valid fallback: no blank page, never a web form. */
-export function fallbackHmiComponents(request: string): {
+export function fallbackHmiComponents(
+  request: string,
+  notice?: {text: string},
+): {
   components: Record<string, unknown>[];
   data: Record<string, unknown>;
 } {
   const compiled = compileHmiBlocks([], request);
+  if (notice) {
+    compiled.components[0].notice = {text: notice.text};
+    compiled.components[0].fallback = {from: 'free'};
+  }
   const reason = '生成结果没有通过校验，已显示默认车机界面。';
   compiled.components.push({
     id: 'fallbackNote',

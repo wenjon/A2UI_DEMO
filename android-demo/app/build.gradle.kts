@@ -1,7 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -15,12 +21,22 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+
+        // Key 只经 local.properties → BuildConfig，不进 assets/JS/日志。
+        val arkKey = localProps.getProperty("arkApiKey") ?: ""
+        buildConfigField("String", "ARK_API_KEY", "\"$arkKey\"")
+        buildConfigField("String", "ARK_BASE_URL", "\"https://ark.cn-beijing.volces.com/api/coding/v3\"")
+        buildConfigField("String", "ARK_MODEL", "\"deepseek-v4.1-flash\"")
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
@@ -32,23 +48,17 @@ android {
         jvmTarget = "17"
     }
 
-    buildFeatures {
-        compose = true
-    }
-
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        // Vosk 的 native 库和 65MB 模型不要被压缩两次；debug 包保持可安装。
+        jniLibs.useLegacyPackaging = false
     }
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2024.12.01"))
-    implementation("androidx.core:core-ktx:1.15.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    implementation("androidx.activity:activity-compose:1.9.3")
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-graphics")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
-    debugImplementation("androidx.compose.ui:ui-tooling")
+    // 离线中文语音识别（模型在 assets/vosk-model-small-cn-0.22）。
+    implementation("com.alphacephei:vosk-android:0.3.75")
+    // WebViewAssetLoader：用 https://appassets.androidplatform.net 提供 assets，
+    // 因为 file:// 下 module script 会被 Chromium 判跨域而拒绝加载。
+    implementation("androidx.webkit:webkit:1.12.1")
 }

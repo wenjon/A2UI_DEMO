@@ -103,7 +103,7 @@ export const MAP_VARIANT_SUBSTITUTE: Record<string, Record<string, string>> = {
 
 ## 6. 进度条热区铺满整槽
 
-`composeProgress` 的热区从 `height: 120` 改成 `height: rect.height`（36×685 @1764,120），两个变体都改：整条都是「查看全程」的热区。3D 基线里这一处是唯一允许的新差异（`hot27 height 120 → 685`）。
+`composeProgress` 的热区从 `height: 120` 改成 `height: rect.height`（本轮 36×685 @1764,120；后续按最小可点宽度 44 放宽为 1760,120,44×685），两个变体都改：整条都是「查看全程」的热区。3D 基线里这一处是唯一允许的新差异（`hot27 height 120 → 685`）。
 
 ## 7. 浅色底要用原稿的墨色
 

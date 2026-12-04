@@ -1,0 +1,853 @@
+{
+ "generatedAt": "2026-12-04T10:23:22.318Z",
+ "elapsedMs": 73,
+ "inputs": {
+  "resolver": "D:\\Ai\\A2UI\\demo\\shared\\hmi-resolver.json",
+  "taskcard": "D:\\Ai\\A2UI\\inventory\\taskcard-v3.0.json",
+  "registry": "D:\\Ai\\A2UI\\demo\\shared\\hmi-registry.json",
+  "evalCases": "D:\\Ai\\A2UI\\inventory\\resolver\\eval_cases.json",
+  "evalLib": "D:\\Ai\\A2UI\\inventory\\resolver\\build\\eval-lib.json",
+  "batch": {
+   "name": "D:\\Ai\\A2UI\\inventory\\resolver\\build\\resolve-batch-name.json",
+   "desc": "D:\\Ai\\A2UI\\inventory\\resolver\\build\\resolve-batch-desc.json"
+  },
+  "index": {
+   "version": "resolver-index-v1",
+   "generated": "2026-12-03T16:57:55Z",
+   "screens": 76,
+   "screensWithMessages": 73,
+   "withBind": 32,
+   "cardIndex": 249,
+   "cardIndexSource": "D:\\Ai\\A2UI\\inventory\\taskcard-v3.0.json"
+  }
+ },
+ "messagesOk": {
+  "screens": 73,
+  "ok": 73,
+  "failed": 0,
+  "errors": [],
+  "warnings": 4280,
+  "componentsRaw": 4353,
+  "componentsNormalized": 73,
+  "geometryRaw": {
+   "ok": 73,
+   "failed": 0
+  },
+  "failures": [],
+  "note": "Python 编译出的组件 id 含中文与「/」（如 lib-导航-主界面-1），demo 的 normalizeComponents 会把 id 归一成 ASCII，于是 root.children 里的原 id 全被认为不可达而移除（warning，不是 error）。所以这里除了 demo 校验链，还额外用原始组件跑了一遍几何闸（geometryRaw），两条都 0 error 才算这张屏真的能渲染。"
+ },
+ "assetMissing": {
+  "registryLoaded": true,
+  "registryPath": "D:\\Ai\\A2UI\\demo\\shared\\hmi-registry.json",
+  "checked": 0,
+  "ok": 0,
+  "missing": [],
+  "missingDetail": [],
+  "note": "export 里的消息没有 asset 字段（现版 Python 编译器只用 HmiScreen/HmiPanel/HmiText/HmiHotspot），此基线为「无可校验项」"
+ },
+ "evalMatch": {
+  "total": 43,
+  "screen": 43,
+  "tier": 43,
+  "both": 43,
+  "rows": [
+   {
+    "text": "副驾靠背调到 110 度",
+    "expect": "座椅-调节",
+    "python": {
+     "got": "座椅-布局/后排",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "座椅-布局/后排",
+     "tier": "library",
+     "top3": "座椅-布局/后排:0.4, 座椅-按摩/功能:0.4, 座椅-通风/加热:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "打开主驾座椅通风",
+    "expect": "座椅-通风/加热",
+    "python": {
+     "got": "座椅-通风/加热",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "座椅-通风/加热",
+     "tier": "library",
+     "top3": "座椅-通风/加热:0.5, 座椅-调节:0.4, 座椅-布局/后排:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "后排座椅按摩开一下",
+    "expect": "座椅-按摩/功能",
+    "python": {
+     "got": "座椅-按摩/功能",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "座椅-按摩/功能",
+     "tier": "library",
+     "top3": "座椅-按摩/功能:0.462, 空调-后排/座椅:0.462, 空调-后排控制:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "把后排座椅调成躺平布局",
+    "expect": "座椅-布局/后排",
+    "python": {
+     "got": "座椅-布局/后排",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "座椅-布局/后排",
+     "tier": "library",
+     "top3": "座椅-布局/后排:0.56, 空调-后排控制:0.41, 空调-后排/座椅:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "后排空调温度调到 24 度",
+    "expect": "空调-后排/座椅",
+    "python": {
+     "got": "空调-后排/座椅",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "空调-后排/座椅",
+     "tier": "library",
+     "top3": "空调-后排/座椅:0.73, 空调-后排控制:0.72, 空调-出风:0.55"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "出风口别对着我吹",
+    "expect": "空调-出风",
+    "python": {
+     "got": "空调-出风",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "空调-出风",
+     "tier": "library",
+     "top3": "空调-出风:0.57, 空调-后排/座椅:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "打开氛围灯，调成紫色",
+    "expect": "氛围灯-色轮",
+    "python": {
+     "got": "氛围灯-色轮",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "氛围灯-色轮",
+     "tier": "library",
+     "top3": "氛围灯-色轮:0.57, 氛围灯-夜间:0.57, 氛围灯-纯色:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "氛围灯换成纯色",
+    "expect": "氛围灯-纯色",
+    "python": {
+     "got": "氛围灯-纯色",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "氛围灯-纯色",
+     "tier": "library",
+     "top3": "氛围灯-纯色:0.6, 氛围灯-夜间:0.57, 氛围灯-色轮:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "切到运动模式",
+    "expect": "驾驶模式-列表",
+    "python": {
+     "got": "驾驶模式-列表",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "驾驶模式-列表",
+     "tier": "library",
+     "top3": "驾驶模式-列表:0.41, 驾驶模式-调节:0.41, 星空模式:0.25"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "驾驶模式调成舒适",
+    "expect": "驾驶模式-调节",
+    "python": {
+     "got": "驾驶模式-调节",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "驾驶模式-调节",
+     "tier": "library",
+     "top3": "驾驶模式-调节:0.667, 驾驶模式-列表:0.5, 星空模式:0.2"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "音响音效换成环绕声",
+    "expect": "音响-音效模式",
+    "python": {
+     "got": "音响-音效模式",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "音响-音效模式",
+     "tier": "library",
+     "top3": "音响-音效模式:0.73, 媒体-内容列表:0.154"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "夜间大灯调亮一点",
+    "expect": "灯光-夜间大灯",
+    "python": {
+     "got": "灯光-夜间大灯",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "灯光-夜间大灯",
+     "tier": "library",
+     "top3": "灯光-夜间大灯:0.73, 氛围灯-夜间:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "看星星",
+    "expect": "星空模式",
+    "python": {
+     "got": "星空模式",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "星空模式",
+     "tier": "library",
+     "top3": "星空模式:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "去露营，离车不下电",
+    "expect": "露营-离车不下电",
+    "python": {
+     "got": "露营-离车不下电",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "露营-离车不下电",
+     "tier": "library",
+     "top3": "露营-离车不下电:0.923, 露营模式:0.57, 宠物-主界面:0.133"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "把狗留在车里，开宠物模式",
+    "expect": "宠物-主界面",
+    "python": {
+     "got": "宠物-确认",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "宠物-确认",
+     "tier": "library",
+     "top3": "宠物-确认:0.41, 宠物-主界面:0.41, 星空模式:0.154"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "找最近的充电站",
+    "expect": "充电-站点列表",
+    "python": {
+     "got": "充电-站点列表",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "充电-站点列表",
+     "tier": "library",
+     "top3": "充电-站点列表:0.56, 充电-主界面:0.41, 充电-设置/预约:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "预约明天早上充电",
+    "expect": "充电-设置/预约",
+    "python": {
+     "got": "充电-设置/预约",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "充电-设置/预约",
+     "tier": "library",
+     "top3": "充电-设置/预约:0.57, 充电-主界面:0.41, 充电-站点列表:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "电量太低了，提醒我一下",
+    "expect": "电量/低电提醒",
+    "python": {
+     "got": "电量/低电提醒",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "电量/低电提醒",
+     "tier": "library",
+     "top3": "电量/低电提醒:0.57, 途中里程/电量:0.41, 守卫-实时画面:0.133"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "看下这周的能耗曲线",
+    "expect": "行程-能耗曲线",
+    "python": {
+     "got": "行程-能耗曲线",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "行程-能耗曲线",
+     "tier": "library",
+     "top3": "行程-能耗曲线:0.71, 行程-统计:0.55"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "这趟行程统计一下",
+    "expect": "行程-统计",
+    "python": {
+     "got": "行程-统计",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "行程-统计",
+     "tier": "library",
+     "top3": "行程-统计:0.73, 行程-能耗曲线:0.55, 行程-路线/补能:0.55"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "打开哨兵模式，看实时画面",
+    "expect": "守卫-实时画面",
+    "python": {
+     "got": "守卫-实时画面",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "守卫-实时画面",
+     "tier": "library",
+     "top3": "守卫-实时画面:0.56, 守卫-激活:0.4, 星空模式:0.154"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "导出昨天的守卫录像",
+    "expect": "守卫-记录/导出",
+    "python": {
+     "got": "守卫-记录/导出",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "守卫-记录/导出",
+     "tier": "library",
+     "top3": "守卫-记录/导出:0.71, 守卫-激活:0.55, 守卫-实时画面:0.55"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "导航去人民广场",
+    "expect": "导航-主界面",
+    "python": {
+     "got": "导航-主界面",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "导航-主界面",
+     "tier": "library",
+     "top3": "导航-主界面:0.4, 导航-同屏卡片:0.4, 导航-手机接力:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "手机上那条路线发到车机",
+    "expect": "导航-手机接力",
+    "python": {
+     "got": "导航-手机接力",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "导航-手机接力",
+     "tier": "library",
+     "top3": "导航-手机接力:0.57, 行程-路线/补能:0.41, 互联-手机投屏:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "NOP 现在什么状态",
+    "expect": "智驾-NOP 状态",
+    "python": {
+     "got": "智驾-NOP 状态",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "智驾-NOP 状态",
+     "tier": "library",
+     "top3": "智驾-NOP 状态:0.57, 仪表-NOP:0.41, 途中里程/电量:0.118"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "变道辅助灵敏度调低",
+    "expect": "智驾-设置",
+    "python": {
+     "got": "智驾-设置",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "智驾-设置",
+     "tier": "library",
+     "top3": "智驾-设置:0.57, 智驾-NOP 状态:0.462, 智驾-变道/数据:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "打开 360 影像看看车位",
+    "expect": "泊车-360 影像",
+    "python": {
+     "got": "泊车-360 影像",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "泊车-360 影像",
+     "tier": "library",
+     "top3": "泊车-360 影像:0.71, 泊车-影像:0.71, 手动/360 泊入:0.55"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "让它自己泊进去",
+    "expect": "自动泊入",
+    "python": {
+     "got": "自动泊入",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "自动泊入",
+     "tier": "library",
+     "top3": "自动泊入:0.73"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "仪表上显示行程信息",
+    "expect": "仪表-行程",
+    "python": {
+     "got": "仪表-行程",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "仪表-行程",
+     "tier": "library",
+     "top3": "仪表-行程:0.57, 行程-统计:0.41, 仪表-NOP:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "换电站还有几辆车在排队",
+    "expect": "排队叫号",
+    "python": {
+     "got": "排队叫号",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "排队叫号",
+     "tier": "library",
+     "top3": "排队叫号:0.87, 换电站网络:0.7, 换电站详情:0.7"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "换电还要多久",
+    "expect": "换电进度",
+    "python": {
+     "got": "换电进度",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "换电进度",
+     "tier": "library",
+     "top3": "换电进度:0.72, 换电结算:0.4, 换电站网络:0.4"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "打开应用中心",
+    "expect": "应用-图标网格",
+    "python": {
+     "got": "应用-图标网格",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "应用-图标网格",
+     "tier": "library",
+     "top3": "应用-图标网格:0.57, 互联-应用/车控:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "把手机投屏到车机上",
+    "expect": "互联-手机投屏",
+    "python": {
+     "got": "互联-手机投屏",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "互联-手机投屏",
+     "tier": "library",
+     "top3": "互联-手机投屏:0.73, 导航-手机接力:0.41, App-首页:0.154"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "连 CarPlay",
+    "expect": "互联-CarPlay",
+    "python": {
+     "got": "互联-CarPlay",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "互联-CarPlay",
+     "tier": "library",
+     "top3": "互联-CarPlay:0.8"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "设置个快捷场景卡片",
+    "expect": "场景-快捷卡",
+    "python": {
+     "got": "场景-快捷卡",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "场景-快捷卡",
+     "tier": "library",
+     "top3": "场景-快捷卡:0.57, 语音-设置:0.41, 智驾-设置:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "看下车身 3D 车模",
+    "expect": "车控-3D 车模",
+    "python": {
+     "got": "车控-3D 车模",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "车控-3D 车模",
+     "tier": "library",
+     "top3": "车控-3D 车模:0.73, 首页-3D 车模:0.57, 氛围灯-车模预览:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "语音唤醒词换一下",
+    "expect": "语音-设置",
+    "python": {
+     "got": "语音-设置",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "语音-设置",
+     "tier": "library",
+     "top3": "语音-设置:0.55, 语音-对话:0.55, 语音-连续对话:0.55"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "陪我再聊两句",
+    "expect": "语音-对话",
+    "python": {
+     "got": "语音-对话",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "语音-对话",
+     "tier": "library",
+     "top3": "语音-对话:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "我想点杯咖啡",
+    "expect": "语音-点餐/服务",
+    "python": {
+     "got": "语音-点餐/服务",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "语音-点餐/服务",
+     "tier": "library",
+     "top3": "语音-点餐/服务:0.57"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "放点音乐听听",
+    "expect": "媒体-内容列表",
+    "python": {
+     "got": "媒体-内容列表",
+     "tier": "library"
+    },
+    "ts": {
+     "screen": "媒体-内容列表",
+     "tier": "library",
+     "top3": "媒体-内容列表:0.41"
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": false
+   },
+   {
+    "text": "车里有点闷，帮我弄舒服点",
+    "expect": null,
+    "python": {
+     "got": "临时版面",
+     "tier": "fallback"
+    },
+    "ts": {
+     "screen": "临时版面",
+     "tier": "fallback",
+     "top3": ""
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": true
+   },
+   {
+    "text": "今天有点累，想放松一下",
+    "expect": null,
+    "python": {
+     "got": "临时版面",
+     "tier": "fallback"
+    },
+    "ts": {
+     "screen": "临时版面",
+     "tier": "fallback",
+     "top3": ""
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": true
+   },
+   {
+    "text": "太亮了，有点晃眼",
+    "expect": null,
+    "python": {
+     "got": "临时版面",
+     "tier": "fallback"
+    },
+    "ts": {
+     "screen": "临时版面",
+     "tier": "fallback",
+     "top3": ""
+    },
+    "screenMatch": true,
+    "tierMatch": true,
+    "semantic": true
+   }
+  ]
+ },
+ "inferenceRows": {
+  "available": true,
+  "primary": "eval.json",
+  "postFix": true,
+  "sources": [
+   {
+    "file": "eval.json",
+    "mtime": "2026-12-02T17:41:34.442Z",
+    "postFix": true,
+    "inferenceRows": 3
+   },
+   {
+    "file": "eval-llm.json",
+    "mtime": "2026-12-02T15:03:08.436Z",
+    "postFix": false,
+    "inferenceRows": 3
+   },
+   {
+    "file": "eval-llm-1.json",
+    "mtime": "2026-12-02T14:13:55.468Z",
+    "postFix": false,
+    "inferenceRows": 3
+   },
+   {
+    "file": "eval-llm-2.json",
+    "mtime": "2026-12-02T14:14:51.423Z",
+    "postFix": false,
+    "inferenceRows": 3
+   }
+  ],
+  "total": 3,
+  "anchored": 3,
+  "genreMatched": 3,
+  "violations": 0,
+  "liveRan": 0,
+  "liveMatch": 0,
+  "note": "python.screen 必须是 76 屏里的真名且 genre 一致；postFix=false 表示基准取自锚定修复前的 eval-llm*.json，那时 Python 也在直接写模型自由屏名，出现 violations 是历史现象，不是 TS 的错。live 段默认关（A2UI_PARITY_LLM=1 打开）：模型 screen_guess/title/subtitle 每跑一次都可能不同，锚定换屏属已知非确定性。",
+  "rows": [
+   {
+    "text": "车里有点闷，帮我弄舒服点",
+    "python": {
+     "screen": "座椅-调节",
+     "genre": "control",
+     "tier": "inference",
+     "reasons": [
+      "参考库里没有足够相似的屏幕（最高 0），由推理层选骨架 control",
+      "锚定到参考库代表屏：座椅-调节"
+     ]
+    },
+    "anchoredInLibrary": true,
+    "anchoredGenreMatches": true
+   },
+   {
+    "text": "今天有点累，想放松一下",
+    "python": {
+     "screen": "语音-对话",
+     "genre": "chat",
+     "tier": "inference",
+     "reasons": [
+      "参考库里没有足够相似的屏幕（最高 0），由推理层选骨架 chat",
+      "锚定到参考库代表屏：语音-对话"
+     ]
+    },
+    "anchoredInLibrary": true,
+    "anchoredGenreMatches": true
+   },
+   {
+    "text": "太亮了，有点晃眼",
+    "python": {
+     "screen": "座椅-调节",
+     "genre": "control",
+     "tier": "inference",
+     "reasons": [
+      "参考库里没有足够相似的屏幕（最高 0），由推理层选骨架 control",
+      "锚定到参考库代表屏：座椅-调节"
+     ]
+    },
+    "anchoredInLibrary": true,
+    "anchoredGenreMatches": true
+   }
+  ]
+ },
+ "batchMatch": {
+  "name": {
+   "total": 249,
+   "match": 249,
+   "diffs": []
+  },
+  "desc": {
+   "total": 249,
+   "match": 249,
+   "diffs": []
+  }
+ },
+ "summary": {
+  "messagesOk": true,
+  "assetMissingCount": 0,
+  "evalMatch": "43/43",
+  "inferenceRows": {
+   "total": 3,
+   "violations": 0,
+   "liveMatch": null
+  },
+  "batchMatch": {
+   "name": "249/249",
+   "desc": "249/249"
+  },
+  "diffs": 0
+ }
+}

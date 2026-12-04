@@ -2,27 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:allowBackup="true"
-        android:label="A2UI Demo"
+        android:label="A2UI 车机"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.A2uiDemo">
+        android:theme="@style/Theme.A2uiHmi">
+        <!-- 主入口：App 内语音 + 本地解析（不依赖宿主服务与 5173/8787）。 -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:configChanges="orientation|screenSize|uiMode"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- 车机预览：网页 HMI 全屏铺满模拟器，横屏 -->
-        <activity
-            android:name=".HmiViewerActivity"
+            android:name=".LocalHmiActivity"
             android:exported="true"
             android:label="A2UI 车机"
             android:screenOrientation="landscape"
@@ -33,6 +23,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- 调试入口：宿主 5173 + 8787 的联网预览，保留用于对照。 -->
+        <activity
+            android:name=".HmiViewerActivity"
+            android:exported="true"
+            android:label="A2UI 车机（联网调试）"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|uiMode|keyboard|keyboardHidden|navigation"
+            android:theme="@style/Theme.A2uiHmi" />
     </application>
 
 </manifest>

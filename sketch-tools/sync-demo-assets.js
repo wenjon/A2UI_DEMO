@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const SRC = path.join(__dirname, '..', 'inventory', 'hmi-demo', 'svg');
-const PARTS_SRC = path.join(__dirname, '..', 'inventory', 'hmi-demo', 'parts');
-const DEST = path.join(__dirname, '..', 'demo', 'public', 'hmi');
+const SRC = 'D:/Ai/A2UI/inventory/hmi-demo/svg';
+const PARTS_SRC = 'D:/Ai/A2UI/inventory/hmi-demo/parts';
+const DEST = 'D:/Ai/A2UI/demo/public/hmi';
 const GROUPS = ['backgrounds', 'components', 'plates', 'map', 'controls', 'status-icons', 'status-glyphs', 'screens'];
 let count = 0;
 for (const group of GROUPS) {

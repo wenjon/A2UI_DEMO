@@ -1,225 +1,5 @@
 [
   {
-    "file": "00_complex-layout.json",
-    "name": "Complex Layout",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "00_formatted-text.json",
-    "name": "Formatted Text",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "00_incremental.json",
-    "name": "Incremental",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "00_interactive-button.json",
-    "name": "Interactive Button",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "00_row-layout.json",
-    "name": "Row Layout",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "00_simple-login-form.json",
-    "name": "Simple Login Form",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "00_simple-text.json",
-    "name": "Simple Text",
-    "description": "Simple example demonstrating basic catalog components."
-  },
-  {
-    "file": "01_flight-status.json",
-    "name": "Flight Status",
-    "description": "Example of flight status demonstrating date formatting."
-  },
-  {
-    "file": "02_email-compose.json",
-    "name": "Email Compose",
-    "description": "Example of email compose"
-  },
-  {
-    "file": "03_calendar-day.json",
-    "name": "Calendar Day",
-    "description": "Example of calendar day demonstrating dynamic templating, relative paths, and date formatting."
-  },
-  {
-    "file": "04_weather-current.json",
-    "name": "Weather Current",
-    "description": "Example of weather current demonstrating templating and string formatting."
-  },
-  {
-    "file": "05_product-card.json",
-    "name": "Product Card",
-    "description": "Example of product card demonstrating currency formatting and pluralization."
-  },
-  {
-    "file": "06_music-player.json",
-    "name": "Music Player",
-    "description": "Example of music player"
-  },
-  {
-    "file": "07_task-card.json",
-    "name": "Task Card",
-    "description": "Example of task card demonstrating CheckBox and DateTimeInput."
-  },
-  {
-    "file": "08_user-profile.json",
-    "name": "User Profile",
-    "description": "Example of user profile demonstrating number formatting."
-  },
-  {
-    "file": "09_login-form.json",
-    "name": "Login Form with Validation",
-    "description": "Example of login form demonstrating validation checks and logic."
-  },
-  {
-    "file": "10_notification-permission.json",
-    "name": "Notification Permission",
-    "description": "Example of notification permission"
-  },
-  {
-    "file": "11_purchase-complete.json",
-    "name": "Purchase Complete",
-    "description": "Example of purchase complete demonstrating currency formatting."
-  },
-  {
-    "file": "12_chat-message.json",
-    "name": "Chat Message",
-    "description": "Example of chat message demonstrating templating and relative paths."
-  },
-  {
-    "file": "13_coffee-order.json",
-    "name": "Coffee Order",
-    "description": "Example of coffee order demonstrating templating and currency formatting."
-  },
-  {
-    "file": "14_sports-player.json",
-    "name": "Sports Player",
-    "description": "Example of sports player"
-  },
-  {
-    "file": "15_account-balance.json",
-    "name": "Account Balance",
-    "description": "Example of account balance demonstrating currency formatting."
-  },
-  {
-    "file": "16_workout-summary.json",
-    "name": "Workout Summary",
-    "description": "Example of workout summary demonstrating number and date formatting."
-  },
-  {
-    "file": "17_event-detail.json",
-    "name": "Event Detail",
-    "description": "Example of event detail demonstrating date and string formatting."
-  },
-  {
-    "file": "18_track-list.json",
-    "name": "Track List",
-    "description": "Example of track list demonstrating templating, relative paths, and number formatting."
-  },
-  {
-    "file": "19_software-purchase.json",
-    "name": "Software Purchase",
-    "description": "Example of software purchase demonstrating currency formatting and ChoicePicker."
-  },
-  {
-    "file": "20_restaurant-card.json",
-    "name": "Restaurant Card",
-    "description": "Example of restaurant card"
-  },
-  {
-    "file": "21_shipping-status.json",
-    "name": "Shipping Status",
-    "description": "Example of shipping status demonstrating templating and relative paths."
-  },
-  {
-    "file": "22_credit-card.json",
-    "name": "Credit Card",
-    "description": "Example of credit card"
-  },
-  {
-    "file": "23_step-counter.json",
-    "name": "Step Counter",
-    "description": "Example of step counter demonstrating number formatting."
-  },
-  {
-    "file": "24_recipe-card.json",
-    "name": "Recipe Card",
-    "description": "Example of recipe card demonstrating Tabs and pluralization."
-  },
-  {
-    "file": "25_contact-card.json",
-    "name": "Contact Card",
-    "description": "Example of contact card"
-  },
-  {
-    "file": "26_podcast-episode.json",
-    "name": "Podcast Episode",
-    "description": "Example of podcast episode demonstrating AudioPlayer and date formatting."
-  },
-  {
-    "file": "27_stats-card.json",
-    "name": "Stats Card",
-    "description": "Example of stats card demonstrating currency and number formatting."
-  },
-  {
-    "file": "28_countdown-timer.json",
-    "name": "Countdown Timer",
-    "description": "Example of countdown timer demonstrating date formatting."
-  },
-  {
-    "file": "29_movie-card.json",
-    "name": "Movie Card",
-    "description": "Example of movie card demonstrating Modal and Video components."
-  },
-  {
-    "file": "30_live-invitation-builder.json",
-    "name": "Live Invitation Builder",
-    "description": "Demonstrates reactive two-way binding where editor inputs update a live preview in real-time."
-  },
-  {
-    "file": "31_incremental-dashboard.json",
-    "name": "Incremental Dashboard",
-    "description": "Demonstrates structural evolution of a UI where loading placeholders are incrementally replaced by actual components."
-  },
-  {
-    "file": "32_advanced-form-validator.json",
-    "name": "Advanced Form Validator",
-    "description": "Demonstrates complex validation logic and deeply nested formatting functions."
-  },
-  {
-    "file": "33_financial-data-grid.json",
-    "name": "Financial Data Grid",
-    "description": "Demonstrates complex layout weighting and alignment using Rows and Columns with templates."
-  },
-  {
-    "file": "34_child-list-template.json",
-    "name": "ChildList Template Expansion",
-    "description": "Demonstrates dynamic list generation using ChildList object templates."
-  },
-  {
-    "file": "35_markdown-text.json",
-    "name": "Markdown Text Support",
-    "description": "Demonstrates Markdown rendering in Text component."
-  },
-  {
-    "file": "36_modal.json",
-    "name": "Modal Sample",
-    "description": "Example of Modal component showing a trigger and content."
-  },
-  {
-    "file": "37_native-grid.json",
-    "name": "Native Grid",
-    "description": "A custom component container example."
-  },
-  {
     "file": "40_hmi-navigation.json",
     "name": "HMI 导航中（部件组装·3D）",
     "description": "导航中 3D：导航卡 / 路线条 / 时速表 / 状态栏 / 按钮组 / 缩放 / 进度条 / 车控栏全部由拆解部件 + 活文字 + 热区拼出；不点名覆盖物，地图层由渲染层按变体自铺。"
@@ -253,5 +33,20 @@
     "file": "46_hmi-navigation-panel.json",
     "name": "HMI 导航（MODE 整块对照）",
     "description": "MODE 整块对照版：同一套需求回退到原稿的 8 个整块挂件（assembly:\"panel\"），STATUS 用活字盖掉烘死的时钟。"
+  },
+  {
+    "file": "47_hmi-navigation-panel-tappable.json",
+    "name": "HMI 导航（MODE 整块 可点）",
+    "description": "整块挂件的对照版：外观仍是原稿的 8 个整块挂件（assembly:\"panel\"），但叠上了部件级热区（20 个，和部件级屏同一套动作/绑定），整屏 8 个挂件里能点的是导航卡/路线条/按钮组/缩放/进度条/车控栏，状态栏与时速表只有显示。"
+  },
+  {
+    "file": "48_hmi-free-cards.json",
+    "name": "HMI 自由卡片（充电等待）",
+    "description": "自由通道成功例：模板骨架不变，卡片区由 FREE 块拼出 1 张充电卡（底板 + 标题 + 预计时长 + 开始充电热区）。"
+  },
+  {
+    "file": "49_hmi-free-fallback.json",
+    "name": "HMI 自由卡片（回退 + toast）",
+    "description": "自由通道失败例：动作没登记，回退到模板屏，root.notice 让端上弹出「没识别出这个场景」。"
   }
 ]

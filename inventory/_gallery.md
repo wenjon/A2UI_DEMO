@@ -1,0 +1,42 @@
+# 车机截图库（102 行）
+
+- A=编号 | C=界面/状态 | D=画面说明 | E=车型/系统 | F=匹配度 | G=来源站点 | I=图片直链 | J=检索关键词 | K=引用任务卡数（0=备选）
+- A=1 | C=首页/桌面 | D=ES8 中控首页：3D 车模 + 常用卡片 + 空调/音乐控制条 | E=蔚来 ES8（横屏 Banyan） | F=同代近似 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2025/09/18/9bc8c20250918173720 | J=蔚来 宠物模式 车机 | K=1
+- A=2 | C=首页/桌面 | D=ET5 首页：3D 车模 + 卡片与底部 Dock | E=蔚来 ET5（竖屏） | F=同代近似 | G=选车网 | I=https://image.chooseauto.com.cn/2025/05/27/c2d49125d63e4e2e99bbad0b042 | J=蔚来 NOMI 中控 屏幕 | K=0
+- A=3 | C=首页/桌面 | D=新横屏首页：时间天气 + 卡片 + 音乐/导航分栏 | E=蔚来 新横屏（ES8/ET9 同源） | F=同代近似 | G=汽车之家 | I=https://car2.autoimg.cn/cardfs/product/g32/M07/43/24/autohomecar__Chtk | J=蔚来 ET9 中控 屏幕 | K=1
+- A=4 | C=首页/桌面 | D=壁纸首页（Fireplace Chill）：壁纸 + 音乐/车控浮层 | E=蔚来（横屏） | F=同代近似 | G=易车 | I=https://img2.bitautoimg.com/autoalbum/files/20250109/476/2025010964886 | J=蔚来 车机 桌面 卡片 界面 | K=1
+- A=5 | C=应用中心 | D=应用中心：彩色图标网格（音乐/视频/生活服务） | E=蔚来（横屏） | F=同代近似 | G=易车 | I=https://img5.bitautoimg.com/usercenter/autoalbum/files/20240427/168/w0 | J=蔚来 车机 应用 界面 列表 | K=1
+- A=6 | C=应用中心 | D=应用中心：NIO OS 图标网格 + 底部控制条 | E=蔚来（竖屏 NIO OS） | F=同代近似 | G=易车 | I=https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG201.jpeg | J=蔚来 车机 音乐 界面 | K=0
+- A=7 | C=应用中心 | D=应用中心（汽车之家车家号实拍）：图标网格 + 底部空调条 | E=蔚来（竖屏） | F=同代近似 | G=汽车之家 | I=http://www2.autoimg.cn/chejiahaodfs/g27/M05/FD/FE/autohomecar__ChsEnV2 | J=汽车之家 蔚来 车机 界面 | K=0
+- A=8 | C=驾驶模式-列表 | D=驾驶模式（汽车之家车家号实拍）：舒适/运动/雪地切换页 | E=蔚来（竖屏） | F=直接对应 | G=汽车之家 | I=https://www2.autoimg.cn/youchuang/g1/M05/12/BA/autohomecar__ChsEmVzkqJ | J=汽车之家 蔚来 车机 界面 | K=0
+- A=9 | C=快捷控制 | D=快捷控制页：圆形图标（空调/座椅/氛围灯/车控） | E=蔚来（横屏） | F=同代近似 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c20250918173904 | J=蔚来 车机 桌面 卡片 界面 | K=0
+- A=10 | C=导航/地图 | D=导航主界面：路线、车道、底部音乐与车控卡片 | E=蔚来（竖屏） | F=直接对应 | G=太平洋汽车 | I=https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/34217 | J=蔚来 中控 地图 导航 屏幕 | K=5
+- A=11 | C=导航/地图 | D=导航 POI 详情：停车场/洗车店卡片与路线信息 | E=蔚来（竖屏） | F=直接对应 | G=电动邦 | I=http://i2.dd-img.com/upload/2020/1114/1605286754178.jpg | J=蔚来 中控 地图 导航 屏幕 | K=7
+- A=12 | C=导航/地图 | D=导航搜索页：输入法与候选地点列表 | E=蔚来（竖屏） | F=直接对应 | G=易车 | I=https://img1.bitautoimg.com/autoalbum/files/20230620/64/20230620435672 | J=蔚来 车机 导航 界面 | K=2
+- A=13 | C=导航/地图 | D=手机高德发送到车机：手机路线同步到中控 | E=蔚来（手机-车机互联） | F=直接对应 | G=蔚来官网 | I=https://www.nio.cn/cdn-static/luban/nextjs/images/niophone/homepage/in | J=蔚来 中控 地图 导航 屏幕 | K=3
+- A=14 | C=导航/地图 | D=导航 + 音乐 + 里程卡片：路线、路口放大与行程信息同屏 | E=蔚来（竖屏） | F=直接对应 | G=太平洋汽车 | I=https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c42/34217 | J=蔚来 换电 中控 屏幕 实拍 | K=4
+- A=15 | C=换电-流程 | D=换电流程页：车辆自检 → 换电开始 → 车辆重启 三步，附启动换电/取消订单；注明换电时车辆熄屏 | E=蔚来（竖屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2023/03/29/d8f7420230329160109 | J=蔚来 换电 车机 界面 | K=3
+- A=16 | C=换电-自检 | D=换电车辆自检页：方向盘/空挡/自检完成 + 换电站 3D 示意 + 退出换电与电话入口 | E=蔚来（竖屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2023/03/29/2495620230329160109 | J=蔚来 换电 车机 界面 | K=2
+- A=17 | C=换电-泊入 | D=正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m | E=蔚来（竖屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2021/04/29/e601020210429150742 | J=蔚来 换电 排队 叫号 屏幕 | K=1
+- A=18 | C=换电-申请 | D=App 换电申请页：换电车辆、标准续航级（70/75kWh）、换电价格（免费）、申请按钮 | E=蔚来 App | F=直接对应（手机端） | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2023/03/29/25e1920230329160106 | J=蔚来 换电 车机 界面 | K=1
+- A=19 | C=换电-网络 | D=NIO Power 换电站分布图：全国 2,156 座换电站、高速 671 座、充电桩 3,447 座 | E=蔚来（官网/车机图） | F=近似（站点分布图） | G=汽车生活 | I=https://www.meta-autolife.com/uploads/allimg/20250917/12-25091G4124631 | J=蔚来 换电 车机 界面 | K=1
+- A=20 | C=行程-仪表 | D=仪表行程页：车速 48km/h、当前/累计行程、剩余续航 15km 与温度 | E=蔚来（横屏仪表） | F=近似 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2022/11/03/83e3820221103174615 | J=蔚来 低电量 提醒 车机 | K=1
+- A=21 | C=座椅-调节 | D=座椅调节：3D 座椅 + 靠背/坐垫/腿托调节 | E=蔚来（竖屏） | F=直接对应 | G=太平洋汽车 | I=https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2206/15/c1/318922 | J=蔚来 座椅 按摩 中控 屏幕 | K=8
+- A=22 | C=座椅-功能 | D=座椅功能：按摩、加热、通风档位与 3D 座椅 | E=蔚来（竖屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2022/09/24/5425120220924124711 | J=蔚来 车机 座椅 调节 界面 | K=10
+- A=23 | C=座椅-通风 | D=座椅通风/布局设置：风向、档位与全车座椅 | E=蔚来（横屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2023/07/11/1992d20230711100752 | J=蔚来 座椅 通风 加热 界面 | K=10
+- A=24 | C=座椅-布局 | D=全车座椅布局调节：二排/三排座椅与靠背 | E=蔚来（横屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2025/08/20/695c620250820185605 | J=蔚来 座椅 按摩 调节 界面 | K=11
+- A=25 | C=座椅-后排 | D=后排座椅控制屏：靠背/腿托/加热 | E=蔚来（后排屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2024/12/24/202412242314374959. | J=蔚来 车机 座椅 调节 界面 | K=0
+- A=26 | C=座椅-快捷 | D=座椅快捷卡片：通风/按摩/加热一屏直达 | E=蔚来（横屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2022/09/06/b4a9e20220906160636 | J=蔚来 场景 模式 界面 | K=0
+- A=27 | C=空调-前排 | D=空调主界面：前排双区温度、风量、座椅与香氛 | E=蔚来（竖屏） | F=直接对应 | G=易车 | I=https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG24.jpeg | J=蔚来 车机 空调 界面 | K=0
+- A=28 | C=空调-前排 | D=空调主界面（竖屏）：温度环、风量与快捷模式 | E=蔚来（竖屏） | F=直接对应 | G=汽车之家 | I=http://www2.autoimg.cn/chejiahaodfs/g27/M08/01/ED/autohomecar__ChcCQF2 | J=蔚来 中控 空调 调节 屏幕 | K=1
+- A=29 | C=空调-后排 | D=后排空调触控屏：温度、风量、座椅加热/通风 | E=蔚来（后排屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2022/04/28/202204281623528063. | J=蔚来 车机 空调 界面 | K=3
+- A=30 | C=空调-后排 | D=后排屏：空调/座椅/冰箱等分区控制 | E=蔚来（后排屏） | F=直接对应 | G=易车 | I=https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG19.jpeg | J=蔚来 车机 空调 界面 | K=7
+- A=31 | C=小憩模式 | D=小憩模式（森林主题）：12:54、座椅放平、音乐与空调保持 | E=蔚来（竖屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2023/02/05/59bef20230205182752 | J=蔚来 小憩模式 中控 界面 | K=0
+- A=32 | C=小憩模式 | D=小憩模式（海岸主题）：一键躺平后的屏保与轻音乐 | E=蔚来（竖屏） | F=直接对应 | G=新出行 | I=http://s3.xchuxing.com/xchuxing/article/2023/02/05/96b5a20230205182903 | J=蔚来 小憩模式 中控 界面 | K=0
+- A=33 | C=小憩模式-确认 | D=小憩模式确认页：座椅/遮阳/空调就绪后开始休息 | E=蔚来（竖屏） | F=直接对应 | G=凤凰网汽车 | I=https://x0.ifengimg.com/res/2021/D3411B177D1566E8720BA4A48572AB2DD7869 | J=蔚来 小憩模式 屏保 | K=1
+- A=34 | C=小憩模式-设置 | D=小憩设置：氛围灯、主驾躺姿、闹钟与空调 | E=蔚来（横屏） | F=直接对应 | G=易车 | I=https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c36 | J=蔚来 小憩模式 屏保 | K=0
+- A=35 | C=露营模式 | D=露营模式主界面：帐篷动画、时间、灯光与放电状态 | E=蔚来（竖屏） | F=直接对应 | G=人人都是产品经理 | I=https://image.woshipm.com/wp-files/2023/11/vdgjZ4wqzgtS4zgvP26D.png | J=蔚来 露营模式 界面 屏幕 | K=0
+- A=36 | C=露营模式-设置 | D=露营模式设置：车灯、空调、屏幕亮度、声音与睡眠 | E=蔚来（竖屏） | F=直接对应 | G=人人都是产品经理 | I=https://image.woshipm.com/wp-files/2023/03/u2iYPyQln9DvOd72Cpek.png | J=蔚来 露营模式 界面 屏幕 | K=0
+- A=37 | C=露营模式-分屏 | D=露营模式分屏：帐篷卡片 + 音乐 + 地图 | E=蔚来（横屏） | F=直接对应 | G=人人都是产品经理 | I=https://image.woshipm.com/wp-files/2023/11/QcQjKyQv62AcZu1okVnU.png | J=蔚来 露营模式 界面 屏幕 | K=0
+- A=38 | C=离车不下电 | D=离车不下电/露营模式设置：车外露营、空调保持、电量阈值 | E=蔚来（竖屏） | F=直接对应 | G=人人都是产品经理 | I=https://image.woshipm.com/wp-files/2023/11/9GCj6dv7NlFvKEmzGMLR.png | J=蔚来 露营模式 车机 界面 | K=2
+- A=39 | C=宠物模式 | D=宠物模式：车内 26.5°、"主人马上回来 不用担心" | E=蔚来（竖屏） | F=直接对应 | G=汽车之家 | I=http://www2.autoimg.cn/chejiahaodfs/g27/M04/F5/AE/autohomecar__ChsEbGL | J=蔚来 宠物模式 车机 | K=1

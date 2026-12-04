@@ -117,7 +117,7 @@
                   "hot22"
                 ],
                 "prompt": "车辆与座舱界面：座舱温度、车辆状态，能开除霜 / 加热 / 座椅加热",
-                "script": "SCREEN 3d climate\nSPEED 0\nSTATUS 21:49\nCARD 座舱状态 主驾 22° · 副驾 24° · 风量 2 档\nCARD 车辆状态 车速 0 km/h · 电量 62% · 胎压正常\nCONTROL defrost toggle_defrost 除霜\nCONTROL heater toggle_heater 加热\nCONTROL seat-driver toggle_seat_heat 主驾座椅\nCONTROL volume cycle_volume 音量"
+                "script": "SCREEN 3d climate\nSPEED 0\nSTATUS 21:49\nCARD 座舱状态 主驾 24° · 副驾 22° · 风量 2 档\nCARD 车辆状态 车速 0 km/h · 电量 62% · 胎压正常\nCONTROL defrost toggle_defrost 除霜\nCONTROL heater toggle_heater 加热\nCONTROL seat-driver toggle_seat_heat 主驾座椅\nCONTROL volume cycle_volume 音量"
               },
               {
                 "key": "media",
@@ -875,6 +875,11 @@
             "count": "3 处",
             "nearest": "180 米",
             "lots": "中央商场 · 180 米|老码头地下库 · 420 米|外滩观景停车库 · 760 米"
+          },
+          "climate": {
+            "driver": "24°",
+            "passenger": "22°",
+            "fan": "2 档"
           },
           "cards": [
             {

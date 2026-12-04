@@ -28,7 +28,7 @@ class HmiViewerActivity : Activity() {
 
     companion object {
         private const val TAG = "A2uiHmi"
-        private const val DEFAULT_URL = "http://127.0.0.1:5173/?fit=1"
+        private const val DEFAULT_URL = "http://127.0.0.1:5173/?fit=1&live=1"
     }
 
     private lateinit var webView: WebView

@@ -1,0 +1,482 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-trip",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-trip",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "trip-1",
+      "trip-2",
+      "trip-3",
+      "trip-4",
+      "trip-5",
+      "trip-6",
+      "trip-7",
+      "trip-8",
+      "trip-9",
+      "trip-10",
+      "trip-11",
+      "trip-12",
+      "trip-13",
+      "trip-14",
+      "trip-15",
+      "trip-16",
+      "trip-17",
+      "trip-18",
+      "trip-19",
+      "trip-20",
+      "trip-21",
+      "trip-22",
+      "trip-23",
+      "trip-24",
+      "trip-25",
+      "trip-26",
+      "trip-27",
+      "trip-28",
+      "trip-29",
+      "trip-30",
+      "trip-31",
+      "trip-32"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "screen-base",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 1200,
+     "id": "trip-1"
+    },
+    {
+     "component": "HmiText",
+     "x": 72,
+     "y": 44,
+     "size": 46,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "行程与能耗",
+     "id": "trip-2"
+    },
+    {
+     "component": "HmiText",
+     "x": 72,
+     "y": 106,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次行程 · 能耗曲线 · 历史 · 驻车全屏",
+     "id": "trip-3"
+    },
+    {
+     "component": "HmiText",
+     "x": 1528,
+     "y": 50,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "right",
+     "font": "num",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01 21:30 · 驻车",
+     "width": 320,
+     "id": "trip-4"
+    },
+    {
+     "component": "HmiText",
+     "x": 80,
+     "y": 176,
+     "size": 28,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "本次行程能耗",
+     "id": "trip-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 560,
+     "y": 182,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "近 30 分钟",
+     "width": 280,
+     "id": "trip-6"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "chart-grid",
+     "variant": "3d",
+     "x": 80,
+     "y": 220,
+     "width": 760,
+     "height": 280,
+     "id": "trip-7"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "spark-area",
+     "variant": "3d",
+     "x": 80,
+     "y": 220,
+     "width": 760,
+     "height": 280,
+     "id": "trip-8"
+    },
+    {
+     "component": "HmiText",
+     "x": 80,
+     "y": 516,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "单位：kWh/100km · 折线为瞬时值",
+     "id": "trip-9"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "bar-pair",
+     "variant": "3d",
+     "x": 1240,
+     "y": 190,
+     "width": 240,
+     "height": 120,
+     "id": "trip-10"
+    },
+    {
+     "component": "HmiText",
+     "x": 1240,
+     "y": 320,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次 / 上次",
+     "id": "trip-11"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 880,
+     "y": 620,
+     "width": 900,
+     "height": 96,
+     "id": "trip-12"
+    },
+    {
+     "component": "HmiText",
+     "x": 920,
+     "y": 634,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01",
+     "id": "trip-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 1000,
+     "y": 634,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/last1"
+     },
+     "id": "trip-14"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 880,
+     "y": 730,
+     "width": 900,
+     "height": 96,
+     "id": "trip-15"
+    },
+    {
+     "component": "HmiText",
+     "x": 920,
+     "y": 744,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "11-30",
+     "id": "trip-16"
+    },
+    {
+     "component": "HmiText",
+     "x": 1000,
+     "y": 744,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/last2"
+     },
+     "id": "trip-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 880,
+     "y": 840,
+     "width": 900,
+     "height": 96,
+     "id": "trip-18"
+    },
+    {
+     "component": "HmiText",
+     "x": 920,
+     "y": 854,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "11-28",
+     "id": "trip-19"
+    },
+    {
+     "component": "HmiText",
+     "x": 1000,
+     "y": 854,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/last3"
+     },
+     "id": "trip-20"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 950,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "能耗数据来自车端统计；单次行程按上电到下电计算",
+     "id": "trip-21"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 880,
+     "y": 620,
+     "width": 900,
+     "height": 316,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "trip.history",
+       "context": {}
+      }
+     },
+     "label": "查看历史行程详情",
+     "id": "trip-22"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1240,
+     "y": 190,
+     "width": 240,
+     "height": 120,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "trip.compare",
+       "context": {}
+      }
+     },
+     "label": "切换对比口径",
+     "id": "trip-23"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 880,
+     "y": 190,
+     "width": 300,
+     "height": 120,
+     "id": "trip-24"
+    },
+    {
+     "component": "HmiText",
+     "x": 900,
+     "y": 206,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次里程",
+     "id": "trip-25"
+    },
+    {
+     "component": "HmiText",
+     "x": 900,
+     "y": 240,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/distance"
+     },
+     "id": "trip-26"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 880,
+     "y": 330,
+     "width": 300,
+     "height": 120,
+     "id": "trip-27"
+    },
+    {
+     "component": "HmiText",
+     "x": 900,
+     "y": 346,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "平均电耗",
+     "id": "trip-28"
+    },
+    {
+     "component": "HmiText",
+     "x": 900,
+     "y": 380,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/avg"
+     },
+     "id": "trip-29"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 880,
+     "y": 470,
+     "width": 300,
+     "height": 120,
+     "id": "trip-30"
+    },
+    {
+     "component": "HmiText",
+     "x": 900,
+     "y": 486,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "电费",
+     "id": "trip-31"
+    },
+    {
+     "component": "HmiText",
+     "x": 900,
+     "y": 520,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/cost"
+     },
+     "id": "trip-32"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-trip",
+   "value": {
+    "trip": {
+     "distance": "126.4 km",
+     "avg": "14.9 kWh/100km",
+     "cost": "¥ 22.6",
+     "last1": "通勤 · 42.6 km",
+     "last2": "往返机场 · 83.8 km",
+     "last3": "露营往返 · 已同步 App"
+    }
+   }
+  }
+ }
+]

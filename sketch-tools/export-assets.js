@@ -5,8 +5,8 @@ const { Sketch } = require('sketch-constructor');
 const svgLib = require('sketch-to-svg');
 const JSZip = require('jszip');
 
-const SKETCH_PATH = process.env.HMI_SKETCH_PATH || path.join(__dirname, '..', 'assets', 'HMI概念导航Demo.sketch');
-const OUT_ROOT = path.join(__dirname, '..', 'inventory', 'hmi-demo');
+const SKETCH_PATH = 'D:\\BaiduNetdiskDownload\\HMI概念导航Demo.sketch';
+const OUT_ROOT = 'D:\\Ai\\A2UI\\inventory\\hmi-demo';
 const TARGET_ARTBOARD_ID = 'jKaZ0qqvngU75dIdpKbu9';
 const SCALE = 2;
 

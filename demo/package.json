@@ -9,10 +9,13 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "selftest:hmi": "node server/selftest-hmi.ts",
-    "example:hmi": "node server/gen-example-hmi.ts"
+    "selftest:context": "node server/selftest-context.ts",
+    "selftest:local-engine": "node server/selftest-local-engine.ts",
+    "build:local": "vite build && node server/selftest-local-assets.ts",
+    "example:hmi": "node server/gen-example-hmi.ts",
+    "selftest:templates": "node server/selftest-fallback-templates.ts"
   },
   "dependencies": {
-    "@a2ui/markdown-it": "^0.2.2",
     "@a2ui/react": "0.15.0",
     "@a2ui/web_core": "0.15.0",
     "react": "^19.2.0",

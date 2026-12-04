@@ -1,0 +1,5153 @@
+{
+ "version": "screen-lib-v1",
+ "source": "D:\\Ai\\A2UI\\inventory\\taskcard-v3.0.json",
+ "canvas": [
+  1920,
+  1200
+ ],
+ "genres": {
+  "hero": "整屏大状态：一个主视觉 + 一个大数值/一句状态 + 少量操作（宠物/露营/充电中/低电/服务热线）",
+  "control": "控制面板：分区控件矩阵，每块一个标题 + 数值 + 步进/开关（座椅/空调/灯光）",
+  "picker": "选择器：一排可选值 + 选中态（氛围灯色轮/驾驶模式/音效模式）",
+  "map": "地图打底 + 浮动卡片（导航/智驾/换电网络/行程路线）",
+  "camera": "影像打底 + 角标与操作条（360/守卫实时/泊车影像）",
+  "list": "列表 + 右侧详情（站点/订单/记录/媒体内容）",
+  "timeline": "纵向时间轴或曲线图 + 数值头（守卫记录/能耗曲线/行程统计）",
+  "hud": "仪表式：中央大字数值 + 周边小指标（仪表/HUD/里程电量）",
+  "settings": "设置项列表：分组标题 + 开关/档位行（语音/智驾/泊车/灯光/充电设置）",
+  "chat": "对话流：气泡 + 指令候选（语音对话/连续对话/点餐）",
+  "grid": "卡片/图标网格（应用中心/场景快捷卡/首页卡片/搜索建议）",
+  "imm": "3D 车模：中央车身 + 热点区（车控/氛围灯预览/首页车模）",
+  "none": "非车机界面（手机 App / 纯物理操作），不需要车机 UI"
+ },
+ "stats": {
+  "screens": 76,
+  "excel_screens": 73,
+  "extensions": 3,
+  "cards": 249,
+  "implemented_screens": 40,
+  "implemented_cards": 149,
+  "genres": {
+   "none": 3,
+   "control": 8,
+   "settings": 4,
+   "picker": 5,
+   "imm": 3,
+   "hero": 18,
+   "map": 8,
+   "grid": 5,
+   "hud": 5,
+   "timeline": 3,
+   "camera": 6,
+   "chat": 3,
+   "list": 5
+  }
+ },
+ "screens": [
+  {
+   "key": "none-cabin",
+   "name": "无（物理空间/搬运项）",
+   "genre": "none",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 34,
+   "card_codes": [
+    null,
+    null,
+    "乘员与储物-001",
+    "乘员与储物-002",
+    "乘员与储物-003",
+    "乘员与储物-004",
+    "乘员与储物-005",
+    null,
+    "乘员与储物-001",
+    "乘员与储物-002",
+    "乘员与储物-003",
+    "乘员与储物-004",
+    "乘员与储物-005",
+    "乘员与储物-011",
+    "乘员与储物-012",
+    "乘员与储物-013",
+    "乘员与储物-014",
+    "乘员与储物-015",
+    null,
+    null,
+    null,
+    "乘员与储物-001",
+    "乘员与储物-002",
+    "乘员与储物-003",
+    "乘员与储物-004",
+    "乘员与储物-005",
+    "乘员与储物-011",
+    "乘员与储物-012",
+    "乘员与储物-013",
+    "乘员与储物-014",
+    "乘员与储物-015",
+    null,
+    null,
+    null
+   ],
+   "slots": [],
+   "references": [],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "座椅-调节",
+   "name": "座椅-调节",
+   "genre": "control",
+   "layout": "seat",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 8,
+   "card_codes": [
+    "出发准备-002",
+    "出发准备-006",
+    "出发准备-003",
+    "出发准备-007",
+    "出发准备-011",
+    "出发准备-004",
+    "出发准备-008",
+    "出发准备-012"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "21",
+     "screen": "座椅-调节",
+     "desc": "座椅调节：3D 座椅 + 靠背/坐垫/腿托调节",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2206/15/c1/318922501_1655260769147_1024.jpg",
+     "keyword": "蔚来 座椅 按摩 中控 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "24",
+     "screen": "座椅-布局",
+     "desc": "全车座椅布局调节：二排/三排座椅与靠背",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/08/20/695c620250820185605362.jpg",
+     "keyword": "蔚来 座椅 按摩 调节 界面",
+     "score": 0.67
+    },
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "座椅-布局-后排",
+   "name": "座椅-布局/后排",
+   "genre": "control",
+   "layout": "seat",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 11,
+   "card_codes": [
+    "出发准备-005",
+    "乘员与储物-006",
+    "乘员与储物-007",
+    "乘员与储物-006",
+    "乘员与储物-007",
+    "出发准备-002",
+    "出发准备-006",
+    "出发准备-003",
+    "出发准备-007",
+    "出发准备-011",
+    "乘员与储物-007"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "24",
+     "screen": "座椅-布局",
+     "desc": "全车座椅布局调节：二排/三排座椅与靠背",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/08/20/695c620250820185605362.jpg",
+     "keyword": "蔚来 座椅 按摩 调节 界面",
+     "score": 0.6
+    },
+    {
+     "id": "23",
+     "screen": "座椅-通风",
+     "desc": "座椅通风/布局设置：风向、档位与全车座椅",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/07/11/1992d20230711100752640.jpg",
+     "keyword": "蔚来 座椅 通风 加热 界面",
+     "score": 0.4
+    },
+    {
+     "id": "25",
+     "screen": "座椅-后排",
+     "desc": "后排座椅控制屏：靠背/腿托/加热",
+     "model": "蔚来（后排屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2024/12/24/202412242314374959.jpeg",
+     "keyword": "蔚来 车机 座椅 调节 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "座椅-按摩-功能",
+   "name": "座椅-按摩/功能",
+   "genre": "control",
+   "layout": "seat",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 10,
+   "card_codes": [
+    "出发准备-003",
+    "出发准备-007",
+    "出发准备-009",
+    "出发准备-011",
+    "出发准备-004",
+    "出发准备-008",
+    "出发准备-009",
+    "出发准备-012",
+    "出发准备-005",
+    "出发准备-009"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "22",
+     "screen": "座椅-功能",
+     "desc": "座椅功能：按摩、加热、通风档位与 3D 座椅",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/24/54251202209241247115308.jpg",
+     "keyword": "蔚来 车机 座椅 调节 界面",
+     "score": 0.6
+    },
+    {
+     "id": "26",
+     "screen": "座椅-快捷",
+     "desc": "座椅快捷卡片：通风/按摩/加热一屏直达",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/06/b4a9e202209061606361102.png",
+     "keyword": "蔚来 场景 模式 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "座椅-通风-加热",
+   "name": "座椅-通风/加热",
+   "genre": "control",
+   "layout": "seat",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 10,
+   "card_codes": [
+    "出发准备-004",
+    "出发准备-008",
+    "出发准备-010",
+    "出发准备-012",
+    "出发准备-005",
+    "出发准备-010",
+    "出发准备-002",
+    "出发准备-006",
+    "出发准备-010",
+    "乘员与储物-006"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "22",
+     "screen": "座椅-功能",
+     "desc": "座椅功能：按摩、加热、通风档位与 3D 座椅",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/24/54251202209241247115308.jpg",
+     "keyword": "蔚来 车机 座椅 调节 界面",
+     "score": 0.6
+    },
+    {
+     "id": "23",
+     "screen": "座椅-通风",
+     "desc": "座椅通风/布局设置：风向、档位与全车座椅",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/07/11/1992d20230711100752640.jpg",
+     "keyword": "蔚来 座椅 通风 加热 界面",
+     "score": 0.6
+    },
+    {
+     "id": "26",
+     "screen": "座椅-快捷",
+     "desc": "座椅快捷卡片：通风/按摩/加热一屏直达",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/06/b4a9e202209061606361102.png",
+     "keyword": "蔚来 场景 模式 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "空调-后排-座椅",
+   "name": "空调-后排/座椅",
+   "genre": "control",
+   "layout": "climate",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 7,
+   "card_codes": [
+    "乘员与储物-008",
+    "乘员与储物-009",
+    "乘员与储物-010",
+    "乘员与储物-008",
+    "乘员与储物-010",
+    "城市通勤-010",
+    "乘员与储物-009"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "29",
+     "screen": "空调-后排",
+     "desc": "后排空调触控屏：温度、风量、座椅加热/通风",
+     "model": "蔚来（后排屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/04/28/202204281623528063.jpg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.8
+    },
+    {
+     "id": "30",
+     "screen": "空调-后排",
+     "desc": "后排屏：空调/座椅/冰箱等分区控制",
+     "model": "蔚来（后排屏）",
+     "match": "直接对应",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG19.jpeg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.8
+    },
+    {
+     "id": "25",
+     "screen": "座椅-后排",
+     "desc": "后排座椅控制屏：靠背/腿托/加热",
+     "model": "蔚来（后排屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2024/12/24/202412242314374959.jpeg",
+     "keyword": "蔚来 车机 座椅 调节 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "空调-后排控制",
+   "name": "空调-后排控制",
+   "genre": "control",
+   "layout": "climate",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 3,
+   "card_codes": [
+    "乘员与储物-009",
+    "乘员与储物-008",
+    "乘员与储物-010"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "30",
+     "screen": "空调-后排",
+     "desc": "后排屏：空调/座椅/冰箱等分区控制",
+     "model": "蔚来（后排屏）",
+     "match": "直接对应",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG19.jpeg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.8
+    },
+    {
+     "id": "97",
+     "screen": "后排-控制",
+     "desc": "后排控制屏：座椅、空调、遮阳帘",
+     "model": "蔚来 ET7（后排屏）",
+     "match": "直接对应",
+     "url": "https://q2.itc.cn/q_70/images03/20240415/2308480ab3ac4fe9bb23a1b7a1af5233.jpeg",
+     "keyword": "蔚来 后排 屏幕 NIO",
+     "score": 0.8
+    },
+    {
+     "id": "29",
+     "screen": "空调-后排",
+     "desc": "后排空调触控屏：温度、风量、座椅加热/通风",
+     "model": "蔚来（后排屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/04/28/202204281623528063.jpg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "空调-出风",
+   "name": "空调-出风",
+   "genre": "control",
+   "layout": "climate",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "城市通勤-010"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "1",
+     "screen": "首页/桌面",
+     "desc": "ES8 中控首页：3D 车模 + 常用卡片 + 空调/音乐控制条",
+     "model": "蔚来 ES8（横屏 Banyan）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/9bc8c202509181737202323.jpg",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 0.33
+    },
+    {
+     "id": "7",
+     "screen": "应用中心",
+     "desc": "应用中心（汽车之家车家号实拍）：图标网格 + 底部空调条",
+     "model": "蔚来（竖屏）",
+     "match": "同代近似",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M05/FD/FE/autohomecar__ChsEnV27yEuAejYhAApDTtietPk25.jpeg",
+     "keyword": "汽车之家 蔚来 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "灯光-夜间大灯",
+   "name": "灯光-夜间大灯",
+   "genre": "control",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "城市通勤-007",
+    "城市通勤-007"
+   ],
+   "slots": [
+    "zones",
+    "value-tiles",
+    "steppers",
+    "presets"
+   ],
+   "references": [
+    {
+     "id": "77",
+     "screen": "灯光-夜间",
+     "desc": "夜间大灯照明效果（近光铺路与 ADB 遮蔽）",
+     "model": "蔚来（实车）",
+     "match": "近似",
+     "url": "https://img1.baa.bitautotech.com/dzusergroupfiles/2024/06/23/13e23d22455049cfba69f5c8c4c92e42.jpg",
+     "keyword": "蔚来 大灯 调节 车机",
+     "score": 1.0
+    },
+    {
+     "id": "75",
+     "screen": "灯光-设置",
+     "desc": "灯光设置：自动大灯、自适应远光、伴我回家",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/05/23/0723e202305231657085233.jpg",
+     "keyword": "蔚来 灯光 设置 界面 中控",
+     "score": 0.4
+    },
+    {
+     "id": "76",
+     "screen": "灯光-列表",
+     "desc": "灯光设置列表：迎宾/氛围/大灯高度",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/03/08/2bc76202203081418155663.jpg",
+     "keyword": "蔚来 灯光 设置 界面 中控",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "灯光",
+    "subtitle": "夜间大灯 · 随动",
+    "zone": "近光 / 自动",
+    "hero_icon": "☀",
+    "hero_caption": "夜间大灯示意",
+    "tiles": [
+     [
+      "大灯",
+      "自动",
+      ""
+     ],
+     [
+      "远光",
+      "关闭",
+      ""
+     ],
+     [
+      "高度",
+      "2",
+      "档"
+     ],
+     [
+      "随动转向",
+      "开启",
+      ""
+     ],
+     [
+      "雾灯",
+      "关闭",
+      ""
+     ],
+     [
+      "日行灯",
+      "开启",
+      ""
+     ]
+    ],
+    "actions": [
+     [
+      "自动大灯",
+      "auto_light"
+     ],
+     [
+      "灯光设置",
+      "light_set"
+     ],
+     [
+      "车外预览",
+      "preview_light"
+     ],
+     [
+      "节能",
+      "eco_light"
+     ]
+    ]
+   },
+   "bind": {
+    "tiles/2/1": "veh/light/level"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "灯光-列表",
+   "name": "灯光-列表",
+   "genre": "settings",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "城市通勤-008",
+    "城市通勤-008"
+   ],
+   "slots": [
+    "groups",
+    "rows",
+    "toggles"
+   ],
+   "references": [
+    {
+     "id": "76",
+     "screen": "灯光-列表",
+     "desc": "灯光设置列表：迎宾/氛围/大灯高度",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/03/08/2bc76202203081418155663.jpg",
+     "keyword": "蔚来 灯光 设置 界面 中控",
+     "score": 1.0
+    },
+    {
+     "id": "8",
+     "screen": "驾驶模式-列表",
+     "desc": "驾驶模式（汽车之家车家号实拍）：舒适/运动/雪地切换页",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/youchuang/g1/M05/12/BA/autohomecar__ChsEmVzkqJaAYv8oAAEkFOviGD4643.jpg",
+     "keyword": "汽车之家 蔚来 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "12",
+     "screen": "导航/地图",
+     "desc": "导航搜索页：输入法与候选地点列表",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img1.bitautoimg.com/autoalbum/files/20230620/64/202306204356724790506402271_3000x2000_w1.jpg",
+     "keyword": "蔚来 车机 导航 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "灯光设置",
+    "subtitle": "车外 / 车内 灯光",
+    "groups": [
+     "车外",
+     "车内"
+    ],
+    "rows": [
+     [
+      "自动大灯",
+      "开启",
+      true
+     ],
+     [
+      "迎宾灯",
+      "开启",
+      true
+     ],
+     [
+      "大灯高度",
+      "2 档",
+      false
+     ],
+     [
+      "氛围灯随动",
+      "开启",
+      true
+     ],
+     [
+      "阅读灯",
+      "自动",
+      false
+     ],
+     [
+      "下车延时",
+      "30 秒",
+      true
+     ]
+    ]
+   },
+   "bind": {
+    "rows/2/1": "veh/light/level",
+    "rows/5/1": "veh/light/auto_delay"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "氛围灯-色轮",
+   "name": "氛围灯-色轮",
+   "genre": "picker",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 3,
+   "card_codes": [
+    "座舱交互-028",
+    "座舱交互-029",
+    "座舱交互-028"
+   ],
+   "slots": [
+    "options",
+    "selected",
+    "preview"
+   ],
+   "references": [
+    {
+     "id": "43",
+     "screen": "氛围灯-调节",
+     "desc": "氛围灯调节：色轮、亮度、呼吸/随音乐律动",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/06/90289202209061606352631.png",
+     "keyword": "蔚来 氛围灯 调节 界面 屏幕",
+     "score": 0.75
+    },
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.5
+    },
+    {
+     "id": "34",
+     "screen": "小憩模式-设置",
+     "desc": "小憩设置：氛围灯、主驾躺姿、闹钟与空调",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c364da.png",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.5
+    }
+   ],
+   "data": {
+    "title": "氛围灯",
+    "subtitle": "色轮取色 · 实时预览",
+    "preview_fill": "rgba(150,110,255,0.45)",
+    "preview_caption": "当前：暮光紫 #8A5CFF",
+    "options": [
+     [
+      "暮光紫",
+      true
+     ],
+     [
+      "破晓橙",
+      false
+     ],
+     [
+      "深海蓝",
+      false
+     ],
+     [
+      "苔原绿",
+      false
+     ],
+     [
+      "雪松白",
+      false
+     ],
+     [
+      "自定义",
+      false
+     ]
+    ],
+    "actions": [
+     [
+      "应用灯色",
+      "apply_color"
+     ]
+    ]
+   },
+   "bind": {
+    "preview_caption": "veh/ambient/preview_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "氛围灯-纯色",
+   "name": "氛围灯-纯色",
+   "genre": "picker",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "座舱交互-028",
+    "座舱交互-029"
+   ],
+   "slots": [
+    "options",
+    "selected",
+    "preview"
+   ],
+   "references": [
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.5
+    },
+    {
+     "id": "34",
+     "screen": "小憩模式-设置",
+     "desc": "小憩设置：氛围灯、主驾躺姿、闹钟与空调",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c364da.png",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.5
+    },
+    {
+     "id": "43",
+     "screen": "氛围灯-调节",
+     "desc": "氛围灯调节：色轮、亮度、呼吸/随音乐律动",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/06/90289202209061606352631.png",
+     "keyword": "蔚来 氛围灯 调节 界面 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {
+    "title": "氛围灯纯色",
+    "subtitle": "单一颜色 · 全车同步",
+    "preview_fill": "rgba(255,170,90,0.40)",
+    "preview_caption": "当前：暖橙 #FF9A3C",
+    "options": [
+     [
+      "暖橙",
+      true
+     ],
+     [
+      "冰蓝",
+      false
+     ],
+     [
+      "玫红",
+      false
+     ],
+     [
+      "青绿",
+      false
+     ],
+     [
+      "琥珀",
+      false
+     ],
+     [
+      "关闭",
+      false
+     ]
+    ],
+    "actions": [
+     [
+      "应用",
+      "apply_color"
+     ]
+    ]
+   },
+   "bind": {
+    "preview_caption": "veh/ambient/preview_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "氛围灯-车模预览",
+   "name": "氛围灯-车模预览",
+   "genre": "imm",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 3,
+   "card_codes": [
+    "座舱交互-029",
+    "座舱交互-030",
+    "座舱交互-030"
+   ],
+   "slots": [
+    "car-model",
+    "hotspots",
+    "summary"
+   ],
+   "references": [
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.5
+    },
+    {
+     "id": "34",
+     "screen": "小憩模式-设置",
+     "desc": "小憩设置：氛围灯、主驾躺姿、闹钟与空调",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c364da.png",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.33
+    },
+    {
+     "id": "43",
+     "screen": "氛围灯-调节",
+     "desc": "氛围灯调节：色轮、亮度、呼吸/随音乐律动",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/06/90289202209061606352631.png",
+     "keyword": "蔚来 氛围灯 调节 界面 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "氛围灯-夜间",
+   "name": "氛围灯-夜间",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-030"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "45",
+     "screen": "氛围灯-夜间",
+     "desc": "夜间氛围：灯带 + 屏幕亮度与座舱暗环境",
+     "model": "蔚来（实车）",
+     "match": "近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/24/202209241154299210.jpg",
+     "keyword": "蔚来 氛围灯 界面 中控",
+     "score": 1.0
+    },
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.5
+    },
+    {
+     "id": "34",
+     "screen": "小憩模式-设置",
+     "desc": "小憩设置：氛围灯、主驾躺姿、闹钟与空调",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c364da.png",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.5
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "驾驶模式-列表",
+   "name": "驾驶模式-列表",
+   "genre": "picker",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 4,
+   "card_codes": [
+    "城市通勤-002",
+    "城市通勤-003",
+    "城市通勤-005",
+    "城市通勤-006"
+   ],
+   "slots": [
+    "options",
+    "selected",
+    "preview"
+   ],
+   "references": [
+    {
+     "id": "8",
+     "screen": "驾驶模式-列表",
+     "desc": "驾驶模式（汽车之家车家号实拍）：舒适/运动/雪地切换页",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/youchuang/g1/M05/12/BA/autohomecar__ChsEmVzkqJaAYv8oAAEkFOviGD4643.jpg",
+     "keyword": "汽车之家 蔚来 车机 界面",
+     "score": 1.0
+    },
+    {
+     "id": "80",
+     "screen": "驾驶模式-列表",
+     "desc": "驾驶模式列表：舒适/运动/雪地/自定义",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/20/165001jq33sav8bz66tak7.jpg",
+     "keyword": "蔚来 驾驶模式 界面",
+     "score": 1.0
+    },
+    {
+     "id": "79",
+     "screen": "驾驶模式-调节",
+     "desc": "驾驶模式：加速、悬架、转向、能量回收分项调节",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201905/21/201519je9k6vrh7r49k7zp.jpg",
+     "keyword": "蔚来 驾驶模式 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {
+    "title": "驾驶模式",
+    "subtitle": "舒适 / 运动 / 雪地 · 按路况切换",
+    "preview_caption": "当前：舒适",
+    "options": [
+     [
+      "舒适",
+      true
+     ],
+     [
+      "运动",
+      false
+     ],
+     [
+      "雪地",
+      false
+     ],
+     [
+      "节能",
+      false
+     ],
+     [
+      "越野",
+      false
+     ],
+     [
+      "自定义",
+      false
+     ]
+    ],
+    "actions": [
+     [
+      "应用",
+      "apply_mode"
+     ]
+    ]
+   },
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "驾驶模式-调节",
+   "name": "驾驶模式-调节",
+   "genre": "picker",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "城市通勤-001",
+    "城市通勤-002"
+   ],
+   "slots": [
+    "options",
+    "selected",
+    "preview"
+   ],
+   "references": [
+    {
+     "id": "79",
+     "screen": "驾驶模式-调节",
+     "desc": "驾驶模式：加速、悬架、转向、能量回收分项调节",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201905/21/201519je9k6vrh7r49k7zp.jpg",
+     "keyword": "蔚来 驾驶模式 界面",
+     "score": 1.0
+    },
+    {
+     "id": "8",
+     "screen": "驾驶模式-列表",
+     "desc": "驾驶模式（汽车之家车家号实拍）：舒适/运动/雪地切换页",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/youchuang/g1/M05/12/BA/autohomecar__ChsEmVzkqJaAYv8oAAEkFOviGD4643.jpg",
+     "keyword": "汽车之家 蔚来 车机 界面",
+     "score": 0.6
+    },
+    {
+     "id": "80",
+     "screen": "驾驶模式-列表",
+     "desc": "驾驶模式列表：舒适/运动/雪地/自定义",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/20/165001jq33sav8bz66tak7.jpg",
+     "keyword": "蔚来 驾驶模式 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {
+    "title": "驾驶模式调节",
+    "subtitle": "转向 · 悬架 · 动能回收",
+    "preview_caption": "运动 · 已调整 3 项",
+    "options": [
+     [
+      "转向 舒适",
+      false
+     ],
+     [
+      "转向 运动",
+      true
+     ],
+     [
+      "悬架 软",
+      false
+     ],
+     [
+      "悬架 硬",
+      true
+     ],
+     [
+      "回收 标准",
+      false
+     ],
+     [
+      "回收 强",
+      true
+     ]
+    ],
+    "actions": [
+     [
+      "保存为自定义",
+      "save_mode"
+     ]
+    ]
+   },
+   "bind": {
+    "preview_caption": "veh/drive/preview_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "音响-音效模式",
+   "name": "音响-音效模式",
+   "genre": "picker",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "座舱交互-031",
+    "座舱交互-031"
+   ],
+   "slots": [
+    "options",
+    "selected",
+    "preview"
+   ],
+   "references": [
+    {
+     "id": "47",
+     "screen": "音响-音场",
+     "desc": "音场模式：全车/主驾/后排/自定义听音位",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/202006/14/110735ppqdtbofh4p204dd.jpg",
+     "keyword": "蔚来 音响 均衡器 界面",
+     "score": 0.6
+    },
+    {
+     "id": "48",
+     "screen": "音响-设置",
+     "desc": "音效设置：均衡器、声场与座椅 3D 示意",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/11/10/40fac202311101916248994.jpg",
+     "keyword": "蔚来 沉浸声 音响 界面",
+     "score": 0.4
+    },
+    {
+     "id": "49",
+     "screen": "音响-沉浸声",
+     "desc": "NIO 沉浸声：听音模式与空间音频开关",
+     "model": "蔚来（手机/车机）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2026/04/08/2a8c1202604081020479192.jpg",
+     "keyword": "蔚来 音响 均衡器 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "音效模式",
+    "subtitle": "声场与听感预设",
+    "preview_fill": "rgba(90,150,255,0.35)",
+    "preview_caption": "当前：环绕声",
+    "options": [
+     [
+      "环绕声",
+      true
+     ],
+     [
+      "音乐厅",
+      false
+     ],
+     [
+      "沉浸声",
+      false
+     ],
+     [
+      "主驾优先",
+      false
+     ],
+     [
+      "全景声",
+      false
+     ],
+     [
+      "原声",
+      false
+     ]
+    ],
+    "actions": [
+     [
+      "应用",
+      "apply_sound"
+     ]
+    ]
+   },
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "导航-主界面",
+   "name": "导航-主界面",
+   "genre": "map",
+   "layout": "navigation",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 5,
+   "card_codes": [
+    "座舱交互-015",
+    "座舱交互-018",
+    "座舱交互-016",
+    "座舱交互-015",
+    "座舱交互-020"
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "27",
+     "screen": "空调-前排",
+     "desc": "空调主界面：前排双区温度、风量、座椅与香氛",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG24.jpeg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.5
+    },
+    {
+     "id": "28",
+     "screen": "空调-前排",
+     "desc": "空调主界面（竖屏）：温度环、风量与快捷模式",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M08/01/ED/autohomecar__ChcCQF27yEeAMVbzAAQ4CJ7eQJY12.jpeg",
+     "keyword": "蔚来 中控 空调 调节 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "导航-poi-卡片",
+   "name": "导航-POI/卡片",
+   "genre": "map",
+   "layout": "navigation",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 7,
+   "card_codes": [
+    "座舱交互-016",
+    "座舱交互-020",
+    "座舱交互-022",
+    "座舱交互-017",
+    "座舱交互-022",
+    "座舱交互-016",
+    "座舱交互-022"
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "11",
+     "screen": "导航/地图",
+     "desc": "导航 POI 详情：停车场/洗车店卡片与路线信息",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://i2.dd-img.com/upload/2020/1114/1605286754178.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.83
+    },
+    {
+     "id": "3",
+     "screen": "首页/桌面",
+     "desc": "新横屏首页：时间天气 + 卡片 + 音乐/导航分栏",
+     "model": "蔚来 新横屏（ES8/ET9 同源）",
+     "match": "同代近似",
+     "url": "https://car2.autoimg.cn/cardfs/product/g32/M07/43/24/autohomecar__Chtk2WdlNdaATUi2AB4QZlG_vzE215.jpg",
+     "keyword": "蔚来 ET9 中控 屏幕",
+     "score": 0.33
+    },
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "导航-同屏卡片",
+   "name": "导航-同屏卡片",
+   "genre": "map",
+   "layout": "navigation",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 4,
+   "card_codes": [
+    "座舱交互-019",
+    "座舱交互-015",
+    "座舱交互-020",
+    "座舱交互-019"
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "14",
+     "screen": "导航/地图",
+     "desc": "导航 + 音乐 + 里程卡片：路线、路口放大与行程信息同屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c42/342179882_1668767195082_1024.jpg",
+     "keyword": "蔚来 换电 中控 屏幕 实拍",
+     "score": 0.6
+    },
+    {
+     "id": "3",
+     "screen": "首页/桌面",
+     "desc": "新横屏首页：时间天气 + 卡片 + 音乐/导航分栏",
+     "model": "蔚来 新横屏（ES8/ET9 同源）",
+     "match": "同代近似",
+     "url": "https://car2.autoimg.cn/cardfs/product/g32/M07/43/24/autohomecar__Chtk2WdlNdaATUi2AB4QZlG_vzE215.jpg",
+     "keyword": "蔚来 ET9 中控 屏幕",
+     "score": 0.4
+    },
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "导航-手机接力",
+   "name": "导航-手机接力",
+   "genre": "map",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 3,
+   "card_codes": [
+    "座舱交互-017",
+    "座舱交互-019",
+    "座舱交互-018"
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "13",
+     "screen": "导航/地图",
+     "desc": "手机高德发送到车机：手机路线同步到中控",
+     "model": "蔚来（手机-车机互联）",
+     "match": "直接对应",
+     "url": "https://www.nio.cn/cdn-static/luban/nextjs/images/niophone/homepage/interaction/interaction-item-1-desktop.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.4
+    },
+    {
+     "id": "99",
+     "screen": "互联-手机车机",
+     "desc": "手机与车机互联：投屏/导航/音乐流转",
+     "model": "蔚来（手机-车机）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/video/2023/09/21/b346e202309211445206076.jpg",
+     "keyword": "蔚来 手机 互联 车机 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "手机路线已发送",
+    "subtitle": "高德路线同步到车机",
+    "card_title": "已接收路线",
+    "card_value": "36 分钟",
+    "card_sub": "到人民广场 · 全程 12.4 km",
+    "stats": [
+     [
+      "距离",
+      "12.4 km"
+     ],
+     [
+      "时间",
+      "36 分钟"
+     ],
+     [
+      "路况",
+      "畅通"
+     ]
+    ],
+    "actions": [
+     [
+      "开始导航",
+      "start_nav"
+     ],
+     [
+      "换一条",
+      "reroute"
+     ]
+    ]
+   },
+   "bind": {
+    "card_value": "nav/route/duration",
+    "card_sub": "nav/route/summary",
+    "stats/0/1": "nav/route/distance",
+    "stats/1/1": "nav/route/duration"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "导航-语音搜索",
+   "name": "导航-语音搜索",
+   "genre": "grid",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 2,
+   "card_codes": [
+    "座舱交互-018",
+    "座舱交互-017"
+   ],
+   "slots": [
+    "tiles",
+    "section-title"
+   ],
+   "references": [
+    {
+     "id": "12",
+     "screen": "导航/地图",
+     "desc": "导航搜索页：输入法与候选地点列表",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img1.bitautoimg.com/autoalbum/files/20230620/64/202306204356724790506402271_3000x2000_w1.jpg",
+     "keyword": "蔚来 车机 导航 界面",
+     "score": 0.4
+    },
+    {
+     "id": "53",
+     "screen": "语音-对话",
+     "desc": "语音对话：导航中气泡提问、路况播报与执行",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g31/M03/3F/E1/750x0_autohomecar__ChxoHWYZA52AO80WAAVyb7xFcxw999.png",
+     "keyword": "蔚来 NOMI 语音 对话 屏幕 显示",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "语音搜索",
+    "subtitle": "说地名 · 出候选",
+    "list_title": "猜你想去",
+    "rows": [
+     [
+      "人民广场",
+      "最近 · 12.4 km"
+     ],
+     [
+      "人民公园",
+      "11.8 km"
+     ],
+     [
+      "人民路地铁站",
+      "6.2 km"
+     ],
+     [
+      "人民广场地下车库",
+      "12.4 km"
+     ],
+     [
+      "人民广场步行街",
+      "12.6 km"
+     ]
+    ]
+   },
+   "bind": {
+    "rows/0/1": "svc/poi/0/summary",
+    "rows/1/1": "svc/poi/1/summary",
+    "rows/2/1": "svc/poi/2/summary",
+    "rows/3/1": "svc/poi/3/summary",
+    "rows/4/1": "svc/poi/4/summary"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "智驾-nop-状态",
+   "name": "智驾-NOP 状态",
+   "genre": "hud",
+   "layout": "adas",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 6,
+   "card_codes": [
+    "智能驾驶-001",
+    "智能驾驶-002",
+    "智能驾驶-003",
+    "智能驾驶-002",
+    "智能驾驶-001",
+    "智能驾驶-005"
+   ],
+   "slots": [
+    "center-value",
+    "side-metrics",
+    "unit"
+   ],
+   "references": [
+    {
+     "id": "63",
+     "screen": "智驾-NOP+",
+     "desc": "NOP+ 2.0 界面：领航辅助状态、车道与接管提示",
+     "model": "蔚来（车机）",
+     "match": "直接对应",
+     "url": "https://s3.xchuxing.com/xchuxing/article/2020/10/15/5fdc9202010152328028198.jpg",
+     "keyword": "蔚来 行车记录仪 界面 屏幕",
+     "score": 0.83
+    },
+    {
+     "id": "64",
+     "screen": "智驾-设置",
+     "desc": "ADAS 设置：NOP+ 功能、订阅与安全辅助开关",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g34/M01/C0/32/autohomecar__ChxpV2ipZBSAbFMGAADEyx3PWLk729.jpg",
+     "keyword": "蔚来 NOP+ 高速领航 界面 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "90",
+     "screen": "App-状态",
+     "desc": "NIO App 车辆状态：215km、车门/车窗/空调状态",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/01/25/c9770202101251022599540.png",
+     "keyword": "蔚来 自动泊车 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "智驾-变道-数据",
+   "name": "智驾-变道/数据",
+   "genre": "map",
+   "layout": "adas",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 5,
+   "card_codes": [
+    "智能驾驶-004",
+    "智能驾驶-006",
+    "智能驾驶-003",
+    "智能驾驶-002",
+    "智能驾驶-006"
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "智驾-设置",
+   "name": "智驾-设置",
+   "genre": "settings",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 4,
+   "card_codes": [
+    "智能驾驶-005",
+    "智能驾驶-001",
+    "智能驾驶-005",
+    "智能驾驶-004"
+   ],
+   "slots": [
+    "groups",
+    "rows",
+    "toggles"
+   ],
+   "references": [
+    {
+     "id": "64",
+     "screen": "智驾-设置",
+     "desc": "ADAS 设置：NOP+ 功能、订阅与安全辅助开关",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g34/M01/C0/32/autohomecar__ChxpV2ipZBSAbFMGAADEyx3PWLk729.jpg",
+     "keyword": "蔚来 NOP+ 高速领航 界面 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "23",
+     "screen": "座椅-通风",
+     "desc": "座椅通风/布局设置：风向、档位与全车座椅",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/07/11/1992d20230711100752640.jpg",
+     "keyword": "蔚来 座椅 通风 加热 界面",
+     "score": 0.33
+    },
+    {
+     "id": "34",
+     "screen": "小憩模式-设置",
+     "desc": "小憩设置：氛围灯、主驾躺姿、闹钟与空调",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c364da.png",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "智驾设置",
+    "subtitle": "NOP · 变道 · 灵敏度",
+    "groups": [
+     "辅助驾驶",
+     "安全"
+    ],
+    "rows": [
+     [
+      "变道确认",
+      "需确认",
+      true
+     ],
+     [
+      "变道灵敏度",
+      "标准",
+      true
+     ],
+     [
+      "跟车距离",
+      "2 档",
+      false
+     ],
+     [
+      "限速偏移",
+      "+5 km/h",
+      true
+     ],
+     [
+      "车道保持",
+      "居中",
+      true
+     ],
+     [
+      "紧急避让",
+      "开启",
+      true
+     ]
+    ]
+   },
+   "bind": {
+    "rows/2/1": "veh/adas/sensitivity",
+    "rows/3/1": "veh/adas/speed_offset"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "仪表-主界面",
+   "name": "仪表-主界面",
+   "genre": "hud",
+   "layout": "cluster",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 2,
+   "card_codes": [
+    "出发准备-013",
+    "出发准备-013"
+   ],
+   "slots": [
+    "center-value",
+    "side-metrics",
+    "unit"
+   ],
+   "references": [
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "27",
+     "screen": "空调-前排",
+     "desc": "空调主界面：前排双区温度、风量、座椅与香氛",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG24.jpeg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.5
+    },
+    {
+     "id": "28",
+     "screen": "空调-前排",
+     "desc": "空调主界面（竖屏）：温度环、风量与快捷模式",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M08/01/ED/autohomecar__ChcCQF27yEeAMVbzAAQ4CJ7eQJY12.jpeg",
+     "keyword": "蔚来 中控 空调 调节 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "仪表-nop",
+   "name": "仪表-NOP",
+   "genre": "hud",
+   "layout": "cluster",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 4,
+   "card_codes": [
+    "智能驾驶-007",
+    "智能驾驶-004",
+    "智能驾驶-003",
+    "智能驾驶-007"
+   ],
+   "slots": [
+    "center-value",
+    "side-metrics",
+    "unit"
+   ],
+   "references": [
+    {
+     "id": "63",
+     "screen": "智驾-NOP+",
+     "desc": "NOP+ 2.0 界面：领航辅助状态、车道与接管提示",
+     "model": "蔚来（车机）",
+     "match": "直接对应",
+     "url": "https://s3.xchuxing.com/xchuxing/article/2020/10/15/5fdc9202010152328028198.jpg",
+     "keyword": "蔚来 行车记录仪 界面 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "64",
+     "screen": "智驾-设置",
+     "desc": "ADAS 设置：NOP+ 功能、订阅与安全辅助开关",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g34/M01/C0/32/autohomecar__ChxpV2ipZBSAbFMGAADEyx3PWLk729.jpg",
+     "keyword": "蔚来 NOP+ 高速领航 界面 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "19",
+     "screen": "换电-网络",
+     "desc": "NIO Power 换电站分布图：全国 2,156 座换电站、高速 671 座、充电桩 3,447 座",
+     "model": "蔚来（官网/车机图）",
+     "match": "近似（站点分布图）",
+     "url": "https://www.meta-autolife.com/uploads/allimg/20250917/12-25091G41246312.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.25
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "仪表-行程",
+   "name": "仪表-行程",
+   "genre": "hud",
+   "layout": "cluster",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "出发准备-013"
+   ],
+   "slots": [
+    "center-value",
+    "side-metrics",
+    "unit"
+   ],
+   "references": [
+    {
+     "id": "20",
+     "screen": "行程-仪表",
+     "desc": "仪表行程页：车速 48km/h、当前/累计行程、剩余续航 15km 与温度",
+     "model": "蔚来（横屏仪表）",
+     "match": "近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/11/03/83e38202211031746159447.jpg",
+     "keyword": "蔚来 低电量 提醒 车机",
+     "score": 1.0
+    },
+    {
+     "id": "14",
+     "screen": "导航/地图",
+     "desc": "导航 + 音乐 + 里程卡片：路线、路口放大与行程信息同屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c42/342179882_1668767195082_1024.jpg",
+     "keyword": "蔚来 换电 中控 屏幕 实拍",
+     "score": 0.33
+    },
+    {
+     "id": "44",
+     "screen": "氛围灯-实车",
+     "desc": "车内实拍：中控调色 + 门板/仪表台灯带联动",
+     "model": "蔚来（实车）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/10/31/32615202210312107316086.jpg",
+     "keyword": "蔚来 氛围灯 调节 界面 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "仪表行程",
+    "subtitle": "当前 / 累计",
+    "hero_value": "48",
+    "hero_caption": "km/h · 本段 12.4 km",
+    "stats": [
+     [
+      "本段",
+      "12.4 km"
+     ],
+     [
+      "累计",
+      "268 km"
+     ],
+     [
+      "续航",
+      "420 km"
+     ],
+     [
+      "温度",
+      "18°"
+     ]
+    ],
+    "card_title": "平均能耗",
+    "card_value": "15.9 kWh"
+   },
+   "bind": {
+    "hero_value": "veh/speed",
+    "hero_caption": "veh/trip/segment_text",
+    "stats/0/1": "veh/trip/segment",
+    "stats/1/1": "veh/trip/total",
+    "stats/2/1": "veh/battery/range",
+    "card_value": "veh/trip/consumption",
+    "stats/3/1": "veh/weather/temp"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "途中里程-电量",
+   "name": "途中里程/电量",
+   "genre": "hud",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-004"
+   ],
+   "slots": [
+    "center-value",
+    "side-metrics",
+    "unit"
+   ],
+   "references": [],
+   "data": {
+    "title": "途中电量",
+    "subtitle": "距离下一站 42 km",
+    "hero_value": "64%",
+    "hero_caption": "预计到达剩余 31%",
+    "stats": [
+     [
+      "剩余续航",
+      "310 km"
+     ],
+     [
+      "下一站",
+      "42 km"
+     ],
+     [
+      "预计到达",
+      "31%"
+     ],
+     [
+      "空调",
+      "24°"
+     ]
+    ],
+    "card_title": "平均能耗",
+    "card_value": "15.9 kWh"
+   },
+   "bind": {
+    "hero_value": "veh/battery/soc",
+    "hero_caption": "veh/trip/arrive_text",
+    "stats/0/1": "veh/battery/range",
+    "stats/1/1": "veh/trip/next",
+    "stats/2/1": "veh/trip/arrive",
+    "card_value": "veh/trip/consumption",
+    "subtitle": "veh/trip/next_text",
+    "stats/3/1": "veh/climate/target"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "行程-能耗曲线",
+   "name": "行程-能耗曲线",
+   "genre": "timeline",
+   "layout": "trip",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 5,
+   "card_codes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slots": [
+    "axis",
+    "points",
+    "summary"
+   ],
+   "references": [
+    {
+     "id": "85",
+     "screen": "行程-能耗曲线",
+     "desc": "实时能耗曲线：本次行程的平均/瞬时电耗",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/06/25/4f1e4202306251546223345.jpg",
+     "keyword": "蔚来 行程 能耗 界面",
+     "score": 1.0
+    },
+    {
+     "id": "86",
+     "screen": "行程-能耗统计",
+     "desc": "能耗统计：本次 260km、平均电耗与排行",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/04/05/9da5b202204050918523962.jpg",
+     "keyword": "蔚来 行程 能耗 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "行程-路线-补能",
+   "name": "行程-路线/补能",
+   "genre": "map",
+   "layout": "trip",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 5,
+   "card_codes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "87",
+     "screen": "行程-加电路线",
+     "desc": "加电路线优化提示：沿途补能建议（换电/充电）",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/01/15/73718202201151723239496.jpg",
+     "keyword": "蔚来 能耗 分析 屏幕",
+     "score": 0.6
+    },
+    {
+     "id": "14",
+     "screen": "导航/地图",
+     "desc": "导航 + 音乐 + 里程卡片：路线、路口放大与行程信息同屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c42/342179882_1668767195082_1024.jpg",
+     "keyword": "蔚来 换电 中控 屏幕 实拍",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "行程-统计",
+   "name": "行程-统计",
+   "genre": "timeline",
+   "layout": "trip",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    null
+   ],
+   "slots": [
+    "axis",
+    "points",
+    "summary"
+   ],
+   "references": [
+    {
+     "id": "86",
+     "screen": "行程-能耗统计",
+     "desc": "能耗统计：本次 260km、平均电耗与排行",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/04/05/9da5b202204050918523962.jpg",
+     "keyword": "蔚来 行程 能耗 界面",
+     "score": 0.67
+    },
+    {
+     "id": "14",
+     "screen": "导航/地图",
+     "desc": "导航 + 音乐 + 里程卡片：路线、路口放大与行程信息同屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c42/342179882_1668767195082_1024.jpg",
+     "keyword": "蔚来 换电 中控 屏幕 实拍",
+     "score": 0.33
+    },
+    {
+     "id": "20",
+     "screen": "行程-仪表",
+     "desc": "仪表行程页：车速 48km/h、当前/累计行程、剩余续航 15km 与温度",
+     "model": "蔚来（横屏仪表）",
+     "match": "近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/11/03/83e38202211031746159447.jpg",
+     "keyword": "蔚来 低电量 提醒 车机",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "泊车-360-影像",
+   "name": "泊车-360 影像",
+   "genre": "camera",
+   "layout": "parking",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 4,
+   "card_codes": [
+    "城市通勤-009",
+    null,
+    "驻车守护-004",
+    "城市通勤-009"
+   ],
+   "slots": [
+    "camera",
+    "corner-overlay",
+    "action-bar"
+   ],
+   "references": [
+    {
+     "id": "82",
+     "screen": "泊车-360",
+     "desc": "360 全景影像：四路拼接与障碍物提示",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/03/08/7318e202203081652569632.jpg",
+     "keyword": "蔚来 360 全景 影像 中控",
+     "score": 0.83
+    },
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "泊车-影像",
+   "name": "泊车-影像",
+   "genre": "camera",
+   "layout": "parking",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    null,
+    null
+   ],
+   "slots": [
+    "camera",
+    "corner-overlay",
+    "action-bar"
+   ],
+   "references": [
+    {
+     "id": "82",
+     "screen": "泊车-360",
+     "desc": "360 全景影像：四路拼接与障碍物提示",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/03/08/7318e202203081652569632.jpg",
+     "keyword": "蔚来 360 全景 影像 中控",
+     "score": 0.67
+    },
+    {
+     "id": "81",
+     "screen": "泊车-自动泊车",
+     "desc": "自动泊车俯视：车位识别与泊入轨迹",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/29/121309yqd9e8828ttunq85.jpg",
+     "keyword": "蔚来 自动泊车 界面",
+     "score": 0.33
+    },
+    {
+     "id": "83",
+     "screen": "泊车-页面",
+     "desc": "自动泊车页面：车位选择、开始泊入",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/30/204837fn17z7n64m177nu7.jpg",
+     "keyword": "蔚来 自动泊车 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "自动泊入",
+   "name": "自动泊入",
+   "genre": "camera",
+   "layout": "parking",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "换电-008"
+   ],
+   "slots": [
+    "camera",
+    "corner-overlay",
+    "action-bar"
+   ],
+   "references": [
+    {
+     "id": "81",
+     "screen": "泊车-自动泊车",
+     "desc": "自动泊车俯视：车位识别与泊入轨迹",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/29/121309yqd9e8828ttunq85.jpg",
+     "keyword": "蔚来 自动泊车 界面",
+     "score": 1.0
+    },
+    {
+     "id": "83",
+     "screen": "泊车-页面",
+     "desc": "自动泊车页面：车位选择、开始泊入",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/30/204837fn17z7n64m177nu7.jpg",
+     "keyword": "蔚来 自动泊车 界面",
+     "score": 1.0
+    },
+    {
+     "id": "84",
+     "screen": "泊车-设置",
+     "desc": "泊车设置：自动泊车、遥控泊车、泊车辅助",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201910/30/203614jn8mx5q8mv16u8mu.jpg",
+     "keyword": "蔚来 自动泊车 界面",
+     "score": 0.67
+    }
+   ],
+   "data": {
+    "title": "自动泊入",
+    "subtitle": "已识别车位 · 请松开方向盘",
+    "hero_value": "正在泊入",
+    "hero_caption": "继续行驶 0.5 m",
+    "actions": [
+     [
+      "切换视角",
+      "view"
+     ],
+     [
+      "暂停",
+      "pause"
+     ],
+     [
+      "继续",
+      "resume"
+     ],
+     [
+      "退出",
+      "exit"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_caption": "veh/park/instruction"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "手动-360-泊入",
+   "name": "手动/360 泊入",
+   "genre": "camera",
+   "layout": "parking",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "换电-009"
+   ],
+   "slots": [
+    "camera",
+    "corner-overlay",
+    "action-bar"
+   ],
+   "references": [
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "82",
+     "screen": "泊车-360",
+     "desc": "360 全景影像：四路拼接与障碍物提示",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/03/08/7318e202203081652569632.jpg",
+     "keyword": "蔚来 360 全景 影像 中控",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "360 泊入",
+    "subtitle": "手动控制 · 全景辅助",
+    "hero_value": "R 挡",
+    "hero_caption": "后方 0.8 m · 请慢速",
+    "actions": [
+     [
+      "左视",
+      "view_left"
+     ],
+     [
+      "右视",
+      "view_right"
+     ],
+     [
+      "前视",
+      "view_front"
+     ],
+     [
+      "退出",
+      "exit"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_caption": "veh/park/rear_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "守卫-实时画面",
+   "name": "守卫-实时画面",
+   "genre": "camera",
+   "layout": "guard",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 9,
+   "card_codes": [
+    null,
+    null,
+    "驻车守护-008",
+    "驻车守护-002",
+    "驻车守护-006",
+    "驻车守护-008",
+    "驻车守护-013",
+    null,
+    null
+   ],
+   "slots": [
+    "camera",
+    "corner-overlay",
+    "action-bar"
+   ],
+   "references": [
+    {
+     "id": "67",
+     "screen": "守卫-实时",
+     "desc": "守卫激活：实时录制与手机端提醒",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/12/02/600f2202212022325331548.png",
+     "keyword": "蔚来 HUD 导航 投影",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "守卫-记录-导出",
+   "name": "守卫-记录/导出",
+   "genre": "timeline",
+   "layout": "guard",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 8,
+   "card_codes": [
+    null,
+    "驻车守护-009",
+    "驻车守护-011",
+    "驻车守护-012",
+    "驻车守护-003",
+    "驻车守护-005",
+    "驻车守护-009",
+    "驻车守护-011"
+   ],
+   "slots": [
+    "axis",
+    "points",
+    "summary"
+   ],
+   "references": [
+    {
+     "id": "69",
+     "screen": "守卫-入口",
+     "desc": "应用页入口：从\"安全\"进入行车记录/守卫查看",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/1a2841a9bdaf48d6b70a39cd43e5308f.jpg",
+     "keyword": "蔚来 行车记录仪 界面 屏幕",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "守卫-激活",
+   "name": "守卫-激活",
+   "genre": "camera",
+   "layout": "guard",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 4,
+   "card_codes": [
+    null,
+    "驻车守护-013",
+    "驻车守护-001",
+    "驻车守护-012"
+   ],
+   "slots": [
+    "camera",
+    "corner-overlay",
+    "action-bar"
+   ],
+   "references": [
+    {
+     "id": "66",
+     "screen": "守卫-激活",
+     "desc": "守卫模式说明：车辆剐蹭/行为异常/开门碰撞三类守护",
+     "model": "蔚来（车机）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/12/02/4b057202212022320513440.png",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 1.0
+    },
+    {
+     "id": "67",
+     "screen": "守卫-实时",
+     "desc": "守卫激活：实时录制与手机端提醒",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/12/02/600f2202212022325331548.png",
+     "keyword": "蔚来 HUD 导航 投影",
+     "score": 1.0
+    },
+    {
+     "id": "68",
+     "screen": "守卫-回顾",
+     "desc": "视频回顾：按时间轴快速定位事件片段",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img1.bitautoimg.com/appimage-800-w1/mapi/media/2022/12/05/6c29095f68404751a923adcd349fe693.png",
+     "keyword": "蔚来 守卫模式 车机 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "语音-设置",
+   "name": "语音-设置",
+   "genre": "settings",
+   "layout": "voice",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 8,
+   "card_codes": [
+    "座舱交互-021",
+    "座舱交互-021",
+    "座舱交互-021",
+    "座舱交互-002",
+    "座舱交互-006",
+    "座舱交互-009",
+    "座舱交互-010",
+    "座舱交互-012"
+   ],
+   "slots": [
+    "groups",
+    "rows",
+    "toggles"
+   ],
+   "references": [
+    {
+     "id": "54",
+     "screen": "语音-设置",
+     "desc": "NOMI 语音设置：唤醒模式、连续对话、可见即可说",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/08/22/79460202108221246384639.jpg",
+     "keyword": "蔚来 NOMI 语音 对话 屏幕 显示",
+     "score": 1.0
+    },
+    {
+     "id": "23",
+     "screen": "座椅-通风",
+     "desc": "座椅通风/布局设置：风向、档位与全车座椅",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/07/11/1992d20230711100752640.jpg",
+     "keyword": "蔚来 座椅 通风 加热 界面",
+     "score": 0.33
+    },
+    {
+     "id": "34",
+     "screen": "小憩模式-设置",
+     "desc": "小憩设置：氛围灯、主驾躺姿、闹钟与空调",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.bitautoimg.com/koubei/pics/2433e885b6bf476fa8067044e0c364da.png",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "语音-对话",
+   "name": "语音-对话",
+   "genre": "chat",
+   "layout": "voice",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 5,
+   "card_codes": [
+    "座舱交互-001",
+    "座舱交互-005",
+    "座舱交互-007",
+    "座舱交互-011",
+    "座舱交互-014"
+   ],
+   "slots": [
+    "bubbles",
+    "candidates",
+    "mic"
+   ],
+   "references": [
+    {
+     "id": "53",
+     "screen": "语音-对话",
+     "desc": "语音对话：导航中气泡提问、路况播报与执行",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g31/M03/3F/E1/750x0_autohomecar__ChxoHWYZA52AO80WAAVyb7xFcxw999.png",
+     "keyword": "蔚来 NOMI 语音 对话 屏幕 显示",
+     "score": 1.0
+    },
+    {
+     "id": "54",
+     "screen": "语音-设置",
+     "desc": "NOMI 语音设置：唤醒模式、连续对话、可见即可说",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/08/22/79460202108221246384639.jpg",
+     "keyword": "蔚来 NOMI 语音 对话 屏幕 显示",
+     "score": 0.67
+    },
+    {
+     "id": "55",
+     "screen": "语音-连续对话",
+     "desc": "NOMI 连续对话提示：上下文指令与免唤醒",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g5/M0C/2C/90/autohomecar__ChxkkGEvaIiAaqcFAALw2Rlaub4292.png",
+     "keyword": "蔚来 NOMI 语音 界面",
+     "score": 0.67
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "语音-连续对话",
+   "name": "语音-连续对话",
+   "genre": "chat",
+   "layout": "voice",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 2,
+   "card_codes": [
+    "座舱交互-003",
+    "座舱交互-013"
+   ],
+   "slots": [
+    "bubbles",
+    "candidates",
+    "mic"
+   ],
+   "references": [
+    {
+     "id": "55",
+     "screen": "语音-连续对话",
+     "desc": "NOMI 连续对话提示：上下文指令与免唤醒",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g5/M0C/2C/90/autohomecar__ChxkkGEvaIiAaqcFAALw2Rlaub4292.png",
+     "keyword": "蔚来 NOMI 语音 界面",
+     "score": 1.0
+    },
+    {
+     "id": "54",
+     "screen": "语音-设置",
+     "desc": "NOMI 语音设置：唤醒模式、连续对话、可见即可说",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/08/22/79460202108221246384639.jpg",
+     "keyword": "蔚来 NOMI 语音 对话 屏幕 显示",
+     "score": 0.8
+    },
+    {
+     "id": "53",
+     "screen": "语音-对话",
+     "desc": "语音对话：导航中气泡提问、路况播报与执行",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g31/M03/3F/E1/750x0_autohomecar__ChxoHWYZA52AO80WAAVyb7xFcxw999.png",
+     "keyword": "蔚来 NOMI 语音 对话 屏幕 显示",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "语音-点餐-服务",
+   "name": "语音-点餐/服务",
+   "genre": "chat",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 2,
+   "card_codes": [
+    "座舱交互-004",
+    "座舱交互-008"
+   ],
+   "slots": [
+    "bubbles",
+    "candidates",
+    "mic"
+   ],
+   "references": [
+    {
+     "id": "56",
+     "screen": "语音-点餐",
+     "desc": "语音点餐：\"语音点餐 到店即取\" 与订单卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://s1.xchuxing.com/xchuxing/article/2025/05/29/c120e202505291109316384.png",
+     "keyword": "蔚来 语音助手 界面 车机",
+     "score": 0.6
+    }
+   ],
+   "data": {
+    "title": "语音点餐",
+    "subtitle": "说一句就下单",
+    "bubbles": [
+     [
+      "我",
+      "帮我点杯美式"
+     ],
+     [
+      "NOMI",
+      "找到 3 家 · 最近的排队 4 分钟"
+     ],
+     [
+      "我",
+      "就这家"
+     ]
+    ],
+    "list_title": "你可以这样说",
+    "actions": [
+     [
+      "导航去取",
+      "go_pick"
+     ],
+     [
+      "换个口味",
+      "change"
+     ],
+     [
+      "取消",
+      "cancel"
+     ]
+    ]
+   },
+   "bind": {
+    "bubbles/1/1": "svc/service/result_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "换电站网络",
+   "name": "换电站网络",
+   "genre": "map",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-002"
+   ],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "19",
+     "screen": "换电-网络",
+     "desc": "NIO Power 换电站分布图：全国 2,156 座换电站、高速 671 座、充电桩 3,447 座",
+     "model": "蔚来（官网/车机图）",
+     "match": "近似（站点分布图）",
+     "url": "https://www.meta-autolife.com/uploads/allimg/20250917/12-25091G41246312.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.75
+    },
+    {
+     "id": "16",
+     "screen": "换电-自检",
+     "desc": "换电车辆自检页：方向盘/空挡/自检完成 + 换电站 3D 示意 + 退出换电与电话入口",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/24956202303291601099707.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.5
+    },
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "换电站详情",
+   "name": "换电站详情",
+   "genre": "list",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-003"
+   ],
+   "slots": [
+    "list",
+    "detail",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "74",
+     "screen": "补能-App",
+     "desc": "App 换电站详情：站点 22km、180 元/次支持卡券、5 个电池仓位（电量与预计可用）、联系专员",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "https://image.bitautoimg.com/appimage-1380-w1/mapi/media/2019/08/07/16ea43fc30474eddb2602859b07ad2eb.jpeg",
+     "keyword": "蔚来 充电地图 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "16",
+     "screen": "换电-自检",
+     "desc": "换电车辆自检页：方向盘/空挡/自检完成 + 换电站 3D 示意 + 退出换电与电话入口",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/24956202303291601099707.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.5
+    },
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "换电申请-下单",
+   "name": "换电申请/下单",
+   "genre": "hero",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-005"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "18",
+     "screen": "换电-申请",
+     "desc": "App 换电申请页：换电车辆、标准续航级（70/75kWh）、换电价格（免费）、申请按钮",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/25e19202303291601069920.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "换电订单-退出",
+   "name": "换电订单/退出",
+   "genre": "list",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-006"
+   ],
+   "slots": [
+    "list",
+    "detail",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "15",
+     "screen": "换电-流程",
+     "desc": "换电流程页：车辆自检 → 换电开始 → 车辆重启 三步，附启动换电/取消订单；注明换电时车辆熄屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/d8f74202303291601091599.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.4
+    },
+    {
+     "id": "16",
+     "screen": "换电-自检",
+     "desc": "换电车辆自检页：方向盘/空挡/自检完成 + 换电站 3D 示意 + 退出换电与电话入口",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/24956202303291601099707.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "排队叫号",
+   "name": "排队叫号",
+   "genre": "hero",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-007"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "73",
+     "screen": "补能-站点列表",
+     "desc": "充电站列表：距离、价格、空闲桩与排队",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201903/11/202341f1kfh9fzhzfosfkf.jpg",
+     "keyword": "蔚来 充电地图 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "排队叫号",
+    "subtitle": "换电站 · 前方 3 台车",
+    "hero_icon": "⏱",
+    "hero_value": "第 4 位",
+    "hero_caption": "预计等待 12 分钟",
+    "actions": [
+     [
+      "继续排队",
+      "keep_queue"
+     ],
+     [
+      "退出排队",
+      "quit_queue"
+     ]
+    ],
+    "stats": [
+     [
+      "前方车辆",
+      "3 台"
+     ],
+     [
+      "预计等待",
+      "12 min"
+     ],
+     [
+      "站点",
+      "世纪大道站"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "svc/queue/position",
+    "hero_caption": "svc/queue/wait",
+    "stats/0/1": "svc/queue/ahead",
+    "stats/1/1": "svc/queue/wait",
+    "subtitle": "svc/queue/ahead_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "换电进度",
+   "name": "换电进度",
+   "genre": "hero",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-010"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "15",
+     "screen": "换电-流程",
+     "desc": "换电流程页：车辆自检 → 换电开始 → 车辆重启 三步，附启动换电/取消订单；注明换电时车辆熄屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/d8f74202303291601091599.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "16",
+     "screen": "换电-自检",
+     "desc": "换电车辆自检页：方向盘/空挡/自检完成 + 换电站 3D 示意 + 退出换电与电话入口",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/24956202303291601099707.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "换电中",
+    "subtitle": "请留在车内 · 约 3 分钟",
+    "hero_icon": "🔄",
+    "hero_value": "换电中",
+    "hero_caption": "车辆自检完成 · 正在举升",
+    "actions": [
+     [
+      "取消换电",
+      "cancel_swap"
+     ],
+     [
+      "服务热线",
+      "call_service"
+     ]
+    ],
+    "stats": [
+     [
+      "步骤",
+      "2 / 3"
+     ],
+     [
+      "剩余",
+      "约 2 分钟"
+     ],
+     [
+      "电量",
+      "既有数据"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_caption": "svc/swap/state",
+    "stats/0/1": "svc/swap/step",
+    "stats/1/1": "svc/swap/remain",
+    "subtitle": "svc/swap/hint"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "出站提示",
+   "name": "出站提示",
+   "genre": "hero",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-013"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.33
+    },
+    {
+     "id": "55",
+     "screen": "语音-连续对话",
+     "desc": "NOMI 连续对话提示：上下文指令与免唤醒",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/chejiahaodfs/g5/M0C/2C/90/autohomecar__ChxkkGEvaIiAaqcFAALw2Rlaub4292.png",
+     "keyword": "蔚来 NOMI 语音 界面",
+     "score": 0.33
+    },
+    {
+     "id": "63",
+     "screen": "智驾-NOP+",
+     "desc": "NOP+ 2.0 界面：领航辅助状态、车道与接管提示",
+     "model": "蔚来（车机）",
+     "match": "直接对应",
+     "url": "https://s3.xchuxing.com/xchuxing/article/2020/10/15/5fdc9202010152328028198.jpg",
+     "keyword": "蔚来 行车记录仪 界面 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "换电完成",
+    "subtitle": "电量充足 · 可以出发",
+    "hero_icon": "✓",
+    "hero_value": "已完成",
+    "hero_caption": "换电 3 分 12 秒 · 电量 93%",
+    "actions": [
+     [
+      "开始导航",
+      "start_nav"
+     ],
+     [
+      "返回首页",
+      "home"
+     ]
+    ],
+    "stats": [
+     [
+      "电量",
+      "93%"
+     ],
+     [
+      "耗时",
+      "3:12"
+     ],
+     [
+      "下一站",
+      "—"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_caption": "svc/swap/state",
+    "stats/0/1": "veh/charge/soc",
+    "stats/1/1": "svc/swap/duration"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "换电结算",
+   "name": "换电结算",
+   "genre": "list",
+   "layout": "swap",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-014"
+   ],
+   "slots": [
+    "list",
+    "detail",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "15",
+     "screen": "换电-流程",
+     "desc": "换电流程页：车辆自检 → 换电开始 → 车辆重启 三步，附启动换电/取消订单；注明换电时车辆熄屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/d8f74202303291601091599.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "16",
+     "screen": "换电-自检",
+     "desc": "换电车辆自检页：方向盘/空挡/自检完成 + 换电站 3D 示意 + 退出换电与电话入口",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/24956202303291601099707.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "17",
+     "screen": "换电-泊入",
+     "desc": "正在泊入换电站：360 全景 + 车位引导图，提示继续行驶 0.5m",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2021/04/29/e6010202104291507422134.jpg",
+     "keyword": "蔚来 换电 排队 叫号 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "换电结算",
+    "subtitle": "本次换电账单",
+    "list_title": "费用明细",
+    "rows": [
+     [
+      "电费",
+      "0 元 · 免费换电权益",
+      true
+     ],
+     [
+      "服务费",
+      "0 元",
+      false
+     ],
+     [
+      "停车费",
+      "0 元",
+      false
+     ],
+     [
+      "合计",
+      "0 元",
+      false
+     ]
+    ],
+    "detail_title": "本次换电",
+    "detail_value": "0 元",
+    "detail_sub": "已使用免费换电权益 · 剩余 4 次",
+    "stats": [
+     [
+      "电量",
+      "93%"
+     ],
+     [
+      "耗时",
+      "3:12"
+     ],
+     [
+      "权益",
+      "剩余 4 次"
+     ]
+    ],
+    "actions": [
+     [
+      "完成",
+      "done"
+     ],
+     [
+      "开票",
+      "invoice"
+     ]
+    ]
+   },
+   "bind": {
+    "detail_value": "svc/swap/fee",
+    "detail_sub": "svc/swap/rights",
+    "stats/0/1": "veh/charge/soc",
+    "stats/1/1": "svc/swap/duration",
+    "stats/2/1": "svc/swap/rights",
+    "rows/0/1": "svc/swap/rights",
+    "rows/1/1": "svc/swap/fee",
+    "rows/2/1": "svc/swap/fee",
+    "rows/3/1": "svc/swap/fee"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "充电-主界面",
+   "name": "充电-主界面",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "补能-001",
+    "补能-001"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "27",
+     "screen": "空调-前排",
+     "desc": "空调主界面：前排双区温度、风量、座椅与香氛",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG24.jpeg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.5
+    },
+    {
+     "id": "28",
+     "screen": "空调-前排",
+     "desc": "空调主界面（竖屏）：温度环、风量与快捷模式",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M08/01/ED/autohomecar__ChcCQF27yEeAMVbzAAQ4CJ7eQJY12.jpeg",
+     "keyword": "蔚来 中控 空调 调节 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {
+    "title": "充电中",
+    "subtitle": "快充 · 预计 32 分钟充满",
+    "hero_icon": "⚡",
+    "hero_value": "68%",
+    "hero_caption": "已充 12.4 kWh · 当前功率 92 kW",
+    "actions": [
+     [
+      "结束充电",
+      "stop_charge"
+     ],
+     [
+      "设置",
+      "charge_set"
+     ]
+    ],
+    "stats": [
+     [
+      "剩余时间",
+      "32 min"
+     ],
+     [
+      "当前功率",
+      "92 kW"
+     ],
+     [
+      "目标电量",
+      "90%"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/charge/soc",
+    "hero_caption": "veh/charge/state",
+    "stats/0/1": "veh/charge/remain",
+    "stats/1/1": "veh/charge/power",
+    "stats/2/1": "veh/charge/target",
+    "subtitle": "svc/charger/eta_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "充电-站点列表",
+   "name": "充电-站点列表",
+   "genre": "list",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "补能-003"
+   ],
+   "slots": [
+    "list",
+    "detail",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "73",
+     "screen": "补能-站点列表",
+     "desc": "充电站列表：距离、价格、空闲桩与排队",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/201903/11/202341f1kfh9fzhzfosfkf.jpg",
+     "keyword": "蔚来 充电地图 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "12",
+     "screen": "导航/地图",
+     "desc": "导航搜索页：输入法与候选地点列表",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img1.bitautoimg.com/autoalbum/files/20230620/64/202306204356724790506402271_3000x2000_w1.jpg",
+     "keyword": "蔚来 车机 导航 界面",
+     "score": 0.4
+    },
+    {
+     "id": "19",
+     "screen": "换电-网络",
+     "desc": "NIO Power 换电站分布图：全国 2,156 座换电站、高速 671 座、充电桩 3,447 座",
+     "model": "蔚来（官网/车机图）",
+     "match": "近似（站点分布图）",
+     "url": "https://www.meta-autolife.com/uploads/allimg/20250917/12-25091G41246312.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "充电站",
+    "subtitle": "按距离排序 · 空闲优先",
+    "list_title": "附近充电站",
+    "rows": [
+     [
+      "中央商场快充站",
+      "180 米 · 空闲 6/8",
+      true
+     ],
+     [
+      "老码头超充",
+      "420 米 · 空闲 2/4",
+      false
+     ],
+     [
+      "世纪大道 P3 桩群",
+      "910 米 · 空闲 9/12",
+      false
+     ],
+     [
+      "陆家嘴环路充电区",
+      "1.2 公里 · 全满",
+      false
+     ],
+     [
+      "滨江公园快充",
+      "1.6 公里 · 空闲 3/6",
+      false
+     ]
+    ],
+    "detail_title": "站点详情",
+    "detail_value": "中央商场快充站",
+    "detail_sub": "世纪大道 88 号 B2 · 停车免费 2 小时",
+    "stats": [
+     [
+      "空闲桩",
+      "6 / 8"
+     ],
+     [
+      "功率",
+      "120 kW"
+     ],
+     [
+      "电价",
+      "1.28 元/度"
+     ]
+    ],
+    "actions": [
+     [
+      "导航前往",
+      "navigate"
+     ],
+     [
+      "预约",
+      "book"
+     ]
+    ]
+   },
+   "bind": {
+    "detail_value": "svc/charger/name",
+    "stats/0/1": "svc/charger/free",
+    "stats/1/1": "svc/charger/power",
+    "stats/2/1": "svc/charger/price",
+    "rows/0/1": "svc/charger/list/0/summary",
+    "rows/1/1": "svc/charger/list/1/summary",
+    "rows/2/0": "svc/charger/list/2/name",
+    "rows/2/1": "svc/charger/list/2/summary",
+    "rows/3/1": "svc/charger/list/3/summary",
+    "rows/4/1": "svc/charger/list/4/summary",
+    "detail_sub": "svc/charger/address"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "充电-设置-预约",
+   "name": "充电-设置/预约",
+   "genre": "settings",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "补能-002"
+   ],
+   "slots": [
+    "groups",
+    "rows",
+    "toggles"
+   ],
+   "references": [
+    {
+     "id": "72",
+     "screen": "补能-设置",
+     "desc": "充电设置：充电上限、电流、电池预热",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://k.sinaimg.cn/n/sinakd20109/515/w1269h846/20240319/62e2-06d79850f6feb22eb4f8b9e455cfb9f8.jpg/w700d1q75cms.jpg?by=cms_fixed_width",
+     "keyword": "蔚来 充电 界面 车机",
+     "score": 0.6
+    },
+    {
+     "id": "71",
+     "screen": "补能-预约",
+     "desc": "预约充电：时段、目标电量与出发时间",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://n.sinaimg.cn/sinakd20230701ac/121/w1441h1080/20230701/14fb-30c4d199b836ec5db90dab8af94e6cab.jpg",
+     "keyword": "蔚来 充电 界面 车机",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "电量-低电提醒",
+   "name": "电量/低电提醒",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-001"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [],
+   "data": {
+    "title": "低电提醒",
+    "subtitle": "续航不足 · 建议补能",
+    "hero_icon": "🔋",
+    "hero_value": "18%",
+    "hero_caption": "预计剩余续航 76 km",
+    "actions": [
+     [
+      "去充电",
+      "find_charge"
+     ],
+     [
+      "稍后提醒",
+      "later"
+     ]
+    ],
+    "stats": [
+     [
+      "剩余续航",
+      "76 km"
+     ],
+     [
+      "最近桩",
+      "3.2 km"
+     ],
+     [
+      "预计",
+      "可到达"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/battery/soc",
+    "hero_caption": "veh/battery/range_text",
+    "stats/0/1": "veh/battery/range",
+    "stats/1/1": "svc/charger/nearest",
+    "stats/2/1": "veh/battery/reach_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "馈电息屏",
+   "name": "馈电息屏",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "换电-011"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [],
+   "data": {
+    "title": "节能保护",
+    "subtitle": "电量过低 · 屏幕已降功率",
+    "hero_icon": "🔋",
+    "hero_value": "低电",
+    "hero_caption": "仅保留必要信息 · 请尽快补能",
+    "actions": [
+     [
+      "找充电站",
+      "find_charge"
+     ],
+     [
+      "关闭屏幕",
+      "screen_off"
+     ]
+    ],
+    "stats": [
+     [
+      "电量",
+      "既有数据"
+     ],
+     [
+      "续航",
+      "既有数据"
+     ],
+     [
+      "建议",
+      "就近补能"
+     ]
+    ]
+   },
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "服务热线",
+   "name": "服务热线",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "换电-012"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "5",
+     "screen": "应用中心",
+     "desc": "应用中心：彩色图标网格（音乐/视频/生活服务）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "https://img5.bitautoimg.com/usercenter/autoalbum/files/20240427/168/w0_yichecar_20240427610418645116879394.JPG",
+     "keyword": "蔚来 车机 应用 界面 列表",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "服务热线",
+    "subtitle": "7×24 小时",
+    "hero_icon": "📞",
+    "hero_value": "400-999-6699",
+    "hero_caption": "点击拨打 · 车内免提",
+    "actions": [
+     [
+      "拨打",
+      "call"
+     ],
+     [
+      "文字客服",
+      "chat_service"
+     ]
+    ],
+    "stats": [
+     [
+      "等待",
+      "约 1 分钟"
+     ],
+     [
+      "历史",
+      "上次 12-01"
+     ],
+     [
+      "工单",
+      "0"
+     ]
+    ]
+   },
+   "bind": {
+    "stats/0/1": "svc/hotline/wait",
+    "stats/1/1": "svc/hotline/last",
+    "stats/2/1": "svc/hotline/missed"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "宠物-主界面",
+   "name": "宠物-主界面",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    null
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.5
+    },
+    {
+     "id": "27",
+     "screen": "空调-前排",
+     "desc": "空调主界面：前排双区温度、风量、座椅与香氛",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG24.jpeg",
+     "keyword": "蔚来 车机 空调 界面",
+     "score": 0.5
+    },
+    {
+     "id": "28",
+     "screen": "空调-前排",
+     "desc": "空调主界面（竖屏）：温度环、风量与快捷模式",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M08/01/ED/autohomecar__ChcCQF27yEeAMVbzAAQ4CJ7eQJY12.jpeg",
+     "keyword": "蔚来 中控 空调 调节 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {
+    "title": "宠物模式",
+    "subtitle": "车内 26.5° · 主人马上回来",
+    "hero_icon": "🐾",
+    "hero_value": "26.5°",
+    "hero_caption": "车内舒适 · 车窗留缝 · 音乐轻放",
+    "actions": [
+     [
+      "立即返回",
+      "come_back"
+     ],
+     [
+      "联系客服",
+      "call_service"
+     ]
+    ],
+    "stats": [
+     [
+      "剩余电量",
+      "既有数据"
+     ],
+     [
+      "空调",
+      "保持 24°"
+     ],
+     [
+      "车门",
+      "已上锁"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/cabin/temp",
+    "hero_caption": "veh/cabin/state",
+    "stats/0/1": "veh/battery/soc",
+    "stats/1/1": "veh/climate/target",
+    "subtitle": "veh/cabin/summary_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "宠物-确认",
+   "name": "宠物-确认",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    null
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "41",
+     "screen": "宠物模式-确认",
+     "desc": "开启宠物模式确认弹窗：空调/车窗/门锁保持策略",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://image.woshipm.com/wp-files/2023/11/V9F8McLGaxR37XiCJjpy.png",
+     "keyword": "蔚来 宠物模式 界面 屏幕",
+     "score": 0.67
+    },
+    {
+     "id": "33",
+     "screen": "小憩模式-确认",
+     "desc": "小憩模式确认页：座椅/遮阳/空调就绪后开始休息",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://x0.ifengimg.com/res/2021/D3411B177D1566E8720BA4A48572AB2DD7869059_size2319_w1000_h563.gif",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.33
+    },
+    {
+     "id": "39",
+     "screen": "宠物模式",
+     "desc": "宠物模式：车内 26.5°、\"主人马上回来 不用担心\"",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M04/F5/AE/autohomecar__ChsEbGL-92KAI9ymAAVt71-I3Xo363.png",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "宠物模式确认",
+    "subtitle": "确认后车窗留缝、空调保持",
+    "hero_icon": "🐾",
+    "hero_value": "即将开启",
+    "hero_caption": "电量充足 · 预计可维持 8 小时",
+    "actions": [
+     [
+      "确认开启",
+      "pet_on"
+     ],
+     [
+      "取消",
+      "cancel"
+     ]
+    ],
+    "stats": [
+     [
+      "车内温度",
+      "26.5°"
+     ],
+     [
+      "车窗",
+      "留缝 2 cm"
+     ],
+     [
+      "提示屏",
+      "已开启"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/cabin/temp",
+    "stats/0/1": "veh/cabin/temp",
+    "hero_caption": "veh/pet/endurance_text",
+    "stats/1/1": "veh/pet/vent_gap"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "露营-离车不下电",
+   "name": "露营-离车不下电",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    null,
+    null
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "38",
+     "screen": "离车不下电",
+     "desc": "离车不下电/露营模式设置：车外露营、空调保持、电量阈值",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://image.woshipm.com/wp-files/2023/11/9GCj6dv7NlFvKEmzGMLR.png",
+     "keyword": "蔚来 露营模式 车机 界面",
+     "score": 0.83
+    },
+    {
+     "id": "93",
+     "screen": "场景-列表2",
+     "desc": "场景模式列表：离车不下电、守卫模式、可见即可说",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img4.bitautoimg.com/appimage-800-w1/mapi/media/2022/12/05/e4de4928e74b4c48be8a34ff4bc94f9c.png",
+     "keyword": "蔚来 守卫模式 车机 界面",
+     "score": 0.67
+    }
+   ],
+   "data": {
+    "title": "离车不下电",
+    "subtitle": "露营 · 空调与供电保持",
+    "hero_icon": "⛺",
+    "hero_value": "保持中",
+    "hero_caption": "电量低于 20% 时自动退出",
+    "actions": [
+     [
+      "结束露营",
+      "camp_off"
+     ],
+     [
+      "设置阈值",
+      "camp_set"
+     ]
+    ],
+    "stats": [
+     [
+      "剩余电量",
+      "既有数据"
+     ],
+     [
+      "空调",
+      "保持 24°"
+     ],
+     [
+      "外放电",
+      "已开启"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/camp/state",
+    "stats/0/1": "veh/battery/soc",
+    "stats/1/1": "veh/climate/target"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "小憩-确认",
+   "name": "小憩-确认",
+   "genre": "hero",
+   "layout": "rest",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    null
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "33",
+     "screen": "小憩模式-确认",
+     "desc": "小憩模式确认页：座椅/遮阳/空调就绪后开始休息",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://x0.ifengimg.com/res/2021/D3411B177D1566E8720BA4A48572AB2DD7869059_size2319_w1000_h563.gif",
+     "keyword": "蔚来 小憩模式 屏保",
+     "score": 0.67
+    },
+    {
+     "id": "31",
+     "screen": "小憩模式",
+     "desc": "小憩模式（森林主题）：12:54、座椅放平、音乐与空调保持",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/02/05/59bef202302051827527832.jpg",
+     "keyword": "蔚来 小憩模式 中控 界面",
+     "score": 0.33
+    },
+    {
+     "id": "32",
+     "screen": "小憩模式",
+     "desc": "小憩模式（海岸主题）：一键躺平后的屏保与轻音乐",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/02/05/96b5a202302051829038686.jpg",
+     "keyword": "蔚来 小憩模式 中控 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "互联-手机投屏",
+   "name": "互联-手机投屏",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 2,
+   "card_codes": [
+    "座舱交互-024",
+    "座舱交互-025"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "99",
+     "screen": "互联-手机车机",
+     "desc": "手机与车机互联：投屏/导航/音乐流转",
+     "model": "蔚来（手机-车机）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/video/2023/09/21/b346e202309211445206076.jpg",
+     "keyword": "蔚来 手机 互联 车机 界面",
+     "score": 0.8
+    },
+    {
+     "id": "100",
+     "screen": "互联-App 车控",
+     "desc": "手机 App 车控：解锁、空调、寻车",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "https://static.nio.com/buran/nio-phone/_nuxt/x_nio_link_controll_2.788913cc.jpg",
+     "keyword": "蔚来 手机 互联 车机 界面",
+     "score": 0.4
+    },
+    {
+     "id": "101",
+     "screen": "互联-CarPlay",
+     "desc": "CarPlay 界面：Apple Music/地图在车机上的投屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2020/10/08/c3478202010081700551978.jpg",
+     "keyword": "蔚来 音响 设置 界面 中控",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "手机投屏",
+    "subtitle": "扫码连接 · 全屏映射",
+    "hero_icon": "📱",
+    "hero_value": "已连接",
+    "hero_caption": "iPhone · 镜像模式",
+    "actions": [
+     [
+      "开始投屏",
+      "start_cast"
+     ],
+     [
+      "断开",
+      "disconnect"
+     ]
+    ],
+    "stats": [
+     [
+      "设备",
+      "iPhone 16"
+     ],
+     [
+      "延迟",
+      "80 ms"
+     ],
+     [
+      "电量",
+      "62%"
+     ]
+    ]
+   },
+   "bind": {
+    "stats/0/1": "svc/phone/model",
+    "stats/1/1": "svc/phone/latency",
+    "stats/2/1": "svc/phone/battery"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "互联-carplay",
+   "name": "互联-CarPlay",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-023"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "101",
+     "screen": "互联-CarPlay",
+     "desc": "CarPlay 界面：Apple Music/地图在车机上的投屏",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2020/10/08/c3478202010081700551978.jpg",
+     "keyword": "蔚来 音响 设置 界面 中控",
+     "score": 1.0
+    },
+    {
+     "id": "4",
+     "screen": "首页/桌面",
+     "desc": "壁纸首页（Fireplace Chill）：壁纸 + 音乐/车控浮层",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "https://img2.bitautoimg.com/autoalbum/files/20250109/476/202501096488643252747656036_12573225_22.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.25
+    }
+   ],
+   "data": {
+    "title": "CarPlay",
+    "subtitle": "已连接 · 无线",
+    "hero_icon": "🚗",
+    "hero_value": "已连接",
+    "hero_caption": "iPhone · 无线 CarPlay",
+    "actions": [
+     [
+      "进入 CarPlay",
+      "open_carplay"
+     ],
+     [
+      "断开",
+      "disconnect"
+     ]
+    ],
+    "stats": [
+     [
+      "设备",
+      "iPhone 16"
+     ],
+     [
+      "信号",
+      "强"
+     ],
+     [
+      "电量",
+      "62%"
+     ]
+    ]
+   },
+   "bind": {
+    "stats/0/1": "svc/phone/model",
+    "stats/2/1": "svc/phone/battery"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "互联-应用-车控",
+   "name": "互联-应用/车控",
+   "genre": "grid",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-026"
+   ],
+   "slots": [
+    "tiles",
+    "section-title"
+   ],
+   "references": [
+    {
+     "id": "100",
+     "screen": "互联-App 车控",
+     "desc": "手机 App 车控：解锁、空调、寻车",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "https://static.nio.com/buran/nio-phone/_nuxt/x_nio_link_controll_2.788913cc.jpg",
+     "keyword": "蔚来 手机 互联 车机 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "应用-图标网格",
+   "name": "应用-图标网格",
+   "genre": "grid",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-027"
+   ],
+   "slots": [
+    "tiles",
+    "section-title"
+   ],
+   "references": [
+    {
+     "id": "5",
+     "screen": "应用中心",
+     "desc": "应用中心：彩色图标网格（音乐/视频/生活服务）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "https://img5.bitautoimg.com/usercenter/autoalbum/files/20240427/168/w0_yichecar_20240427610418645116879394.JPG",
+     "keyword": "蔚来 车机 应用 界面 列表",
+     "score": 0.8
+    },
+    {
+     "id": "6",
+     "screen": "应用中心",
+     "desc": "应用中心：NIO OS 图标网格 + 底部控制条",
+     "model": "蔚来（竖屏 NIO OS）",
+     "match": "同代近似",
+     "url": "https://www.geekcar.com/wp-content/uploads/2019/10/WechatIMG201.jpeg",
+     "keyword": "蔚来 车机 音乐 界面",
+     "score": 0.8
+    },
+    {
+     "id": "7",
+     "screen": "应用中心",
+     "desc": "应用中心（汽车之家车家号实拍）：图标网格 + 底部空调条",
+     "model": "蔚来（竖屏）",
+     "match": "同代近似",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M05/FD/FE/autohomecar__ChsEnV27yEuAejYhAApDTtietPk25.jpeg",
+     "keyword": "汽车之家 蔚来 车机 界面",
+     "score": 0.8
+    }
+   ],
+   "data": {
+    "title": "应用中心",
+    "subtitle": "全部应用",
+    "list_title": "全部应用",
+    "rows": [
+     [
+      "音乐",
+      "QQ 音乐 · 收藏"
+     ],
+     [
+      "导航",
+      "高德地图"
+     ],
+     [
+      "视频",
+      "爱奇艺"
+     ],
+     [
+      "电台",
+      "NIO Radio"
+     ],
+     [
+      "场景",
+      "快捷场景"
+     ],
+     [
+      "充电",
+      "找桩"
+     ],
+     [
+      "设置",
+      "系统设置"
+     ],
+     [
+      "应用",
+      "更多"
+     ]
+    ]
+   },
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "首页-3d-车模",
+   "name": "首页-3D 车模",
+   "genre": "imm",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-032"
+   ],
+   "slots": [
+    "car-model",
+    "hotspots",
+    "summary"
+   ],
+   "references": [
+    {
+     "id": "1",
+     "screen": "首页/桌面",
+     "desc": "ES8 中控首页：3D 车模 + 常用卡片 + 空调/音乐控制条",
+     "model": "蔚来 ES8（横屏 Banyan）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/9bc8c202509181737202323.jpg",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 1.0
+    },
+    {
+     "id": "2",
+     "screen": "首页/桌面",
+     "desc": "ET5 首页：3D 车模 + 卡片与底部 Dock",
+     "model": "蔚来 ET5（竖屏）",
+     "match": "同代近似",
+     "url": "https://image.chooseauto.com.cn/2025/05/27/c2d49125d63e4e2e99bbad0b042f7c34.png@webp",
+     "keyword": "蔚来 NOMI 中控 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "88",
+     "screen": "App-首页",
+     "desc": "NIO App 首页：3D 车辆、续航、车控快捷入口",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "http://img.cy-cdn.com/w3/1528/large/15435038101528.jpg",
+     "keyword": "蔚来 App 远程 车控 界面",
+     "score": 0.8
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "首页-横屏卡片",
+   "name": "首页-横屏卡片",
+   "genre": "grid",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-032"
+   ],
+   "slots": [
+    "tiles",
+    "section-title"
+   ],
+   "references": [
+    {
+     "id": "3",
+     "screen": "首页/桌面",
+     "desc": "新横屏首页：时间天气 + 卡片 + 音乐/导航分栏",
+     "model": "蔚来 新横屏（ES8/ET9 同源）",
+     "match": "同代近似",
+     "url": "https://car2.autoimg.cn/cardfs/product/g32/M07/43/24/autohomecar__Chtk2WdlNdaATUi2AB4QZlG_vzE215.jpg",
+     "keyword": "蔚来 ET9 中控 屏幕",
+     "score": 0.6
+    },
+    {
+     "id": "1",
+     "screen": "首页/桌面",
+     "desc": "ES8 中控首页：3D 车模 + 常用卡片 + 空调/音乐控制条",
+     "model": "蔚来 ES8（横屏 Banyan）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/9bc8c202509181737202323.jpg",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 0.4
+    },
+    {
+     "id": "2",
+     "screen": "首页/桌面",
+     "desc": "ET5 首页：3D 车模 + 卡片与底部 Dock",
+     "model": "蔚来 ET5（竖屏）",
+     "match": "同代近似",
+     "url": "https://image.chooseauto.com.cn/2025/05/27/c2d49125d63e4e2e99bbad0b042f7c34.png@webp",
+     "keyword": "蔚来 NOMI 中控 屏幕",
+     "score": 0.4
+    }
+   ],
+   "data": {
+    "title": "首页",
+    "subtitle": "卡片布局 · 常驻信息",
+    "list_title": "我的卡片",
+    "rows": [
+     [
+      "导航",
+      "回家 · 36 分钟"
+     ],
+     [
+      "音乐",
+      "正在播放"
+     ],
+     [
+      "行程",
+      "今日 26 km"
+     ],
+     [
+      "电量",
+      "84% · 420 km"
+     ],
+     [
+      "场景",
+      "一键通勤"
+     ],
+     [
+      "天气",
+      "晴 18°"
+     ],
+     [
+      "空调",
+      "24° 自动"
+     ],
+     [
+      "座椅",
+      "通风 1 档"
+     ]
+    ]
+   },
+   "bind": {
+    "rows/0/1": "nav/home/eta_text",
+    "rows/2/1": "veh/trip/today",
+    "rows/3/1": "veh/battery/summary_text",
+    "rows/5/1": "env/weather/summary",
+    "rows/6/1": "veh/climate/summary_text",
+    "rows/7/1": "veh/climate/fan_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "首页-壁纸",
+   "name": "首页-壁纸",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-032"
+   ],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "4",
+     "screen": "首页/桌面",
+     "desc": "壁纸首页（Fireplace Chill）：壁纸 + 音乐/车控浮层",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "https://img2.bitautoimg.com/autoalbum/files/20250109/476/202501096488643252747656036_12573225_22.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.67
+    },
+    {
+     "id": "1",
+     "screen": "首页/桌面",
+     "desc": "ES8 中控首页：3D 车模 + 常用卡片 + 空调/音乐控制条",
+     "model": "蔚来 ES8（横屏 Banyan）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/9bc8c202509181737202323.jpg",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 0.33
+    },
+    {
+     "id": "2",
+     "screen": "首页/桌面",
+     "desc": "ET5 首页：3D 车模 + 卡片与底部 Dock",
+     "model": "蔚来 ET5（竖屏）",
+     "match": "同代近似",
+     "url": "https://image.chooseauto.com.cn/2025/05/27/c2d49125d63e4e2e99bbad0b042f7c34.png@webp",
+     "keyword": "蔚来 NOMI 中控 屏幕",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "壁纸首页",
+    "subtitle": "Fireplace Chill",
+    "hero_icon": "🔥",
+    "hero_value": "10:21",
+    "hero_caption": "壁纸 + 音乐/车控浮层",
+    "actions": [
+     [
+      "更换壁纸",
+      "change_wallpaper"
+     ],
+     [
+      "进入车控",
+      "to_control"
+     ]
+    ],
+    "stats": [
+     [
+      "电量",
+      "84%"
+     ],
+     [
+      "温度",
+      "18°"
+     ],
+     [
+      "音乐",
+      "正在播放"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/clock",
+    "stats/0/1": "veh/battery/soc",
+    "stats/1/1": "veh/weather/temp"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "车控-3d-车模",
+   "name": "车控-3D 车模",
+   "genre": "imm",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 2,
+   "card_codes": [
+    "城市通勤-001",
+    "城市通勤-004"
+   ],
+   "slots": [
+    "car-model",
+    "hotspots",
+    "summary"
+   ],
+   "references": [
+    {
+     "id": "1",
+     "screen": "首页/桌面",
+     "desc": "ES8 中控首页：3D 车模 + 常用卡片 + 空调/音乐控制条",
+     "model": "蔚来 ES8（横屏 Banyan）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/9bc8c202509181737202323.jpg",
+     "keyword": "蔚来 宠物模式 车机",
+     "score": 0.6
+    },
+    {
+     "id": "2",
+     "screen": "首页/桌面",
+     "desc": "ET5 首页：3D 车模 + 卡片与底部 Dock",
+     "model": "蔚来 ET5（竖屏）",
+     "match": "同代近似",
+     "url": "https://image.chooseauto.com.cn/2025/05/27/c2d49125d63e4e2e99bbad0b042f7c34.png@webp",
+     "keyword": "蔚来 NOMI 中控 屏幕",
+     "score": 0.6
+    },
+    {
+     "id": "57",
+     "screen": "仪表",
+     "desc": "全液晶仪表：3D 车模、挡位、能耗与 ADAS 状态",
+     "model": "蔚来（仪表）",
+     "match": "直接对应",
+     "url": "https://img1.bitautoimg.com/autoalbum/files/20221212/988/202212124624_3000x2000_w1.jpg",
+     "keyword": "蔚来 仪表盘 界面",
+     "score": 0.6
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "场景-快捷卡",
+   "name": "场景-快捷卡",
+   "genre": "grid",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 5,
+   "card_codes": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slots": [
+    "tiles",
+    "section-title"
+   ],
+   "references": [
+    {
+     "id": "91",
+     "screen": "场景-快捷场景",
+     "desc": "快捷场景：设置页 + 场景广场（可自定义触发条件）",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://image.yunyingpai.com/wp/2022/12/eEEDcDo7Qk9xSjsJZWkz.png",
+     "keyword": "蔚来 场景 模式 界面",
+     "score": 0.75
+    },
+    {
+     "id": "26",
+     "screen": "座椅-快捷",
+     "desc": "座椅快捷卡片：通风/按摩/加热一屏直达",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2022/09/06/b4a9e202209061606361102.png",
+     "keyword": "蔚来 场景 模式 界面",
+     "score": 0.5
+    },
+    {
+     "id": "9",
+     "screen": "快捷控制",
+     "desc": "快捷控制页：圆形图标（空调/座椅/氛围灯/车控）",
+     "model": "蔚来（横屏）",
+     "match": "同代近似",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2025/09/18/e8c2c202509181739046329.jpg",
+     "keyword": "蔚来 车机 桌面 卡片 界面",
+     "score": 0.25
+    }
+   ],
+   "data": {
+    "title": "快捷场景",
+    "subtitle": "一键触发的整车预设",
+    "list_title": "我的场景",
+    "rows": [
+     [
+      "上班通勤",
+      "导航 + 座椅 + 音乐"
+     ],
+     [
+      "下班放松",
+      "座椅按摩 + 氛围灯"
+     ],
+     [
+      "露营模式",
+      "空调保持 + 外放电"
+     ],
+     [
+      "观星",
+      "天窗 + 遮光帘 + 星空"
+     ],
+     [
+      "宠物留守",
+      "空调保持 + 提示屏"
+     ],
+     [
+      "小憩 20 分钟",
+      "躺平 + 闹钟"
+     ],
+     [
+      "洗车模式",
+      "折叠后视 + 关窗"
+     ],
+     [
+      "加油/充电",
+      "低电提醒"
+     ]
+    ]
+   },
+   "bind": {
+    "rows/5/0": "veh/scene/rest_text"
+   },
+   "source": "excel"
+  },
+  {
+   "key": "媒体-内容列表",
+   "name": "媒体-内容列表",
+   "genre": "list",
+   "layout": "media",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 1,
+   "card_codes": [
+    "座舱交互-031"
+   ],
+   "slots": [
+    "list",
+    "detail",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "52",
+     "screen": "媒体-NIO Radio",
+     "desc": "NIO Radio 列表：电台/节目与播放控制",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/forum/202006/14/110744t9o3l8yao60oo6z6.jpg",
+     "keyword": "蔚来 车机 音乐 界面",
+     "score": 0.4
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "app-home",
+   "name": "App-首页",
+   "genre": "none",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 4,
+   "card_codes": [
+    "出发准备-001",
+    "驻车守护-007",
+    "驻车守护-007",
+    "出发准备-001"
+   ],
+   "slots": [],
+   "references": [
+    {
+     "id": "88",
+     "screen": "App-首页",
+     "desc": "NIO App 首页：3D 车辆、续航、车控快捷入口",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "http://img.cy-cdn.com/w3/1528/large/15435038101528.jpg",
+     "keyword": "蔚来 App 远程 车控 界面",
+     "score": 1.0
+    },
+    {
+     "id": "18",
+     "screen": "换电-申请",
+     "desc": "App 换电申请页：换电车辆、标准续航级（70/75kWh）、换电价格（免费）、申请按钮",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/03/29/25e19202303291601069920.jpg",
+     "keyword": "蔚来 换电 车机 界面",
+     "score": 0.5
+    },
+    {
+     "id": "74",
+     "screen": "补能-App",
+     "desc": "App 换电站详情：站点 22km、180 元/次支持卡券、5 个电池仓位（电量与预计可用）、联系专员",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "https://image.bitautoimg.com/appimage-1380-w1/mapi/media/2019/08/07/16ea43fc30474eddb2602859b07ad2eb.jpeg",
+     "keyword": "蔚来 充电地图 屏幕",
+     "score": 0.5
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "app-control",
+   "name": "App-车控",
+   "genre": "none",
+   "layout": null,
+   "implemented": false,
+   "parked_only": false,
+   "cards": 3,
+   "card_codes": [
+    null,
+    "驻车守护-010",
+    "驻车守护-010"
+   ],
+   "slots": [],
+   "references": [
+    {
+     "id": "89",
+     "screen": "App-车控",
+     "desc": "NIO App 车辆控制：解锁、空调、寻车与数字钥匙",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "https://www.bing.com/th/id/OGC.6180117ffff9e9bb2452fb2821046a1e?r=0&o=7&pid=1.7&rm=3&rurl=http%3a%2f%2fn.sinaimg.cn%2fsinakd20120%2f422%2fw720h502%2f20241220%2f7227-gif2feded272201aaccb7dff8e0d6c442d2.gif&ehk=1MOpNh9iDisyMPKhL1WtR24LsXDvcZ87WQ%2baEX32ROA%3d",
+     "keyword": "蔚来 App 首页 车控",
+     "score": 1.0
+    },
+    {
+     "id": "100",
+     "screen": "互联-App 车控",
+     "desc": "手机 App 车控：解锁、空调、寻车",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "https://static.nio.com/buran/nio-phone/_nuxt/x_nio_link_controll_2.788913cc.jpg",
+     "keyword": "蔚来 手机 互联 车机 界面",
+     "score": 1.0
+    },
+    {
+     "id": "88",
+     "screen": "App-首页",
+     "desc": "NIO App 首页：3D 车辆、续航、车控快捷入口",
+     "model": "蔚来 App",
+     "match": "直接对应（手机端）",
+     "url": "http://img.cy-cdn.com/w3/1528/large/15435038101528.jpg",
+     "keyword": "蔚来 App 远程 车控 界面",
+     "score": 0.75
+    }
+   ],
+   "data": {},
+   "bind": {},
+   "source": "excel"
+  },
+  {
+   "key": "星空模式",
+   "name": "星空模式",
+   "genre": "hero",
+   "layout": "stargaze",
+   "implemented": true,
+   "parked_only": true,
+   "cards": 0,
+   "card_codes": [],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "8",
+     "screen": "驾驶模式-列表",
+     "desc": "驾驶模式（汽车之家车家号实拍）：舒适/运动/雪地切换页",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://www2.autoimg.cn/youchuang/g1/M05/12/BA/autohomecar__ChsEmVzkqJaAYv8oAAEkFOviGD4643.jpg",
+     "keyword": "汽车之家 蔚来 车机 界面",
+     "score": 0.33
+    },
+    {
+     "id": "28",
+     "screen": "空调-前排",
+     "desc": "空调主界面（竖屏）：温度环、风量与快捷模式",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://www2.autoimg.cn/chejiahaodfs/g27/M08/01/ED/autohomecar__ChcCQF27yEeAMVbzAAQ4CJ7eQJY12.jpeg",
+     "keyword": "蔚来 中控 空调 调节 屏幕",
+     "score": 0.33
+    },
+    {
+     "id": "31",
+     "screen": "小憩模式",
+     "desc": "小憩模式（森林主题）：12:54、座椅放平、音乐与空调保持",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://s3.xchuxing.com/xchuxing/article/2023/02/05/59bef202302051827527832.jpg",
+     "keyword": "蔚来 小憩模式 中控 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "星空",
+    "subtitle": "天窗已开 · 银河中心东南",
+    "hero_value": "42",
+    "hero_caption": "今晚可见星等 6 · 云量 8%",
+    "actions": [
+     [
+      "开启天窗",
+      "open_roof"
+     ],
+     [
+      "遮光帘",
+      "curtain"
+     ]
+    ],
+    "stats": [
+     [
+      "最佳时段",
+      "22:40 – 23:30"
+     ],
+     [
+      "银河方位",
+      "东南"
+     ],
+     [
+      "流星雨",
+      "双子座 · 12/14"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "env/sky/star_count",
+    "hero_caption": "env/sky/summary",
+    "stats/0/1": "env/sky/window",
+    "stats/2/1": "env/sky/constellation"
+   },
+   "source": "extension"
+  },
+  {
+   "key": "露营模式",
+   "name": "露营模式",
+   "genre": "hero",
+   "layout": null,
+   "implemented": false,
+   "parked_only": true,
+   "cards": 0,
+   "card_codes": [],
+   "slots": [
+    "hero-visual",
+    "hero-value",
+    "hero-caption",
+    "primary-action"
+   ],
+   "references": [
+    {
+     "id": "35",
+     "screen": "露营模式",
+     "desc": "露营模式主界面：帐篷动画、时间、灯光与放电状态",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://image.woshipm.com/wp-files/2023/11/vdgjZ4wqzgtS4zgvP26D.png",
+     "keyword": "蔚来 露营模式 界面 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "36",
+     "screen": "露营模式-设置",
+     "desc": "露营模式设置：车灯、空调、屏幕亮度、声音与睡眠",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://image.woshipm.com/wp-files/2023/03/u2iYPyQln9DvOd72Cpek.png",
+     "keyword": "蔚来 露营模式 界面 屏幕",
+     "score": 1.0
+    },
+    {
+     "id": "37",
+     "screen": "露营模式-分屏",
+     "desc": "露营模式分屏：帐篷卡片 + 音乐 + 地图",
+     "model": "蔚来（横屏）",
+     "match": "直接对应",
+     "url": "https://image.woshipm.com/wp-files/2023/11/QcQjKyQv62AcZu1okVnU.png",
+     "keyword": "蔚来 露营模式 界面 屏幕",
+     "score": 1.0
+    }
+   ],
+   "data": {
+    "title": "露营",
+    "subtitle": "离车不下电 · 空调保持",
+    "hero_value": "26.5°",
+    "hero_caption": "车内保持舒适 · 电量充足",
+    "actions": [
+     [
+      "开启露营",
+      "camp_on"
+     ],
+     [
+      "设置",
+      "camp_set"
+     ]
+    ],
+    "stats": [
+     [
+      "剩余电量",
+      "既有数据绑定"
+     ],
+     [
+      "空调",
+      "保持 24°"
+     ],
+     [
+      "氛围灯",
+      "暖光"
+     ]
+    ]
+   },
+   "bind": {
+    "hero_value": "veh/cabin/temp",
+    "stats/1/1": "veh/climate/target"
+   },
+   "source": "extension"
+  },
+  {
+   "key": "充电地图",
+   "name": "充电地图",
+   "genre": "map",
+   "layout": "charging-map",
+   "implemented": true,
+   "parked_only": false,
+   "cards": 0,
+   "card_codes": [],
+   "slots": [
+    "map",
+    "instruction-card",
+    "info-bar",
+    "actions"
+   ],
+   "references": [
+    {
+     "id": "10",
+     "screen": "导航/地图",
+     "desc": "导航主界面：路线、车道、底部音乐与车控卡片",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img.pcauto.com.cn/images/upload/upc/tx/auto5/2211/18/c43/342179886_1668767214013_1024.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.33
+    },
+    {
+     "id": "11",
+     "screen": "导航/地图",
+     "desc": "导航 POI 详情：停车场/洗车店卡片与路线信息",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "http://i2.dd-img.com/upload/2020/1114/1605286754178.jpg",
+     "keyword": "蔚来 中控 地图 导航 屏幕",
+     "score": 0.33
+    },
+    {
+     "id": "12",
+     "screen": "导航/地图",
+     "desc": "导航搜索页：输入法与候选地点列表",
+     "model": "蔚来（竖屏）",
+     "match": "直接对应",
+     "url": "https://img1.bitautoimg.com/autoalbum/files/20230620/64/202306204356724790506402271_3000x2000_w1.jpg",
+     "keyword": "蔚来 车机 导航 界面",
+     "score": 0.33
+    }
+   ],
+   "data": {
+    "title": "充电地图",
+    "subtitle": "地图选桩 · 空闲优先",
+    "card_title": "中央商场快充站",
+    "card_value": "180 米",
+    "card_sub": "空闲 6/8 · 120 kW · 1.28 元/度",
+    "stats": [
+     [
+      "空闲桩",
+      "6 / 8"
+     ],
+     [
+      "快充功率",
+      "120 kW"
+     ],
+     [
+      "电价",
+      "1.28 元/度"
+     ]
+    ],
+    "actions": [
+     [
+      "筛选",
+      "filter"
+     ],
+     [
+      "站点列表",
+      "station_list"
+     ]
+    ],
+    "pins": [
+     [
+      "中央商场快充站",
+      1210,
+      420,
+      "6/8",
+      true
+     ],
+     [
+      "老码头超充",
+      1470,
+      640,
+      "2/4",
+      false
+     ],
+     [
+      "世纪大道 P3 桩群",
+      980,
+      760,
+      "9/12",
+      false
+     ],
+     [
+      "滨江公园快充",
+      1650,
+      900,
+      "3/6",
+      false
+     ]
+    ]
+   },
+   "bind": {
+    "card_title": "svc/charger/name",
+    "card_value": "svc/charger/dist",
+    "card_sub": "svc/charger/detail",
+    "stats/0/1": "svc/charger/free",
+    "stats/1/1": "svc/charger/power",
+    "stats/2/1": "svc/charger/price",
+    "pins/0/3": "svc/charger/pin/0/free",
+    "pins/1/3": "svc/charger/pin/1/free",
+    "pins/2/0": "svc/charger/pin/2/name",
+    "pins/2/3": "svc/charger/pin/2/free",
+    "pins/3/3": "svc/charger/pin/3/free"
+   },
+   "source": "extension"
+  }
+ ]
+}

@@ -1408,7 +1408,11 @@ function toBool(key: string, value: unknown): boolean {
 }
 
 function toNumber(key: string, value: unknown, range?: [number, number]): number {
-  const parsed = typeof value === 'number' ? value : Number(String(value ?? '').trim());
+  // 缺 value / null / 空串 MUST 报错：Number('') 是 0，静默转 0 会写出“音量 0”这种假读数。
+  if (value === undefined || value === null || (typeof value === 'string' && !value.trim())) {
+    throw new Error(`${key} 缺数值，收到 “${String(value ?? '')}”`);
+  }
+  const parsed = typeof value === 'number' ? value : Number(String(value).trim());
   if (!Number.isFinite(parsed)) throw new Error(`${key} 需要数字，收到 “${String(value)}”`);
   if (range && (parsed < range[0] || parsed > range[1])) {
     throw new Error(`${key} 要在 ${range[0]}–${range[1]} 之间，收到 ${parsed}`);
@@ -1455,6 +1459,8 @@ function recomputeDerived(preset: PresetSpec, snapshot: SimSnapshot): void {
 
   if (snapshot.media.muted) snapshot.media.volume = 0;
   snapshot.media.positionSec = Math.min(snapshot.media.positionSec, snapshot.media.durationSec);
+  // ACC 关了就不该留跟车档位：不变式在整批指令跑完后统一收，不依赖指令顺序。
+  if (!snapshot.adas.acc) snapshot.adas.accGapSteps = null;
 
   snapshot.alerts = alertsFor(snapshot);
 }
@@ -1526,7 +1532,7 @@ export function simControl(
         } else if (key === 'title' || key === 'artist' || key === 'album') {
           const text = String(action.value ?? '').trim();
           if (!text) throw new Error(`media.${key} 需要一段文字（曲名 / 艺人）`);
-          if (text.length > 40) throw new Error(`media.${key} 太长了（最多 40 字）`);
+          if ([...text].length > 40) throw new Error(`media.${key} 太长了（最多 40 字）`);
           snapshot.media[key] = text;
         } else {
           throw new Error(`media 没有属性 “${key}”（可用：playback / source / volume / muted / positionSec / title / artist / album）`);
@@ -1592,10 +1598,114 @@ export function simControl(
 
   recomputeDerived(preset, snapshot);
   for (const item of applied) {
-    const [path, value] = item.split(' = ');
-    snapshot.controls[path] = value;
+    // 值里可能自带 “ = ”，只按第一处分隔，剩下的原样留给值。
+    const cut = item.indexOf(' = ');
+    snapshot.controls[item.slice(0, cut)] = cut < 0 ? '' : item.slice(cut + 3);
   }
   return {snapshot, applied, errors};
+}
+
+// ---------------------------------------------------------------- 端上热区动作 → 模拟控制
+
+/** 端上热区动作：`hmi-composer.ts` 发出来的 `action.name` 加 `context`。 */
+export type HmiHotspotAction = {name: string; context?: Record<string, unknown>};
+
+export type SimActionPlan = {
+  /** 由动作推出来的控制指令；值都是绝对值，当前值从快照里取。 */
+  controls: SimAction[];
+  /** 翻成控制指令时给人看的一句话（成功提示用）。 */
+  note: string;
+  /** 没有对应控制域时，为什么这次不动。 */
+  skipped?: string;
+};
+
+const HMI_ACTION_NO_DOMAIN = '这个动作只改端上数据模型，模拟器没有对应控制域';
+
+/**
+ * 端上热区动作 → 模拟车控指令（`vehicle-control-simulation` 的白名单）。
+ *
+ * 动作词表（`toggle_defrost` / `raise_temp` …）与控制域词表（`climate.driverSetC` …）是两套：
+ * 这里只做一层翻译，把「翻一下开关」「加一档」换算成绝对值，**不改任何一个词表**。
+ * 换算口径与端上 `demo/src/App.tsx` 的 `applyHmiAction` 一致（温度 16–30、风量按 4 档循环、音量每步 10）。
+ */
+export function simActionToControls(action: HmiHotspotAction, snapshot: SimSnapshot): SimActionPlan {
+  const name = String(action?.name ?? '').trim();
+  const context =
+    action?.context && typeof action.context === 'object' && !Array.isArray(action.context)
+      ? (action.context as Record<string, unknown>)
+      : {};
+  const int = (value: unknown, fallback: number): number => {
+    const number = Number(value);
+    return Number.isFinite(number) ? Math.trunc(number) : fallback;
+  };
+  const climate = snapshot.climate;
+  const media = snapshot.media;
+  switch (name) {
+    case 'toggle_defrost':
+      return {controls: [{domain: 'climate', key: 'defrost', value: !climate.defrost}], note: '除霜 ' + (climate.defrost ? '关' : '开')};
+    case 'toggle_heater':
+      return {
+        controls: [{domain: 'climate', key: 'steeringWheelHeat', value: !climate.steeringWheelHeat}],
+        note: '方向盘加热 ' + (climate.steeringWheelHeat ? '关' : '开'),
+      };
+    case 'toggle_seat_heat': {
+      const passenger = context.side === 'passenger';
+      const current = passenger ? climate.seatHeat.passenger : climate.seatHeat.driver;
+      const next = current > 0 ? 0 : 1;
+      return {
+        controls: [{domain: 'climate', key: passenger ? 'seatHeatPassenger' : 'seatHeatDriver', value: next}],
+        note: (passenger ? '副驾' : '主驾') + '座椅加热 ' + next + ' 档',
+      };
+    }
+    case 'cycle_fan_level': {
+      const max = Math.max(1, int(context.max, 4));
+      const next = (Math.max(0, Math.round(climate.fanLevel)) % max) + 1;
+      return {controls: [{domain: 'climate', key: 'fanLevel', value: Math.min(7, next)}], note: '风量 ' + next + ' 档'};
+    }
+    case 'raise_temp': {
+      const passenger = context.side === 'passenger';
+      const current = passenger ? climate.passengerSetC : climate.driverSetC;
+      const next = Math.min(30, Math.max(16, Math.round(current) + int(context.delta, 1)));
+      return {
+        controls: [{domain: 'climate', key: passenger ? 'passengerSetC' : 'driverSetC', value: next}],
+        note: (passenger ? '副驾' : '主驾') + '温度 ' + next + '°',
+      };
+    }
+    case 'cycle_volume': {
+      const max = Math.max(10, int(context.max, 100));
+      const next = media.volume + 10 > max ? 10 : media.volume + 10;
+      return {controls: [{domain: 'media', key: 'volume', value: Math.min(100, next)}], note: '音量 ' + next};
+    }
+    case 'toggle_play': {
+      const playing = media.playback === '播放中';
+      return {
+        controls: [{domain: 'media', key: 'playback', value: playing ? '暂停' : '播放中'}],
+        note: playing ? '暂停' : '继续播放',
+      };
+    }
+    case 'next_track':
+    case 'prev_track':
+      return {controls: [], note: '', skipped: '播放器只有一首（' + media.title + '），换曲没有对应控制域'};
+    case 'toggle_route_pause':
+    case 'recenter_map':
+    case 'zoom_in':
+    case 'zoom_out':
+    case 'select_card':
+    case 'select_poi':
+    case 'next_instruction':
+    case 'open_media':
+    case 'open_phone':
+    case 'exit_navigation':
+    case 'select_game':
+    case 'toggle_game_pause':
+    case 'exit_game':
+    case 'extend_rest':
+    case 'exit_rest':
+    case 'focus_route':
+      return {controls: [], note: '', skipped: HMI_ACTION_NO_DOMAIN};
+    default:
+      return {controls: [], note: '', skipped: HMI_ACTION_NO_DOMAIN + '（' + (name || '未命名动作') + '）'};
+  }
 }
 
 // ---------------------------------------------------------------- 文本摘要
@@ -1646,6 +1756,10 @@ function usage(): string {
     '  node demo/server/hmi-sim.ts --list [--json]',
     '  node demo/server/hmi-sim.ts --preset jam [--at 2520] [--seed 7] [--json|--pretty|--text]',
     `  node demo/server/hmi-sim.ts --preset city-cruise --at 300 --control '[{"domain":"climate","key":"driverSetC","value":26}]'`,
+    `  node demo/server/hmi-sim.ts --preset city-cruise --at 300 --action '{"name":"toggle_defrost"}'`,
+    '',
+    '  --action 收端上热区动作（toggle_defrost / raise_temp / cycle_volume …），按当前快照换算成控制指令；',
+    '  换算不到控制域的动作不算失败，返回里 action.skipped 说明原因。',
     '',
     `预设：${SIM_PRESET_NAMES.join(' / ')}`,
     `控制域：${SIM_CONTROL_DOMAINS.join(' / ')}`,
@@ -1688,7 +1802,7 @@ function main(): void {
   if (!presetName) fail(`没有模拟预设 “${presetRaw}”：可用 ${SIM_PRESET_NAMES.join(' / ')}（也接受中文名，见 --list）`);
 
   const atRaw = readFlag('at');
-  if (atRaw !== undefined && !/^-?\d+(\.\d+)?$/.test(String(atRaw).trim())) {
+  if (atRaw !== undefined && !/^-?\d+$/.test(String(atRaw).trim())) {
     fail(`--at 要的是秒数（整数），收到 “${atRaw}”`);
   }
   const seedRaw = readFlag('seed');
@@ -1699,18 +1813,63 @@ function main(): void {
   const seed = seedRaw === undefined ? null : Math.trunc(Number(seedRaw));
 
   const controlRaw = readFlag('control');
+  const actionRaw = readFlag('action');
   let result: SimSnapshot;
   let controlApplied: string[] | null = null;
+  let actionPlan: SimActionPlan | null = null;
   const controlErrors: string[] = [];
-  if (controlRaw !== undefined) {
-    let actions: unknown;
+
+  /** --control 的 JSON 数组：解析失败直接给出例子（和以前一样 exit 1）。 */
+  const parseControls = (): SimAction[] => {
+    let parsed: unknown;
     try {
-      actions = JSON.parse(controlRaw);
+      parsed = JSON.parse(controlRaw as string);
     } catch (error) {
       fail(`--control 的 JSON 读不了：${error instanceof Error ? error.message : String(error)}`);
     }
-    if (!Array.isArray(actions)) fail('--control 要的是数组，例如 [{"domain":"climate","key":"driverSetC","value":26}]');
-    const controlled = simControl(presetName, simSec, actions as SimAction[], seed);
+    if (!Array.isArray(parsed)) fail('--control 要的是数组，例如 [{"domain":"climate","key":"driverSetC","value":26}]');
+    return parsed as SimAction[];
+  };
+
+  /** 同一个 domain.key 只留最后一次的值：控制台累加车控时不会把老值又下发一遍（applied 也就干净）。 */
+  const dedupe = (list: SimAction[]): SimAction[] => {
+    const map = new Map<string, SimAction>();
+    for (const item of list) map.set(`${String(item.domain).toLowerCase()}.${String(item.key)}`, item);
+    return Array.from(map.values());
+  };
+
+  // --control 与 --action 可以同时给：控制台会把「已经下发的车控」带回来，再叠这一个热区动作。
+  const existing: SimAction[] = controlRaw !== undefined ? parseControls() : [];
+  if (actionRaw !== undefined) {
+    let hotspot: unknown;
+    try {
+      hotspot = JSON.parse(actionRaw);
+    } catch (error) {
+      fail(`--action 的 JSON 读不了：${error instanceof Error ? error.message : String(error)}`);
+    }
+    if (!hotspot || typeof hotspot !== 'object' || Array.isArray(hotspot)) {
+      fail('--action 要的是对象，例如 {"name":"toggle_defrost"}');
+    }
+    // 动作要按「画面当前的样子」换算：先套已有车控，再翻这个动作。
+    const base = existing.length ? simControl(presetName, simSec, existing, seed) : null;
+    const baseSnapshot = base ? base.snapshot : simSnapshot(presetName, simSec, seed);
+    actionPlan = simActionToControls(hotspot as HmiHotspotAction, baseSnapshot);
+    const all = dedupe([...existing, ...actionPlan.controls]);
+    if (!all.length) {
+      // 换算不到控制域不是失败：照常给快照，把原因带回去（端上很多热区本来就只改本地数据模型）。
+      result = baseSnapshot;
+    } else {
+      const controlled = simControl(presetName, simSec, all, seed);
+      controlApplied = controlled.applied;
+      controlErrors.push(...controlled.errors);
+      result = controlled.snapshot;
+      if (controlErrors.length) {
+        process.stderr.write('hmi-sim: 动作换算出的控制指令没有全部生效\n' + controlErrors.map(item => `  - ${item}`).join('\n') + '\n');
+        process.exit(1);
+      }
+    }
+  } else if (existing.length) {
+    const controlled = simControl(presetName, simSec, existing, seed);
     controlApplied = controlled.applied;
     controlErrors.push(...controlled.errors);
     result = controlled.snapshot;
@@ -1731,6 +1890,7 @@ function main(): void {
     ok: true,
     snapshot: result,
     ...(controlApplied ? {applied: controlApplied, errors: controlErrors} : {}),
+    ...(actionPlan ? {action: actionPlan} : {}),
   }, null, indent) + '\n');
 }
 

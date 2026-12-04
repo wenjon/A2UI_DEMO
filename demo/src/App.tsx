@@ -1,21 +1,43 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {A2uiSurface, MarkdownContext, type ReactCatalogComponent} from '@a2ui/react/v0_9';
-import {basicCatalog} from '@a2ui/web_core/v0_9/basic_catalog';
+import {A2uiSurface, type ReactCatalogComponent} from '@a2ui/react/v0_9';
 import {
   MessageProcessor,
   type ActionPayload,
   type SurfaceModel,
 } from '@a2ui/web_core/v0_9';
-import {renderMarkdown} from '@a2ui/markdown-it';
 import {hmiCatalog, HMI_CATALOG_ID} from './hmi/hmi-catalog';
 import {HMI_FIT} from './hmi/asset-registry';
+import {assetSrc, localMode} from './local/asset-base';
+import resolverData from '../shared/hmi-resolver.json';
+import taskcardData from '../../inventory/taskcard-v3.0.json';
 
 type ExampleMeta = {file: string; name: string; description: string};
-type GenerateMode = 'blocks' | 'json' | 'hmi';
+type GenerateMode = 'hmi';
 type Attempt = {attempt: number; ms: number; ok: boolean; errors: string[]};
+type ResolverMeta = {
+  tier: string;
+  screen: string | null;
+  genre: string;
+  confidence: number;
+  degraded: boolean;
+  evidence: string[];
+  reasons: string[];
+  components: number;
+  inferred_name?: string;
+  context?: {
+    windowSize: number;
+    followup?: {kind: string; picked: string; fromScreen: string | null};
+  };
+};
+
 type GenerateResult = {
   ok: boolean;
   mode: GenerateMode;
+  /** 生成方式：resolver（参考库检索）或留空（模型写块）。 */
+  provider?: string;
+  /** 生成请求的会话号（多轮上下文按它维护最近 5 轮）。 */
+  sessionId?: string;
+  resolver?: ResolverMeta;
   surfaceId: string;
   model: string;
   request: string;
@@ -33,28 +55,22 @@ type GenerateResult = {
 type ApiPayload = Partial<GenerateResult> & {error?: string; hint?: string};
 type Health = {ok: boolean; model: string; baseUrl?: string; models?: string[]};
 
-const QUICK_PROMPTS = [
-  {
-    label: '登录表单',
-    text: '做一个邮箱和密码登录表单，带记住我和登录按钮',
-  },
-  {
-    label: '商品卡片',
-    text: '做一个无线降噪耳机商品卡片，价格 899 元，带评分和加入购物车按钮',
-  },
-  {
-    label: '会议预约',
-    text: '做一个会议预约表单：会议标题、日期、时间段、参与人，带确认按钮',
-  },
-  {
-    label: '个人资料',
-    text: '做一个个人资料编辑页：头像、姓名、邮箱、简介，带保存按钮',
-  },
-  {
-    label: '系统设置',
-    text: '做一个系统设置页：深色模式开关、语言选择、通知强度滑块、保存按钮',
-  },
-];
+/** 多轮会话号：同一标签页复用，隐私模式禁用 storage 时退回不传（服务端会新建）。 */
+const SESSION_KEY = 'a2ui-session';
+function sessionId(): string | null {
+  try {
+    return window.sessionStorage.getItem(SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+function rememberSession(id: string) {
+  try {
+    window.sessionStorage.setItem(SESSION_KEY, id);
+  } catch {
+    /* 隐私模式禁用 storage 就不记，服务端每次新建会话也能用 */
+  }
+}
 
 const QUICK_PROMPTS_HMI = [
   {
@@ -318,8 +334,9 @@ export function App() {
   const [actions, setActions] = useState<string[]>([]);
   const [raw, setRaw] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
-  const [prompt, setPrompt] = useState(QUICK_PROMPTS[0].text);
-  const [mode, setMode] = useState<GenerateMode>('blocks');
+  const [prompt, setPrompt] = useState(QUICK_PROMPTS_HMI[0].text);
+  // 通用界面（Basic Catalog）已下线：这个页面只做车机 HMI，mode 不再是一个可选状态。
+  const mode: GenerateMode = 'hmi';
   const [generating, setGenerating] = useState(false);
   const [generated, setGenerated] = useState<GenerateResult | null>(null);
   const [generateError, setGenerateError] = useState<string | null>(null);
@@ -331,14 +348,6 @@ export function App() {
   const [showReference, setShowReference] = useState(false);
 
   const wide = HMI_FIT || (wideOverride ?? hmiScreen);
-
-  const switchMode = useCallback((next: GenerateMode) => {
-    setMode(next);
-    const presets = [...QUICK_PROMPTS, ...QUICK_PROMPTS_HMI].map(item => item.text);
-    if (presets.includes(prompt)) {
-      setPrompt(next === 'hmi' ? QUICK_PROMPTS_HMI[0].text : QUICK_PROMPTS[0].text);
-    }
-  }, [prompt]);
 
   /** 主界面 + 它的一级子界面；action 回调只建一次，读 ref 才拿到最新的那份。 */
   const navRef = useRef<{main: string | null; children: ChildScene[]}>({main: null, children: []});
@@ -371,7 +380,7 @@ export function App() {
   const processor = useMemo(
     () => {
       const instance = new MessageProcessor<ReactCatalogComponent>(
-        [basicCatalog, hmiCatalog],
+        [hmiCatalog],
         action => {
           setActions(prev => [JSON.stringify(action, null, 2), ...prev].slice(0, 8));
           // 车机全屏模式没有诊断面板，打到控制台方便 DevTools / adb logcat 观察
@@ -431,6 +440,15 @@ export function App() {
     [],
   );
 
+  /** ?local=1：App 内解析（不连控制台/SSE），LLM 走原生桥。 */
+  const isLocal = useMemo(() => localMode(), []);
+  const localEngineRef = useRef<{
+    say(text: string): Promise<unknown>;
+    show(text: string): Promise<unknown>;
+    resolveChild(prompt: string): Promise<unknown[]>;
+    reset(): void;
+  } | null>(null);
+
   /** ?live=1 订阅控制台的 SSE；?console= 换地址（默认 127.0.0.1:8787）。 */
   const liveConfig = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
@@ -440,9 +458,9 @@ export function App() {
   const [liveStatus, setLiveStatus] = useState<'connecting' | 'open' | 'closed'>('connecting');
   const [liveError, setLiveError] = useState<string | null>(null);
   /**
-   * 车机端（`?fit=1` 的 kiosk）只渲染 HMI catalog。控制台/代理把「执行计划卡」这种
-   * 通用（basic）场景推上来时，记下这个 surface 并整场忽略——否则通用卡片会顶掉车机画面，
-   * 看起来就像一张电商页。
+   * 车机端（`?fit=1` 的 kiosk）只渲染 HMI catalog。如果老调用方还推非 HMI catalog 的场景
+   * （通用界面那套已经下线，但外部可能还在发），记下这个 surface 并整场忽略，
+   * 免得别的组件顶掉车机画面。
    */
   const [ignoredScene, setIgnoredScene] = useState<{surfaceId: string; catalogId: string} | null>(null);
   const ignoredRef = useRef(new Set<string>());
@@ -547,6 +565,83 @@ export function App() {
     [adoptMain, processor],
   );
 
+  // Android WebView 本地模式：把解析器装进本页，语音/文字结果直接 ingest，不再走 SSE。
+  useEffect(() => {
+    if (!isLocal) return;
+    let cancelled = false;
+    (async () => {
+      const {installLocalEngine} = await import('./local/engine.ts');
+      type BridgeResult = {content: string; usage?: Record<string, number>; ms: number};
+      const pending = new Map<string, {resolve: (value: BridgeResult) => void; reject: (error: Error) => void}>();
+      (window as any).__a2uiLlmDone = (id: string, payload: string) => {
+        const entry = pending.get(id);
+        if (!entry) return;
+        pending.delete(id);
+        let parsed: {ok?: boolean; content?: string; usage?: Record<string, number>; ms?: number; error?: string};
+        try {
+          parsed = JSON.parse(payload);
+        } catch {
+          entry.reject(new Error('桥返回不是 JSON'));
+          return;
+        }
+        if (parsed?.ok) {
+          entry.resolve({content: parsed.content ?? '', usage: parsed.usage, ms: parsed.ms ?? 0});
+        } else {
+          entry.reject(new Error(parsed?.error ?? '桥调用失败'));
+        }
+      };
+      const bridge = (messages: unknown[], opts: unknown): Promise<BridgeResult> =>
+        new Promise((resolve, reject) => {
+          const native = (window as any).__A2UI_NATIVE;
+          if (!native?.chat) {
+            reject(new Error('本地桥不存在'));
+            return;
+          }
+          const id = `llm-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+          pending.set(id, {resolve, reject});
+          native.chat(id, JSON.stringify(messages), JSON.stringify(opts));
+        });
+      const engine = await installLocalEngine({data: {resolver: resolverData, taskcard: taskcardData}, bridge});
+      if (cancelled) return;
+      localEngineRef.current = engine;
+      const say = async (text: string) => {
+        const started = performance.now();
+        const envelope = (await engine.say(text)) as {
+          tier: string;
+          screen: string | null;
+          components: number;
+          messages: unknown[];
+          reasons?: string[];
+        };
+        const ms = Math.round(performance.now() - started);
+        console.log('[a2ui local] 解析', envelope.tier, envelope.screen, ms + 'ms', envelope.reasons ?? '');
+        ingest(envelope.messages);
+        (window as any).__A2UI_NATIVE?.status?.(envelope.tier, envelope.screen, ms);
+        return {tier: envelope.tier, screen: envelope.screen, components: envelope.components, ms};
+      };
+      (window as any).__a2uiLocal = {
+        ready: Promise.resolve(),
+        say,
+        reset: () => engine.reset(),
+        show: async (text: string) => {
+          const envelope = (await engine.show(text)) as {tier: string; screen: string | null; components: number; messages: unknown[]};
+          ingest(envelope.messages);
+          return {tier: envelope.tier, screen: envelope.screen, components: envelope.components};
+        },
+      };
+      const first = (await engine.show('导航')) as {screen: string | null; components: number; messages: unknown[]};
+      if (cancelled) return;
+      ingest(first.messages);
+      console.log('[a2ui local] 解析引擎就绪，默认屏', first.screen, first.components);
+    })().catch(error => {
+      console.error('[a2ui local] 引擎安装失败', error);
+      setLiveError(messageOf(error));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ingest, isLocal]);
+
   // Android WebView 里 EventSource 可用，所以用 SSE，不用 WebSocket。断线 3 秒后重连。
   useEffect(() => {
     if (!liveConfig.enabled) return;
@@ -619,6 +714,8 @@ export function App() {
   }, [processor]);
 
   const refreshHealth = useCallback(async () => {
+    // 本地模式没有 /api/health（页面在 file:// 里），别去探测。
+    if (localMode()) return;
     try {
       const res = await fetch('/api/health');
       const data = (await res.json()) as Health & {error?: string};
@@ -680,12 +777,18 @@ export function App() {
   const fetchScene = useCallback(
     async (child: ChildScene, token: number): Promise<ChildScene[]> => {
       const started = performance.now();
-      const url =
-        `${liveConfig.base}/api/hmi/scene?prompt=${encodeURIComponent(child.prompt)}` +
-        `&script=${encodeURIComponent(child.script)}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = (await res.json()) as {messages?: unknown[]; error?: string};
+      let payload: {messages?: unknown[]; error?: string};
+      if (isLocal && localEngineRef.current) {
+        // 本地模式：子界面也在本页解析，不请求控制台。
+        payload = {messages: await localEngineRef.current.resolveChild(child.prompt)};
+      } else {
+        const url =
+          `${liveConfig.base}/api/hmi/scene?prompt=${encodeURIComponent(child.prompt)}` +
+          `&script=${encodeURIComponent(child.script)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        payload = (await res.json()) as {messages?: unknown[]; error?: string};
+      }
       if (!Array.isArray(payload.messages)) throw new Error(payload.error ?? '返回里没有 messages');
       // 取回来的途中又推了一场新戏：这一条已经不是当前主界面的子界面了，丢掉。
       if (prefetchRef.current.token !== token) return [];
@@ -736,7 +839,7 @@ export function App() {
       }
       return discovered;
     },
-    [liveConfig.base, processor],
+    [isLocal, liveConfig.base, processor],
   );
 
   /**
@@ -912,12 +1015,14 @@ export function App() {
     setGenerateError(null);
     setError(null);
     try {
+      const known = sessionId();
       const res = await fetch('/api/generate', {
         method: 'POST',
         headers: {'Content-Type': 'application/json; charset=utf-8'},
-        body: JSON.stringify({prompt: text, mode}),
+        body: JSON.stringify({prompt: text, mode, ...(known ? {sessionId: known} : {})}),
       });
       const payload = (await res.json().catch(() => null)) as ApiPayload | null;
+      if (typeof payload?.sessionId === 'string') rememberSession(payload.sessionId);
       if (!res.ok || !payload || !Array.isArray(payload.messages)) {
         const reason = payload?.error ?? `生成接口返回 HTTP ${res.status}`;
         throw new Error(payload?.hint ? `${reason}\n${payload.hint}` : reason);
@@ -948,7 +1053,7 @@ export function App() {
     } finally {
       setGenerating(false);
     }
-  }, [adoptMain, clearSurfaces, generating, mode, processor, prompt, refreshHealth]);
+  }, [adoptMain, clearSurfaces, generating, processor, prompt, refreshHealth]);
 
   useEffect(() => {
     let cancelled = false;
@@ -956,18 +1061,20 @@ export function App() {
       .then(r => r.json())
       .then((list: ExampleMeta[]) => {
         if (cancelled) return;
-        setExamples(list);
+        // 只留车机示例（40_hmi-* / 42_hmi-* …）；通用界面的示例已经下线，不再列出来。
+        const hmiOnly = list.filter(item => /_hmi-/.test(item.file));
+        const usable = hmiOnly.length ? hmiOnly : list;
+        setExamples(usable);
         if (liveConfig.enabled) {
           // 实时模式：画面等控制台推，不先加载示例，免得两个 surface 叠在一起
           console.log('[a2ui live] 实时模式，等待', liveConfig.url, '推送');
           return;
         }
         const fromUrl = new URLSearchParams(window.location.search).get('example');
-        // ?fit=1 是车机全屏模式，没指定示例时默认用车机素材那份
         const initial =
-          list.find(item => item.file === fromUrl) ??
-          (HMI_FIT ? list.find(item => item.file === '42_hmi-cockpit-assets.json') : undefined) ??
-          list[0];
+          usable.find(item => item.file === fromUrl) ??
+          usable.find(item => item.file === '42_hmi-cockpit-assets.json') ??
+          usable[0];
         if (initial) void load(initial.file);
       })
       .catch(e => setError(String(e)));
@@ -983,15 +1090,13 @@ export function App() {
       : '生成结果（已回退）'
     : activeExample?.name ?? '加载中…';
   const subtitle = generated ? generated.request : activeExample?.description;
-  const modeLabel =
-    mode === 'blocks' ? '语义块' : mode === 'hmi' ? '车机 HMI' : '直出 JSON';
-  const quickPrompts = mode === 'hmi' ? QUICK_PROMPTS_HMI : QUICK_PROMPTS;
+  const modeLabel = '车机 HMI';
+  const quickPrompts = QUICK_PROMPTS_HMI;
   const referenceSrc = flatMap
-    ? '/hmi/screens/hmi-2d-screen.svg'
-    : '/hmi/screens/hmi-3d-screen.svg';
+    ? assetSrc('/hmi/screens/hmi-2d-screen.svg')
+    : assetSrc('/hmi/screens/hmi-3d-screen.svg');
 
   return (
-    <MarkdownContext.Provider value={renderMarkdown}>
       <div className={HMI_FIT ? 'app kiosk' : 'app'}>
         {liveConfig.enabled && (
           <div
@@ -1005,7 +1110,7 @@ export function App() {
         <aside className="sidebar">
           <div className="brand">
             <div className="brand-title">A2UI</div>
-            <div className="brand-sub">Basic Catalog Gallery · v0.9</div>
+            <div className="brand-sub">车机 HMI Gallery · v0.9</div>
           </div>
           <div className="list">
             {examples.map(ex => (
@@ -1039,7 +1144,7 @@ export function App() {
             </div>
             <div className="topbar-right">
               <span className="badge">
-                catalogId: {hmiScreen ? 'hmi（1920×1200）' : 'basic'}
+                catalogId: 'hmi（1920×1200）'
               </span>
               <button
                 className={wide ? 'ghost active' : 'ghost'}
@@ -1073,35 +1178,13 @@ export function App() {
           <section className="composer">
             <div className="composer-head">
               <div>
-                <div className="composer-title">自然语言生成 A2UI</div>
+                <div className="composer-title">自然语言生成车机界面</div>
                 <div className="composer-hint">
-                  小模型只写语义块，服务端编译、校验成 A2UI v0.9 JSON 后再渲染
+                  小模型只写场景、槽位和数字，服务端用素材库拼出 1920×1200 车机画面
                 </div>
               </div>
               <div className="modes" role="group" aria-label="生成模式">
-                <button
-                  className={mode === 'blocks' ? 'mode-btn active' : 'mode-btn'}
-                  aria-pressed={mode === 'blocks'}
-                  onClick={() => switchMode('blocks')}
-                >
-                  语义块 <small>网页</small>
-                </button>
-                <button
-                  className={mode === 'hmi' ? 'mode-btn active' : 'mode-btn'}
-                  aria-pressed={mode === 'hmi'}
-                  onClick={() => switchMode('hmi')}
-                  title="车机横屏模式：模型只写导航/时速/兴趣点，服务端用素材库拼出 1920×1200 画面"
-                >
-                  车机 HMI <small>素材</small>
-                </button>
-                <button
-                  className={mode === 'json' ? 'mode-btn active' : 'mode-btn'}
-                  aria-pressed={mode === 'json'}
-                  onClick={() => switchMode('json')}
-                  title="让模型直接输出完整 A2UI JSON，4B 模型成功率较低，仅用于对比"
-                >
-                  直出 JSON <small>实验</small>
-                </button>
+                <span className="mode-btn active">车机 HMI <small>素材</small></span>
               </div>
             </div>
 
@@ -1120,11 +1203,7 @@ export function App() {
               }}
               rows={3}
               maxLength={2000}
-              placeholder={
-                mode === 'hmi'
-                  ? '描述车机画面，例如：时速 45，1.2 公里后右转中山北路，加一个停车场标记'
-                  : '描述你想要的界面，例如：做一个带邮箱、密码和登录按钮的登录页'
-              }
+              placeholder="描述车机画面，例如：时速 45，1.2 公里后右转中山北路，加一个停车场标记"
               disabled={generating}
             />
 
@@ -1172,13 +1251,48 @@ export function App() {
                 {(generated.totalMs / 1000).toFixed(1)}s
               </span>
               <span className="pill">{generated.components.length} 个组件</span>
-              <span className="pill">{generated.attempts.length} 次尝试</span>
+              {generated.provider === 'resolver' && generated.resolver ? (
+                <>
+                  <span className="pill">
+                    {generated.resolver.tier === 'inference'
+                      ? '第二层 · 推理锚定'
+                      : generated.resolver.tier === 'library'
+                        ? '第一层 · 参考库命中'
+                        : generated.resolver.tier}
+                  </span>
+                  <span className="pill">{generated.resolver.screen ?? '临时版面'}</span>
+                  <span className="pill">
+                    置信度 {Number(generated.resolver.confidence ?? 0).toFixed(2)}
+                  </span>
+                  {generated.resolver.context ? (
+                    <span
+                      className={generated.resolver.context.followup ? 'pill pass' : 'pill'}
+                      title={
+                        generated.resolver.context.followup
+                          ? `已解析「${generated.resolver.context.followup.picked}」← 上一屏「${generated.resolver.context.followup.fromScreen ?? '—'}」`
+                          : '本句结合了最近对话'
+                      }
+                    >
+                      上下文 {generated.resolver.context.windowSize} 轮
+                      {generated.resolver.context.followup
+                        ? ` · 已解析「${generated.resolver.context.followup.picked}」`
+                        : ''}
+                    </span>
+                  ) : null}
+                </>
+              ) : (
+                <span className="pill">{generated.attempts.length} 次尝试</span>
+              )}
               <span className="pill">{modeLabel}</span>
               {typeof generated.usage?.total_tokens === 'number' && (
                 <span className="pill">{generated.usage.total_tokens} tokens</span>
               )}
               {generated.warnings.length > 0 && (
-                <span className="pill warn">{generated.warnings.length} warnings</span>
+                <span className="pill warn">
+                  {generated.provider === 'resolver'
+                    ? `参考库说明 ${generated.warnings.length} 条`
+                    : `${generated.warnings.length} warnings`}
+                </span>
               )}
             </div>
           )}
@@ -1236,14 +1350,27 @@ export function App() {
             {generated && (
               <details open>
                 <summary>
-                  模型输出
-                  {generated.mode === 'json'
-                    ? '（原始 JSON）'
-                    : generated.mode === 'hmi'
-                      ? '（车机界面块）'
-                      : '（语义块脚本）'}
+                  {generated.provider === 'resolver'
+                    ? '参考库检索（Excel 真值屏 · 版面不在请求里生成）'
+                    : '模型输出（车机界面块）'}
                 </summary>
-                <pre>{generated.script || '（空）'}</pre>
+                <pre>
+                  {generated.provider === 'resolver' && generated.resolver
+                    ? JSON.stringify(
+                        {
+                          层: generated.resolver.tier,
+                          屏: generated.resolver.screen,
+                          族: generated.resolver.genre,
+                          置信度: generated.resolver.confidence,
+                          降级: generated.resolver.degraded,
+                          证据: generated.resolver.evidence,
+                          说明: generated.resolver.reasons,
+                        },
+                        null,
+                        2,
+                      )
+                    : generated.script || '（空）'}
+                </pre>
               </details>
             )}
             <details open>
@@ -1256,6 +1383,8 @@ export function App() {
                 <pre>
                   {JSON.stringify(
                     {
+                      provider: generated.provider ?? 'model',
+                      resolver: generated.resolver,
                       attempts: generated.attempts,
                       warnings: generated.warnings,
                       errors: generated.errors,
@@ -1274,6 +1403,5 @@ export function App() {
           </section>
         </main>
       </div>
-    </MarkdownContext.Provider>
   );
 }

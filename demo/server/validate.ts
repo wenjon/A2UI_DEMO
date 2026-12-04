@@ -1,4 +1,4 @@
-import {CATALOG_ID, getCatalog, type ComponentSpec} from './catalog.ts';
+import {getCatalog, type ComponentSpec} from './catalog.ts';
 import {assetBox, getHmiRegistry, hmiAsset, hmiCatalogId, resolveAssetKey} from './hmi-registry.ts';
 
 export type ValidationResult = {
@@ -11,35 +11,6 @@ export type ValidationResult = {
 type Json = Record<string, any>;
 
 const COMPONENT_ALIASES: Record<string, string> = {
-  container: 'Column',
-  stack: 'Column',
-  view: 'Column',
-  box: 'Column',
-  form: 'Column',
-  vbox: 'Column',
-  hbox: 'Row',
-  flex: 'Row',
-  label: 'Text',
-  heading: 'Text',
-  title: 'Text',
-  paragraph: 'Text',
-  caption: 'Text',
-  textlabel: 'Text',
-  input: 'TextField',
-  textbox: 'TextField',
-  textinput: 'TextField',
-  img: 'Image',
-  picture: 'Image',
-  photo: 'Image',
-  btn: 'Button',
-  toggle: 'CheckBox',
-  switch: 'CheckBox',
-  select: 'ChoicePicker',
-  dropdown: 'ChoicePicker',
-  picker: 'ChoicePicker',
-  range: 'Slider',
-  datepicker: 'DateTimeInput',
-  dateinput: 'DateTimeInput',
   screen: 'HmiScreen',
   gauge: 'HmiSpeedometer',
   speedometer: 'HmiSpeedometer',
@@ -51,7 +22,6 @@ const COMPONENT_ALIASES: Record<string, string> = {
   hudtext: 'HmiText',
 };
 
-const PLACEHOLDER_IMAGE = 'https://picsum.photos/600/400';
 
 function asComponentList(parsed: unknown): unknown[] | null {
   if (Array.isArray(parsed)) return parsed;
@@ -121,50 +91,6 @@ function referencedIds(component: Json): {single: string[]; lists: string[]} {
   return {single, lists};
 }
 
-function applyDefaults(component: Json, spec: ComponentSpec, warnings: string[]) {
-  const has = (key: string) => component[key] !== undefined;
-  const set = (key: string, value: unknown, reason: string) => {
-    component[key] = value;
-    warnings.push(`${component.id}: 缺少 ${key}，已${reason}`);
-  };
-
-  switch (spec.name) {
-    case 'Text':
-      if (!has('text')) set('text', '', '补为空字符串');
-      break;
-    case 'Image':
-      if (!has('url')) set('url', PLACEHOLDER_IMAGE, '补为占位图');
-      break;
-    case 'Icon':
-      if (!has('name')) set('name', 'star', '补为 star');
-      break;
-    case 'Video':
-    case 'AudioPlayer':
-      break;
-    case 'Row':
-    case 'Column':
-    case 'List':
-      if (!has('children')) set('children', [], '补为空数组');
-      break;
-    case 'TextField':
-      if (!has('label')) set('label', '输入', '补为“输入”');
-      break;
-    case 'CheckBox':
-      if (!has('label')) set('label', '选项', '补为“选项”');
-      if (!has('value')) set('value', {path: '/checked'}, '绑定 /checked');
-      break;
-    case 'Slider':
-      if (!has('value')) set('value', {path: '/value'}, '绑定 /value');
-      if (!has('max')) set('max', 100, '补为 100');
-      break;
-    case 'DateTimeInput':
-      if (!has('value')) set('value', {path: '/date'}, '绑定 /date');
-      break;
-    default:
-      break;
-  }
-}
-
 function checkEnums(
   component: Json,
   spec: ComponentSpec,
@@ -188,17 +114,17 @@ function checkEnums(
 }
 
 function checkAction(component: Json, errors: string[]) {
-  if (component.component !== 'Button' && component.component !== 'HmiHotspot') return;
+  if (component.component !== 'HmiHotspot') return;
   const action = component.action;
   if (!isObject(action) || !isObject(action.event)) {
     errors.push(`${component.id}: ${component.component}.action 必须是 {"event":{"name":...}}`);
     return;
   }
   if (typeof action.event.name !== 'string' || !action.event.name.trim()) {
-    errors.push(`${component.id}: Button.action.event.name 必须是非空字符串`);
+    errors.push(`${component.id}: HmiHotspot.action.event.name 必须是非空字符串`);
   }
   if (action.event.context !== undefined && !isObject(action.event.context)) {
-    errors.push(`${component.id}: Button.action.event.context 必须是对象`);
+    errors.push(`${component.id}: HmiHotspot.action.event.context 必须是对象`);
   }
 }
 
@@ -405,7 +331,6 @@ export function normalizeComponents(parsed: unknown): ValidationResult {
       }
     }
 
-    applyDefaults(component, spec, warnings);
     checkEnums(component, spec, warnings);
     normalizeHmi(component, warnings, errors);
     for (const required of spec.required) {
@@ -439,17 +364,12 @@ export function normalizeComponents(parsed: unknown): ValidationResult {
     } else {
       const root: Json = {
         id: 'root',
-        component: 'Column',
+        component: 'HmiScreen',
         children: candidates.length ? candidates : [...components.keys()],
       };
       components.set('root', root);
-      warnings.push('没有 root，已自动包一层 Column 作为 root');
+      warnings.push('没有 root，已自动包一层 HmiScreen 作为 root');
     }
-  }
-
-  const root = components.get('root')!;
-  if (root.component === 'Button' || root.component === 'Text') {
-    // A bare leaf root still renders; no special handling required.
   }
 
   for (const component of components.values()) {
@@ -541,15 +461,12 @@ export function toMessages(
   components: Record<string, unknown>[],
   surfaceId: string,
 ): unknown[] {
-  const usesHmi = components.some(
-    component => typeof component.component === 'string' && component.component.startsWith('Hmi'),
-  );
   return [
     {
       version: 'v0.9',
       createSurface: {
         surfaceId,
-        catalogId: usesHmi ? hmiCatalogId() : CATALOG_ID,
+        catalogId: hmiCatalogId(),
         sendDataModel: true,
       },
     },

@@ -48,7 +48,7 @@
 块层四个入口 MUST 先 `warnings.push(resolved.warning)` 再判 `!resolved.key`：`hmi-blocks.ts:385`（ICON）、`:444`（POI）、`:491-492`（MAP）、`:548`（CONTROL）。
 `MAP` 当时是「先判 key，再在失败分支里塞告警」，替身成功的那条路径把告警整条丢掉。
 
-重试口径不变：只有 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空 会触发重问模型（`demo/server/generate.ts:320-333`）。因此替身告警永远不会把一次正常生成打成失败 —— 这条边界 MUST 保持，否则 2D 场景会因为「合法但用了替身」白白重试。
+重试口径不变：只有 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空 会触发重问模型（`demo/server/generate.ts`）。因此替身告警永远不会把一次正常生成打成失败 —— 这条边界 MUST 保持，否则 2D 场景会因为「合法但用了替身」白白重试。
 
 ## 6. HUD 正文：装不下就说装不下
 

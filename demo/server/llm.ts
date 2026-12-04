@@ -29,6 +29,16 @@ export type ChatResult = {
   ms: number;
 };
 
+/** App 本地模式的模型桥：WebView 里没有网络权限/Key，交给原生 OkHttp 去调 Ark。 */
+export type LlmBridge = (
+  messages: ChatMessage[],
+  options: {temperature?: number; maxTokens?: number; jsonMode?: boolean},
+) => Promise<ChatResult>;
+
+function llmBridge(): LlmBridge | undefined {
+  return (globalThis as Record<string, unknown>).__A2UI_LLM_BRIDGE__ as LlmBridge | undefined;
+}
+
 export async function chatCompletion(
   messages: ChatMessage[],
   options: {
@@ -38,6 +48,19 @@ export async function chatCompletion(
     jsonMode?: boolean;
   } = {},
 ): Promise<ChatResult> {
+  // 浏览器里先看原生桥：有桥就完全不发 fetch（CORS/Key 都不存在）。
+  const bridge = llmBridge();
+  if (bridge) {
+    const startedAt = Date.now();
+    const result = await bridge(messages, {
+      temperature: options.temperature ?? 0,
+      maxTokens: options.maxTokens ?? 2048,
+      jsonMode: options.jsonMode !== false,
+    });
+    if (!result.content || !result.content.trim()) throw new Error('本地桥返回了空内容');
+    return {content: result.content, usage: result.usage, ms: result.ms ?? Date.now() - startedAt};
+  }
+
   const started = Date.now();
   const signals = [AbortSignal.timeout(llmConfig.timeoutMs)];
   if (options.signal) signals.push(options.signal);
@@ -81,67 +104,6 @@ export async function chatCompletion(
   }
 
   return {content, usage: data.usage, ms: Date.now() - started};
-}
-
-export function parseModelOutput(text: string): {
-  value: unknown;
-  warnings: string[];
-  lineCount: number;
-} {
-  const warnings: string[] = [];
-  let body = text.trim();
-  const fenced = body.match(/```(?:json|jsonl)?\s*([\s\S]*?)```/i);
-  if (fenced) body = fenced[1].trim();
-
-  if (body.startsWith('{') || body.startsWith('[')) {
-    try {
-      return {value: JSON.parse(body), warnings, lineCount: 1};
-    } catch {
-      // Fall through to line-by-line parsing.
-    }
-  }
-
-  const objects: unknown[] = [];
-  const lines = body.split(/\r?\n/);
-  lines.forEach((rawLine, index) => {
-    let line = rawLine.trim();
-    if (!line) return;
-    line = line.replace(/^(?:[-*]\s+|\d+[.)]\s+)/, '');
-    const start = line.indexOf('{');
-    const end = line.lastIndexOf('}');
-    if (start < 0 || end <= start) {
-      warnings.push(`第 ${index + 1} 行没有 JSON 对象，已跳过`);
-      return;
-    }
-    line = line.slice(start, end + 1);
-
-    const attempts = [
-      line,
-      line.replace(/,\s*([}\]])/g, '$1'),
-      line.replace(/,\s*([}\]])/g, '$1').replace(/'/g, '"'),
-    ];
-    for (const candidate of attempts) {
-      try {
-        objects.push(JSON.parse(candidate));
-        if (candidate !== line) {
-          warnings.push(`第 ${index + 1} 行已自动修复引号/尾逗号`);
-        }
-        return;
-      } catch {
-        // Try the next repair.
-      }
-    }
-    warnings.push(`第 ${index + 1} 行不是合法 JSON，已跳过`);
-  });
-
-  if (objects.length === 0) {
-    throw new Error('模型输出中没有可解析的组件行');
-  }
-  return {
-    value: {components: objects},
-    warnings,
-    lineCount: objects.length,
-  };
 }
 
 export async function checkModel(): Promise<{

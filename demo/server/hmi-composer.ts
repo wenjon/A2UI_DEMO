@@ -426,6 +426,10 @@ function composeHud(ctx: ComposeContext): ComposedComponent[] {
   if (!cards.length) return out;
 
   const budget = capacityOf('hud', cards.length);
+  // 超过槽位容量（6）的卡不能悄悄消失：留一条告警，端上 / 日志都看得见。
+  if (cards.length > budget) {
+    ctx.warnings.push(`HUD 卡 ${cards.length} 张超过槽位容量 ${budget}，多出的 ${cards.length - budget} 张没画`);
+  }
   const gap = 16;
   // 高度按「实际要画的卡数」均分可用空间（原来把分母夹在 3，卡数 ≥4 时高度不缩，卡片会排到槽外）。
   const height = Math.min(150, Math.floor((rect.height - (budget - 1) * gap) / budget));
@@ -561,8 +565,16 @@ function composePlayer(ctx: ComposeContext): ComposedComponent[] {
  */
 function composeStage(ctx: ComposeContext): ComposedComponent[] {
   const out: ComposedComponent[] = [];
-  const fill = ctx.archetype === 'game' ? '#05070D' : '#04060A';
+  const fill =
+    ctx.archetype === 'game' ? '#05070D'
+      : ctx.archetype === 'stargaze' ? '#050914'
+        : '#04060A';
   out.push(panelComponent(ctx, {x: 0, y: 0, width: 1920, height: 1200, fill, radius: 0}));
+  if (ctx.archetype === 'stargaze') {
+    // 夜空底板必须先铺上：直接 return composeStargaze 会把这层 fill 丢掉，透出地图。
+    out.push(...composeStargaze(ctx));
+    return out;
+  }
   if (ctx.archetype !== 'game') return out;
 
   const game = (ctx.data.game ?? {}) as Record<string, unknown>;
@@ -594,6 +606,93 @@ function composeStage(ctx: ComposeContext): ComposedComponent[] {
   out.push(panelComponent(ctx, {x: 1740, y: 56, width: 120, height: 56, fill: 'rgba(255,255,255,0.08)', radius: 28}));
   out.push(textComponent(ctx, {literal: '退出', x: 1740, y: 68, width: 120, size: 22, align: 'center', font: 'cn', color: '#F4F8FF'}));
   out.push(hotspotComponent(ctx, {x: 1740, y: 56, width: 120, height: 56, action: 'exit_game', label: '退出游戏'}));
+  return out;
+}
+
+/** 观星：整屏夜空（星点 + 山脊剪影）+ 观测信息 + 天窗/遮光帘控制。 */
+function composeStargaze(ctx: ComposeContext): ComposedComponent[] {
+  const out: ComposedComponent[] = [];
+
+  // 星点：确定性分布，只铺在车控栏以上；亮星用大字号，暗星用小点。
+  const glyphs = ['·', '✦', '✧', '⋆'];
+  for (let i = 0; i < 96; i += 1) {
+    const bright = i % 11 === 0;
+    out.push(textComponent(ctx, {
+      literal: glyphs[i % glyphs.length],
+      x: 36 + ((i * 137) % 1848),
+      y: 60 + ((i * 79) % 880),
+      size: bright ? 20 : (i % 3 === 0 ? 14 : 10),
+      font: 'num',
+      color: bright ? '#F2F7FF' : (i % 4 === 0 ? '#C6D8FF' : '#8CA4DC'),
+    }));
+  }
+
+  // 山脊剪影压住底部，让星空像「从车窗往外看」。
+  out.push(panelComponent(ctx, {x: 0, y: 958, width: 1920, height: 242, fill: '#02040A', radius: 0}));
+  for (const [x, y, w] of [[0, 900, 260], [240, 928, 220], [440, 884, 210], [630, 936, 240], [860, 908, 180], [1030, 944, 300], [1320, 892, 210], [1510, 930, 250], [1740, 900, 180]]) {
+    out.push(panelComponent(ctx, {x, y, width: w, height: 1200 - y, fill: '#01030A', radius: 6}));
+  }
+
+  // 月亮与光晕：夜空里唯一的暖白焦点。
+  out.push(panelComponent(ctx, {x: 1444, y: 44, width: 272, height: 272, radius: 136, fill: 'rgba(150,180,255,0.035)'}));
+  out.push(panelComponent(ctx, {x: 1478, y: 78, width: 204, height: 204, radius: 102, fill: 'rgba(190,212,255,0.05)'}));
+  out.push(panelComponent(ctx, {x: 1532, y: 132, width: 96, height: 96, radius: 48, fill: '#E9F1FF'}));
+
+  // 北斗七星：七颗亮星 + 虚点连线，让纯星点里有个能认出来的星座。
+  const dipper: [number, number][] = [[960, 214], [1038, 246], [1116, 232], [1178, 296], [1156, 378], [1054, 410], [972, 378]];
+  for (let i = 0; i < dipper.length; i += 1) {
+    const [x, y] = dipper[i];
+    out.push(textComponent(ctx, {literal: '✦', x, y, size: i % 2 ? 18 : 22, font: 'num', color: '#EAF2FF'}));
+    if (i === 0) continue;
+    const [px, py] = dipper[i - 1];
+    for (let step = 1; step <= 4; step += 1) {
+      const t = step / 5;
+      out.push(textComponent(ctx, {literal: '·', x: Math.round(px + (x - px) * t), y: Math.round(py + (y - py) * t), size: 7, font: 'num', color: 'rgba(150,180,255,0.45)'}));
+    }
+  }
+
+  out.push(textComponent(ctx, {literal: '观星模式', x: 120, y: 64, size: 24, font: 'cn', color: '#7E93B4'}));  out.push(textComponent(ctx, {path: '/stargaze/title', x: 120, y: 100, size: 46, font: 'cn', color: '#F4F8FF'}));
+  out.push(textComponent(ctx, {path: '/stargaze/cover', x: 120, y: 176, size: 20, font: 'cn', color: '#8FA6C6'}));
+
+  // 左：观测信息
+  out.push(panelComponent(ctx, {x: 120, y: 288, width: 560, height: 360, fill: 'rgba(8,16,36,0.74)', radius: 28, border: 'rgba(120,160,255,0.28)'}));
+  const rows: [string, string, number][] = [
+    ['最佳时段', '/stargaze/window', 328],
+    ['银河方位', '/stargaze/direction', 436],
+    ['流星雨', '/stargaze/meteor', 544],
+  ];
+  for (const [label, path, y] of rows) {
+    out.push(textComponent(ctx, {literal: label, x: 152, y, size: 20, font: 'cn', color: '#8FB8FF'}));
+    out.push(textComponent(ctx, {path, x: 152, y: y + 34, size: 30, font: 'cn', color: '#E8F0FF'}));
+  }
+
+  // 右：今晚可见的星数 + 云量
+  out.push(panelComponent(ctx, {x: 1280, y: 288, width: 520, height: 220, fill: 'rgba(10,20,44,0.78)', radius: 28, border: 'rgba(120,160,255,0.22)'}));
+  out.push(textComponent(ctx, {literal: '今晚可见', x: 1312, y: 320, size: 20, font: 'cn', color: '#8FB8FF'}));
+  out.push(textComponent(ctx, {path: '/stargaze/visible', x: 1312, y: 352, size: 64, font: 'num', color: '#FFFFFF'}));
+  out.push(textComponent(ctx, {literal: '颗 · 6 等星以上', x: 1412, y: 386, size: 20, font: 'cn', color: '#9FB4D4'}));
+  out.push(textComponent(ctx, {literal: '云量', x: 1312, y: 442, size: 20, font: 'cn', color: '#8FB8FF'}));
+  out.push(textComponent(ctx, {path: '/stargaze/cloud', x: 1364, y: 438, size: 26, font: 'num', color: '#DCE7F8'}));
+
+  // 底部：天窗 / 遮光帘 / 投影 / 退出（热区 220×56，文字水平垂直都居中）
+  const controls: [string, string][] = [
+    ['天窗全开', 'open_sunroof'],
+    ['遮光帘 20%', 'dim_shade'],
+    ['星空投影', 'star_projection'],
+    ['关闭观星', 'exit_stargaze'],
+  ];
+  controls.forEach(([caption, action], index) => {
+    const x = 484 + index * 244;
+    out.push(panelComponent(ctx, {
+      x, y: 990, width: 220, height: 56, radius: 28,
+      fill: index === 0 ? 'rgba(61,123,255,0.22)' : 'rgba(255,255,255,0.06)',
+      border: index === 0 ? 'rgba(91,155,255,0.4)' : undefined,
+    }));
+    out.push(textComponent(ctx, {literal: caption, x, y: 1004, width: 220, size: 22, align: 'center', font: 'cn', color: index === 0 ? '#DCE7F8' : '#F4F8FF'}));
+    // 不要再给热区传 label：HmiHotspot 会把 label 画出来，和上面这行文字叠成双份。
+    out.push(hotspotComponent(ctx, {x, y: 990, width: 220, height: 56, action}));
+  });
+
   return out;
 }
 

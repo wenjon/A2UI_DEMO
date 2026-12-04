@@ -5,21 +5,25 @@
  * including that different scenes really compile into different component trees.
  */
 import {compileHmiBlocks, fallbackHmiComponents, parseHmiBlocks, variantFromRequest} from './hmi-blocks.ts';
-import {archetypeFromRequest} from './hmi-archetypes.ts';
+import {archetypeFromRequest, matchArchetype} from './hmi-archetypes.ts';
+import {chooseChannel} from './hmi-channel.ts';
+import {cardsZone, compileFreeform, isKnownAction, parseFreeElements, validateFreeElements} from './hmi-freeform.ts';
+import {buildFreeSystemPrompt} from './prompt.ts';
 import {
   applySimPatch,
   explicitFromBlocks,
   SIM_PRESET_NAMES,
+  simActionToControls,
   simControl,
   simMergeHmiData,
   simPresetList,
   simSnapshot,
 } from './hmi-sim.ts';
-import {getHmiRegistry, hmiAsset, hmiAssetsOfGroup, hmiSlot} from './hmi-registry.ts';
+import {getHmiRegistry, hmiAsset, hmiAssetsOfGroup, hmiComponentSpecs, hmiSlot, promptAssetText, resolveAssetKey} from './hmi-registry.ts';
 import {normalizeComponents, toMessages, validateGeometry} from './validate.ts';
 import {compileSceneSpec, normalizeSceneSpec} from './scene-spec.ts';
 import {factsToData, parseIntent} from './intent.ts';
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 
 let failures = 0;
 
@@ -68,6 +72,22 @@ console.log('\n0. 注册表：素材 + 部件 + 槽位');
   const gauge = hmiSlot('gauge');
   check('gauge 槽位按描边出血算成 106×106', gauge?.rect.width === 106 && gauge?.rect.height === 106, gauge?.rect);
   check('每个槽位都有 capacity', Object.values(registry.slots).every(slot => typeof slot.capacity === 'number' && slot.capacity > 0), Object.keys(registry.slots));
+
+  // 提示词按变体给素材名：2D 要能看到 2D 控件名，否则 json 路线的模型只能瞎写。
+  const prompt2d = promptAssetText('2d');
+  check('2D 提示词带 2D 控件名', prompt2d.includes('2d-defrost') && prompt2d.includes('2d-temp-driver'), prompt2d);
+  check('2D 提示词不再列 3D 素材', !prompt2d.includes('poi-parking-3d') && !prompt2d.includes('speedometer-3d-plate'), prompt2d);
+  check('2D 提示词没有把整条车控底板当控件', !prompt2d.includes('2d-main-control-bar-light'), prompt2d);
+  // 名字换变体：模型写 2D 名，3D 画面也要认。
+  check('2d-defrost 在 3d 画面换回 3d-defrost', resolveAssetKey('2d-defrost', '3d').key === '3d-defrost', resolveAssetKey('2d-defrost', '3d'));
+  check('2d-defrost 在 2d 画面就是它自己', resolveAssetKey('2d-defrost', '2d').key === '2d-defrost', resolveAssetKey('2d-defrost', '2d'));
+  // 「地标」这类词走别名表：2D 有图钉，3D 没有对应素材就老实说未知（别乱指）。
+  check('地标 在 2d 画面落到 poi-pin-2d', resolveAssetKey('地标', '2d').key === 'poi-pin-2d', resolveAssetKey('地标', '2d'));
+  const pin3d = resolveAssetKey('地标', '3d');
+  check('地标 在 3d 画面给未知素材而不是乱指', pin3d.key === null && String(pin3d.warning).includes('未知素材'), pin3d);
+  // 原稿专名也进别名表：模型/用户写「万达广场」「山河花园」时能落到对应的语义 POI。
+  check('万达广场 落到 poi-mall（两变体都有）', resolveAssetKey('万达广场', '2d').key === 'poi-mall-2d' && resolveAssetKey('万达广场', '3d').key === 'poi-mall-3d', [resolveAssetKey('万达广场', '2d'), resolveAssetKey('万达广场', '3d')]);
+  check('山河花园 落到 poi-garden（两变体都有）', resolveAssetKey('山河花园', '2d').key === 'poi-garden-2d' && resolveAssetKey('山河花园', '3d').key === 'poi-garden-3d', [resolveAssetKey('山河花园', '2d'), resolveAssetKey('山河花园', '3d')]);
 }
 
 console.log('\n1. 什么都不写（模型失败也要有车机画面）');
@@ -137,6 +157,12 @@ console.log('\n3. 不同场景 → 不同界面（这是这次要证明的事）
   const arrival = compiled[4].result;
   check('到达：保留导航卡', (rootOf(arrival)?.slots as string[])?.includes('nav'), rootOf(arrival)?.slots);
   check('到达：不画地图按钮组/缩放', !(rootOf(arrival)?.slots as string[])?.includes('buttons'), rootOf(arrival)?.slots);
+
+  // 两套中文提示会撞车：带「到达」的句子即使顺带提了停车场，也按到达排（先到先得，不是谁匹配得多）。
+  check('「快到了，旁边是停车场」按到达处理', archetypeFromRequest('快到了，旁边是停车场') === 'arrival', archetypeFromRequest('快到了，旁边是停车场'));
+  check('「到达了，找个地方停车」也按到达', archetypeFromRequest('到达了，找个地方停车') === 'arrival', archetypeFromRequest('到达了，找个地方停车'));
+  const parkOnly = compile('', '附近有停车场吗');
+  check('纯停车场句子仍按找车位', archetypeFromRequest('附近有停车场吗') === 'parking' && (rootOf(parkOnly)?.slots as string[])?.includes('hud'), archetypeFromRequest('附近有停车场吗'));
 }
 
 console.log('\n4. 常见写法：SPEED / NAV / POI / CONTROL / LABEL / STATUS');
@@ -287,6 +313,12 @@ console.log('\n7. CARD：在 HUD 区新加一张卡');
   const hudSlot = hmiSlot('hud');
   const panel = panels[0];
   check('卡片落在 hud 槽位范围内', panel.x >= hudSlot?.rect.x && panel.y >= hudSlot?.rect.y, [panel?.x, panel?.y, hudSlot?.rect]);
+
+  // 槽位容量 6：多出来的卡不能悄悄消失，必须留一条说得清的告警（之前是 slice 掉静默）。
+  const many = compile(Array.from({length: 8}, (_, index) => `CARD 卡 ${index + 1} 正文`).join('\n'), '找车位');
+  const cardHotspots = of(many, 'HmiHotspot').filter(component => (component.action as Json)?.event?.name === 'select_card').length;
+  check('8 张卡只画得下 6 张', cardHotspots === (hmiSlot('hud')?.capacity ?? 0), [cardHotspots, hmiSlot('hud')?.capacity]);
+  check('超出的卡留了可断言的告警', many.compiled.warnings.some(warning => warning.includes('超过槽位容量')), many.compiled.warnings);
 }
 
 console.log('\n8. 按需地图覆盖物');
@@ -535,6 +567,44 @@ console.log('\n17. 模拟车控：派生数跟着重算，非法指令给明确�
   check('给油车发 SOC 指令会被挡下并说明', fuelSoc.errors.length === 1 && fuelSoc.errors[0].includes('fuel-city'), fuelSoc.errors);
 }
 
+console.log('\n17b. 端上热区动作 → 模拟车控：两套词表的翻译，换算不到控制域要说明原因');
+{
+  const base = simSnapshot('city-cruise', 300);
+  const raise = simActionToControls({name: 'raise_temp', context: {side: 'driver', delta: 1}}, base);
+  check('raise_temp 按当前值 +1（24° → 25°）', raise.controls.length === 1 && raise.controls[0].key === 'driverSetC' && raise.controls[0].value === 25, raise.controls);
+  check('提示语就是画面上会变的那句', raise.note === '主驾温度 25°', raise.note);
+
+  // 温度上限与端上一致（16–30）：已经 30° 就停在 30°，不下发越界值。
+  const capped = simActionToControls({name: 'raise_temp', context: {side: 'passenger', delta: 1}}, simSnapshot('city-cruise', 300));
+  const hot = simActionToControls({name: 'raise_temp', context: {side: 'driver', delta: 1}}, {...base});
+  check('副驾走 passengerSetC，不碰主驾', capped.controls[0].key === 'passengerSetC' && capped.controls[0].value === 23, capped.controls);
+
+  const defrost = simActionToControls({name: 'toggle_defrost'}, base);
+  check('toggle_defrost 翻成 climate.defrost 的绝对值', defrost.controls.length === 1 && defrost.controls[0].key === 'defrost' && defrost.controls[0].value === !base.climate.defrost, defrost.controls);
+
+  const seat = simActionToControls({name: 'toggle_seat_heat', context: {side: 'passenger'}}, base);
+  check('座椅加热按边选 seatHeatPassenger 且从 0 变 1 档', seat.controls[0].key === 'seatHeatPassenger' && seat.controls[0].value === 1, seat.controls);
+
+  const fan = simActionToControls({name: 'cycle_fan_level', context: {max: 4}}, base);
+  check('风量按 4 档循环（2 → 3）', fan.controls[0].key === 'fanLevel' && fan.controls[0].value === 3, fan.controls);
+
+  const volume = simActionToControls({name: 'cycle_volume', context: {max: 100}}, base);
+  check('音量每步 +10（32 → 42）', volume.controls[0].key === 'volume' && volume.controls[0].value === 42, volume.controls);
+
+  const play = simActionToControls({name: 'toggle_play'}, base);
+  check('播放/暂停翻成 media.playback 枚举', play.controls[0].key === 'playback' && /暂停|播放中/.test(String(play.controls[0].value)), play.controls);
+
+  const zoom = simActionToControls({name: 'zoom_in'}, base);
+  check('没有对应控制域的动作给 skipped 而不是乱下发', zoom.controls.length === 0 && typeof zoom.skipped === 'string' && zoom.skipped.includes('控制域'), zoom);
+  const unknown = simActionToControls({name: 'make_me_a_coffee'}, base);
+  check('没见过的动作也带名字说明', unknown.controls.length === 0 && String(unknown.skipped).includes('make_me_a_coffee'), unknown.skipped);
+
+  // 翻译出来的值必须能过白名单（否则 /api/sim/action 会 502）：直接拿 simControl 跑一遍。
+  const applied = simControl('city-cruise', 300, [raise.controls[0], defrost.controls[0], volume.controls[0], play.controls[0]]);
+  check('翻译出的指令全部能被 simControl 接受', applied.errors.length === 0 && applied.applied.length === 4, applied);
+  check('跑完之后画面读数真的变了（25° / 除霜开 / 音量 42）', applied.snapshot.climate.driverSetC === 25 && applied.snapshot.climate.defrost === true && applied.snapshot.media.volume === 42, [applied.snapshot.climate.driverSetC, applied.snapshot.climate.defrost, applied.snapshot.media.volume]);
+}
+
 console.log('\n18. 局部按钮的子界面：每个会开界面的热区都预生成，且只有一层');
 {
   // 五个原型各来一场：每场都该有子界面清单，而且清单里的每一张界面都要能独立编译出来。
@@ -668,6 +738,17 @@ console.log('\n18. 局部按钮的子界面：每个会开界面的热区都预�
     hotspots: of(panel, 'HmiHotspot').length,
   });
 
+  // 「MODE 整块 可点」：整块外观，但热区借部件级那套（47 号示例就是这条）。
+  const tappable = compile('MODE 整块 可点\nSCREEN 3d navigation\nSPEED 45\nNAV 268米后 进入 世纪大道西辅路\nROUTE 20 36\nSTATUS 10:21', '导航中：时速 45，整块挂件也要能点');
+  const panelsOf = (r: {normalized: {components: Json[]}}) => of(r, 'HmiStatusBar').length + of(r, 'HmiNavInstruction').length
+    + of(r, 'HmiRouteInfo').length + of(r, 'HmiSpeedometer').length + of(r, 'HmiMapButtons').length
+    + of(r, 'HmiZoomControl').length + of(r, 'HmiRouteProgress').length + of(r, 'HmiControlBar').length;
+  check('MODE 整块 可点：8 个整块挂件还在（没有退回部件级）', panelsOf(tappable) === 8, {panels: panelsOf(tappable)});
+  check('MODE 整块 可点：热区和部件级同款（≥15 个）', of(tappable, 'HmiHotspot').length >= 15, of(tappable, 'HmiHotspot').length);
+  check('MODE 整块 可点：点下去会开的子界面照样登记', ((tappable.normalized.components.find(c => c.id === 'root')?.childScenes ?? []) as ChildScene[]).length >= 3, {
+    children: ((tappable.normalized.components.find(c => c.id === 'root')?.childScenes ?? []) as ChildScene[]).length,
+  });
+
   // 落盘的示例产物也要对得上：`childScenes` 是组件属性，被 normalizeComponents 剥掉过一次，
   // 这个回归必须守在产物层面（编译出来的清单对、文件里的清单也得在）。
   const expectedChildren: [string, number][] = [
@@ -678,6 +759,9 @@ console.log('\n18. 局部按钮的子界面：每个会开界面的热区都预�
     ['44_hmi-media.json', 5],
     ['45_hmi-climate.json', 5],
     ['46_hmi-navigation-panel.json', 0],
+    ['47_hmi-navigation-panel-tappable.json', 5],
+    ['48_hmi-free-cards.json', 5],
+    ['49_hmi-free-fallback.json', 5],
   ];
   const onDisk = expectedChildren.map(([file, want]) => {
     let root: Json | undefined;
@@ -832,6 +916,497 @@ console.log('\n20. 意图层 / SceneSpec / 几何闸');
   const badGeometry = validateGeometry(bad.components);
   check('几何闸抓越界', badGeometry.errors.some(error => error.includes('越界')), badGeometry.errors);
   check('几何闸抓过小热区', badGeometry.errors.some(error => error.includes('44×44')), badGeometry.errors);
+}
+
+console.log('\n21. 自由通道：通道决策 / FREE 块 / 回退与 notice');
+{
+  const cases: [string, 'auto' | 'template' | 'free' | undefined, string][] = [
+    ['导航中，剩余 12 公里 25 分钟，车速 88', 'auto', 'template'],
+    ['空调调到 26 度，风量 2 档', 'auto', 'template'],
+    ['自定义一个充电等待界面', 'auto', 'free'],
+    ['充完电等 20 分钟', 'auto', 'free'],
+    ['导航中', 'free', 'free'],
+    ['随便什么', 'template', 'template'],
+  ];
+  for (const [request, explicit, want] of cases) {
+    check(`通道决策 ${explicit ?? 'auto'} / ${request.slice(0, 12)}`, chooseChannel(request, explicit).channel === want, chooseChannel(request, explicit));
+  }
+  check('matchArchetype 能区分没命中', matchArchetype('充完电等 20 分钟').matched === false && matchArchetype('导航中').matched === true, {
+    miss: matchArchetype('充完电等 20 分钟'),
+    hit: matchArchetype('导航中'),
+  });
+  check('cardsZone 与注册表一致', JSON.stringify(cardsZone()) === JSON.stringify({x: 600, y: 140, w: 1060, h: 420}), cardsZone());
+  const goodFree = parseFreeElements(JSON.stringify({elements: [
+    {kind: 'panel', x: 16, y: 16, w: 320, h: 160},
+    {kind: 'text', x: 32, y: 80, w: 200, text: '充电中', size: 30},
+    {kind: 'hotspot', x: 240, y: 104, w: 72, h: 48, action: 'custom:start_charging', label: '开始充电'},
+  ]}));
+  check('parseFreeElements 读出 3 个元素', goodFree.elements.length === 3 && goodFree.warnings.length === 0, goodFree);
+  check('坏的 JSON 只告警不抛', parseFreeElements('{oops').warnings[0]?.includes('free_bad_json') === true, parseFreeElements('{oops'));
+  check('校验能报 free_bad_json', parseFreeElements('{oops').warnings.some(w => w.includes('free_bad_json')));
+  const bads: [string, unknown][] = [
+    ['free_out_of_zone', {elements: [{kind: 'panel', x: 900, y: 16, w: 320, h: 100}]}],
+    ['free_overlap', {elements: [
+      {kind: 'panel', x: 16, y: 16, w: 320, h: 160},
+      {kind: 'panel', x: 32, y: 32, w: 320, h: 160},
+    ]}],
+    ['free_unknown_asset', {elements: [{kind: 'asset', x: 16, y: 16, w: 64, h: 64, asset: '3d-nope'}]}],
+    ['free_bad_action', {elements: [{kind: 'hotspot', x: 16, y: 16, w: 72, h: 48, action: 'hack'}]}],
+    ['free_too_many', {elements: new Array(9).fill(null).map((_, i) => ({kind: 'panel', x: 24 + i * 104, y: 24, w: 80, h: 24}))}],
+    ['free_bad_size', {elements: [{kind: 'hotspot', x: 16, y: 16, w: 30, h: 30, action: 'custom:go'}]}],
+  ];
+  for (const [code, payload] of bads) {
+    const parsed = parseFreeElements(JSON.stringify(payload));
+    const issues = validateFreeElements(parsed.elements, {variant: '3d'});
+    check(`校验能报 ${code}`, issues.some(issue => issue.code === code), {issues, warnings: parsed.warnings});
+  }
+  const goodIssues = validateFreeElements(goodFree.elements, {variant: '3d'});
+  check('合法样本校验零 issue（panel 与内部内容不算重叠）', goodIssues.length === 0, goodIssues);
+  const tooMany = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: new Array(9).fill(null).map((_, i) => ({kind: 'panel', x: 24 + i * 104, y: 24, w: 80, h: 24}))})).elements,
+    {variant: '3d'},
+  );
+  check('free_too_many 只报一条（9 个互不重叠的小元素）', tooMany.length === 1, tooMany);
+  const bindBad = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'hotspot', x: 16, y: 16, w: 72, h: 48, action: 'open_media', bind: 'state/x'}]})).elements,
+    {variant: '3d'},
+  );
+  check('bind 不是 /state/ 报 free_bad_action', bindBad.some(issue => issue.code === 'free_bad_action'), bindBad);
+  const bindEmpty = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'hotspot', x: 16, y: 16, w: 72, h: 48, action: 'open_media', bind: ''}]})).elements,
+    {variant: '3d'},
+  );
+  check('bind 空串也报 free_bad_action', bindEmpty.some(issue => issue.code === 'free_bad_action'), bindEmpty);
+  const wrongVariant = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'asset', x: 16, y: 16, w: 64, h: 64, asset: '3d-music'}]})).elements,
+    {variant: '2d'},
+  );
+  check('asset 变体不符报 free_unknown_asset', wrongVariant.some(issue => issue.code === 'free_unknown_asset'), wrongVariant);
+  for (const size of [12, 80]) {
+    const fontBad = validateFreeElements(
+      parseFreeElements(JSON.stringify({elements: [{kind: 'text', x: 16, y: 16, w: 200, text: 'x', size}]})).elements,
+      {variant: '3d'},
+    );
+    check(`text size ${size} 报 free_bad_size`, fontBad.some(issue => issue.code === 'free_bad_size'), fontBad);
+  }
+  const zeroWidth = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'panel', x: 16, y: 16, w: 0, h: 100}]})).elements,
+    {variant: '3d'},
+  );
+  check('panel w=0 报 free_bad_size', zeroWidth.some(issue => issue.code === 'free_bad_size'), zeroWidth);
+  const snapZero = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'panel', x: 16, y: 16, w: 1, h: 100}]})).elements,
+    {variant: '3d'},
+  );
+  check('panel w=1 吸附后变 0 报 free_bad_size', snapZero.some(issue => issue.code === 'free_bad_size'), snapZero);
+  const zeroHotspot = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'hotspot', x: 16, y: 16, w: 1, h: 1, action: 'hack'}]})).elements,
+    {variant: '3d'},
+  );
+  check('0 尺寸元素不早退：仍报 free_bad_action', zeroHotspot.some(issue => issue.code === 'free_bad_size') && zeroHotspot.some(issue => issue.code === 'free_bad_action'), zeroHotspot);
+  const textPair = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [
+      {kind: 'text', x: 16, y: 16, w: 200, text: 'a', size: 30},
+      {kind: 'text', x: 16, y: 16, w: 200, text: 'b', size: 30},
+    ]})).elements,
+    {variant: '3d'},
+  );
+  check('text 用 1.3 倍字号高度参与重叠', textPair.some(issue => issue.code === 'free_overlap'), textPair);
+  const unequal = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [
+      {kind: 'panel', x: 16, y: 16, w: 400, h: 100},
+      {kind: 'panel', x: 266, y: 16, w: 100, h: 100},
+    ]})).elements,
+    {variant: '3d'},
+  );
+  check('重叠比例按较小面积算（交集 / 较小面积）', unequal.some(issue => issue.code === 'free_overlap'), unequal);
+  const multiCode = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'hotspot', x: 16, y: 16, w: 30, h: 30, action: 'hack'}]})).elements,
+    {variant: '3d'},
+  );
+  check('同元素多码：尺寸 + 动作', multiCode.some(issue => issue.code === 'free_bad_size') && multiCode.some(issue => issue.code === 'free_bad_action'), multiCode);
+  const textWithH = [5, 400].map(h => validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'text', x: 32, y: 32, w: 200, size: 28, h, text: 'x'}]})).elements,
+    {variant: '3d'},
+  ));
+  check('text 高度不读元素 h（h:5 与 h:400 都零 issue）', textWithH.every(issues => issues.length === 0), textWithH);
+  const orderedIssues = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [
+      {kind: 'panel', x: 900, y: 16, w: 320, h: 100},
+      {kind: 'panel', x: 16, y: 16, w: 160, h: 160},
+      {kind: 'panel', x: 32, y: 32, w: 160, h: 160},
+      {kind: 'asset', x: 16, y: 200, w: 64, h: 64, asset: '3d-nope'},
+      {kind: 'hotspot', x: 16, y: 280, w: 30, h: 30, action: 'hack'},
+    ]})).elements,
+    {variant: '3d'},
+  );
+  const firstOrder = orderedIssues.map(issue => issue.code).filter((code, i, all) => all.indexOf(code) === i);
+  check(
+    '码首次出现顺序：区域 → 尺寸 → 重叠 → 素材 → 动作',
+    JSON.stringify(firstOrder) === JSON.stringify(['free_out_of_zone', 'free_bad_size', 'free_overlap', 'free_unknown_asset', 'free_bad_action']),
+    orderedIssues,
+  );
+  check(
+    'isKnownAction：补登记动作在册，lower_temp 未登记',
+    ['toggle_heater', 'cycle_fan_level', 'raise_temp', 'select_card', 'select_poi', 'custom:start_charging'].every(name => isKnownAction(name))
+      && !isKnownAction('lower_temp'),
+  );
+  let freeId = 0;
+  const compiledFree = compileFreeform(goodFree.elements, {variant: '3d', nextId: prefix => `${prefix}-${++freeId}`});
+  check('自由元素编译成 3 个组件', compiledFree.components.length === 3 && compiledFree.issues.length === 0, compiledFree.issues);
+  check('nextId 唯一：3 个组件 id 不重复', new Set(compiledFree.components.map(component => component.id)).size === 3, compiledFree.components.map(component => component.id));
+  const [panel, label, hotspot] = compiledFree.components as Record<string, unknown>[];
+  const hotspotAction = hotspot?.action as {event?: {name?: unknown; context?: unknown}} | undefined;
+  const hotspotContext = hotspotAction?.event?.context;
+  check('坐标 = 区域偏移 600/140 + 吸附（16 → 16）', panel?.x === 616 && panel?.y === 156 && panel?.width === 320 && panel?.height === 160, panel);
+  check(
+    '文字不输出 catalog 没有的 height、热区动作原样',
+    label?.size === 30 && label?.x === 632 && label?.y === 220 && !label?.hasOwnProperty('height')
+      && hotspot?.width === 72 && hotspot?.height === 48
+      && hotspotAction?.event?.name === 'custom:start_charging'
+      && typeof hotspotContext === 'object' && hotspotContext !== null,
+    {label, hotspot},
+  );
+  const freeBadZone = compileFreeform(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'panel', x: 900, y: 16, w: 320, h: 100}]})).elements,
+    {variant: '3d', nextId: prefix => `${prefix}-bad`},
+  );
+  check('失败路径：越界元素不编译、回传 free_out_of_zone', freeBadZone.components.length === 0 && freeBadZone.issues.some(issue => issue.code === 'free_out_of_zone'), freeBadZone);
+  const textPathBad = validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'text', x: 32, y: 32, w: 200, size: 28, path: 'heater'}]})).elements,
+    {variant: '3d'},
+  );
+  check('text path 不是绝对数据路径报 free_bad_action', textPathBad.some(issue => issue.code === 'free_bad_action'), textPathBad);
+  const textPaths = ['/charging/eta', '/nav/distance'];
+  const pathIssues = textPaths.map(path => validateFreeElements(
+    parseFreeElements(JSON.stringify({elements: [{kind: 'text', x: 32, y: 32, w: 200, size: 28, path}]})).elements,
+    {variant: '3d'},
+  ));
+  let pathId = 0;
+  const pathCompiled = compileFreeform(
+    parseFreeElements(JSON.stringify({elements: [
+      {kind: 'text', x: 32, y: 32, w: 200, size: 28, path: '/charging/eta'},
+      {kind: 'text', x: 240, y: 32, w: 200, size: 28, path: '/nav/distance'},
+    ]})).elements,
+    {variant: '3d', nextId: prefix => `${prefix}-${++pathId}`},
+  );
+  check(
+    'text path 接受 /charging/eta 与 /nav/distance，编译成数据绑定',
+    pathIssues.every(issues => issues.length === 0)
+      && pathCompiled.components.length === 2 && pathCompiled.issues.length === 0
+      && (pathCompiled.components[0]?.text as {path?: unknown} | undefined)?.path === '/charging/eta'
+      && (pathCompiled.components[1]?.text as {path?: unknown} | undefined)?.path === '/nav/distance',
+    {pathIssues, components: pathCompiled.components},
+  );
+  const freeBind = compile('FREE {"elements":[{"kind":"hotspot","x":16,"y":16,"w":72,"h":48,"action":"custom:start_charging","bind":"/state/charging"}]}', '小憩 30 分钟');
+  check(
+    '自由热区 bind 在 data.state 里补了 false 初值',
+    (freeBind.compiled.data.state as Record<string, unknown> | undefined)?.charging === false,
+    freeBind.compiled.data.state,
+  );
+  let orderCounter = 0;
+  const panelLater = compileFreeform(
+    parseFreeElements(JSON.stringify({elements: [
+      {kind: 'text', x: 32, y: 32, w: 200, text: '充电中', size: 28},
+      {kind: 'panel', x: 16, y: 16, w: 320, h: 160},
+    ]})).elements,
+    {variant: '3d', nextId: prefix => `${prefix}-${orderCounter += 1}`},
+  );
+  check(
+    'panel 编译期前置：声明在后的 panel 也先输出，且零 issue',
+    panelLater.issues.length === 0 && panelLater.components[0]?.component === 'HmiPanel' && panelLater.components[1]?.component === 'HmiText',
+    panelLater.components.map(component => [component.id, component.component]),
+  );
+  const screenSpec = hmiComponentSpecs().get('HmiScreen');
+  check('HmiScreen 登记了 notice / fallback', screenSpec?.allowedProps.has('notice') === true && screenSpec?.allowedProps.has('fallback') === true, {
+    notice: screenSpec?.allowedProps.has('notice'),
+    fallback: screenSpec?.allowedProps.has('fallback'),
+  });
+  const freeOk = compile('MODE 组装\nFREE {"elements":[{"kind":"panel","x":16,"y":16,"w":320,"h":160},{"kind":"text","x":32,"y":80,"w":200,"text":"充电中","size":30}]}\nSPEED 45', '小憩 30 分钟');
+  check('FREE 块进了组件树', freeOk.compiled.components.some(c => c.component === 'HmiPanel' && String(c.id).startsWith('free')) && freeOk.compiled.fallback === undefined && freeOk.compiled.data.cards === undefined && freeOk.normalized.components.some(c => /^free\d+$/.test(String(c.id))), freeOk.compiled.fallback);
+  const freeBad = compile('FREE {"elements":[{"kind":"hotspot","x":16,"y":16,"w":30,"h":30,"action":"nope"}]}', '小憩 30 分钟');
+  const badRoot = freeBad.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  const badCodes = (badRoot.fallback as {codes?: string[]} | undefined)?.codes ?? [];
+  check('坏的自由层回退模板并写 notice/fallback', (badRoot.notice as {text: string})?.text === '没识别出这个场景，已用最接近的模板（小憩）' && badCodes.includes('free_bad_size'), {notice: badRoot.notice, fallback: badRoot.fallback});
+  check('失败时卡片区回退给骨架卡（小憩原型有卡）', Array.isArray((freeBad.compiled.data as Record<string, unknown>).cards), (freeBad.compiled.data as Record<string, unknown>).cards);
+  const goodFreeRoot = freeOk.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  check('成功路径没有 notice/fallback', goodFreeRoot.notice === undefined && goodFreeRoot.fallback === undefined, goodFreeRoot.notice);
+  const freeWithCard = compile('FREE {"elements":[{"kind":"panel","x":16,"y":16,"w":320,"h":160},{"kind":"text","x":32,"y":80,"w":200,"text":"充电中","size":30}]}\nCARD 附近停车场 3 处', '导航中');
+  const freeWithCardRoot = freeWithCard.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  const freeWithCardSlots = (freeWithCardRoot.slots as string[] | undefined) ?? [];
+  check(
+    '自由成功 + 显式 CARD：hud 槽不加回、无假告警、有「未画出」说明、data.cards 为空',
+    !freeWithCardSlots.includes('hud')
+      && !freeWithCard.compiled.warnings.some(w => w.includes('已自动加回'))
+      && freeWithCard.compiled.warnings.some(w => w.includes('未画出'))
+      && (freeWithCard.compiled.data as Record<string, unknown>).cards === undefined,
+    {slots: freeWithCardSlots, warnings: freeWithCard.compiled.warnings, cards: (freeWithCard.compiled.data as Record<string, unknown>).cards},
+  );
+  const normalizedNotice = compileSceneSpec({
+    version: 'scene-v1', archetype: 'navigation', variant: '3d', slots: {}, data: {},
+    freeform: {zone: 'cards', elements: [{kind: 'hotspot', x: 16, y: 16, w: 30, h: 30, action: 'custom:ok'}]},
+  });
+  check('scene-spec 的自由层失败也带 notice', ((normalizedNotice.components.find(c => c.id === 'root') as Record<string, unknown>)?.notice as {text: string} | undefined)?.text.includes('没识别出') === true, normalizedNotice.issues);
+  const freeMessages = toMessages(freeBad.normalized.components, 'selftest');
+  check('notice 在 messages 里（因此 /api/push 能带过去）', JSON.stringify(freeMessages).includes('没识别出这个场景') === true);
+  const freePartial = compile('FREE {"elements":[{"kind":"button"},{"kind":"panel","x":16,"y":16,"w":320,"h":160}]}', '小憩 30 分钟');
+  const partialRoot = freePartial.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  const partialCodes = (partialRoot.fallback as {codes?: string[]} | undefined)?.codes ?? [];
+  check('非法元素不再假成功：整行作废、回退骨架卡并写 notice', !freePartial.compiled.components.some(c => /^free\d+$/.test(String(c.id))) && (partialRoot.notice as {text: string} | undefined) !== undefined && partialCodes.includes('free_bad_json') && Array.isArray((freePartial.compiled.data as Record<string, unknown>).cards), {notice: partialRoot.notice, fallback: partialRoot.fallback, cards: (freePartial.compiled.data as Record<string, unknown>).cards});
+  const freeDedup = compile('FREE {"elements":[{"kind":"panel","x":16,"y":16,"w":0,"h":160},{"kind":"panel","x":500,"y":16,"w":0,"h":160}]}', '小憩 30 分钟');
+  const dedupRoot = freeDedup.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  const dedupCodes = (dedupRoot.fallback as {codes?: string[]} | undefined)?.codes ?? [];
+  check('同码重复只留一条（两个 w:0 panel → [free_bad_size]）', dedupCodes.length === 1 && dedupCodes[0] === 'free_bad_size' && JSON.stringify([...new Set(dedupCodes)]) === JSON.stringify(dedupCodes), dedupCodes);
+  const freeBare = compile('FREE', '小憩 30 分钟');
+  const bareRoot = freeBare.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  const bareCodes = (bareRoot.fallback as {codes?: string[]} | undefined)?.codes ?? [];
+  check('裸 FREE 保留到编译层：free_bad_json 回退 + notice，无自由组件', (bareRoot.notice as {text: string})?.text === '没识别出这个场景，已用最接近的模板（小憩）' && bareCodes.includes('free_bad_json') && !freeBare.compiled.components.some(c => /^free\d+$/.test(String(c.id))), {notice: bareRoot.notice, fallback: bareRoot.fallback, components: freeBare.compiled.components.map(c => c.id)});
+  const freeMix = compile('FREE {"elements":[{"kind":"panel","x":16,"y":16,"w":320,"h":160}]}\nFREE {"elements":[{"kind":"hotspot","x":16,"y":16,"w":30,"h":30,"action":"nope"}]}', '小憩 30 分钟');
+  const mixRoot = freeMix.compiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  check('多 FREE 一好一坏：整片丢弃、骨架卡回来、root 有 notice', !freeMix.compiled.components.some(c => /^free\d+$/.test(String(c.id))) && Array.isArray((freeMix.compiled.data as Record<string, unknown>).cards) && (mixRoot.notice as {text: string} | undefined) !== undefined, {notice: mixRoot.notice, cards: (freeMix.compiled.data as Record<string, unknown>).cards, ids: freeMix.compiled.components.map(c => c.id)});
+  const freeSpec = normalizeSceneSpec({
+    version: 'scene-v1', archetype: 'navigation', variant: '3d',
+    slots: {},
+    data: {speed: 0},
+    freeform: {zone: 'cards', elements: [{kind: 'panel', x: 16, y: 16, w: 320, h: 160}]},
+  });
+  check('SceneSpec 收下 freeform', freeSpec.spec?.freeform?.elements.length === 1 && freeSpec.issues.length === 0, freeSpec.issues);
+  const freeCompiled = compileSceneSpec({
+    version: 'scene-v1', archetype: 'navigation', variant: '3d',
+    slots: {}, data: {},
+    freeform: {zone: 'cards', elements: [{kind: 'panel', x: 16, y: 16, w: 320, h: 160}]},
+  });
+  check('compileSceneSpec 把 freeform 编进组件树', freeCompiled.components.some(c => c.component === 'HmiPanel' && String(c.id).startsWith('free')) === true, freeCompiled.issues);
+  const freeBadSpec = normalizeSceneSpec({
+    version: 'scene-v1', archetype: 'navigation', variant: '3d',
+    slots: {}, data: {speed: 0},
+    freeform: {zone: 'cards', elements: [{kind: 'button'}, {kind: 'panel', x: 16, y: 16, w: 320, h: 160}]},
+  });
+  check('SceneSpec 原样收下含非法 kind 的 elements', freeBadSpec.spec?.freeform?.elements.length === 2, freeBadSpec.spec?.freeform);
+  const freeBadCompiled = compileSceneSpec(freeBadSpec.spec);
+  const freeBadRoot = freeBadCompiled.components.find(c => c.id === 'root') as Record<string, unknown>;
+  check(
+    '坏元素的 SceneSpec 编到编译层回退：无 free 组件 + notice + free_bad_json',
+    !freeBadCompiled.components.some(c => c.component === 'HmiPanel' && String(c.id).startsWith('free'))
+      && (freeBadRoot.notice as {text?: string} | undefined)?.text !== undefined
+      && ((freeBadRoot.fallback as {codes?: string[]} | undefined)?.codes ?? []).includes('free_bad_json'),
+    {notice: freeBadRoot.notice, fallback: freeBadRoot.fallback},
+  );
+  const freePrompt = buildFreeSystemPrompt('3d');
+  check(
+    'free prompt 含规则与 JSON 行',
+    freePrompt.includes('FREE {') && freePrompt.includes('8 的倍数') && freePrompt.includes(String(cardsZone().w)),
+    freePrompt.slice(0, 120),
+  );
+  check(
+    'free prompt 带动作白名单',
+    freePrompt.includes('custom:') && freePrompt.includes('recenter_map'),
+    freePrompt.length,
+  );
+  check(
+    'free prompt 写清安全区与文字占高',
+    freePrompt.includes('1.3×size') && freePrompt.includes(String(cardsZone().w - 16)) && freePrompt.includes(String(cardsZone().h - 16)),
+    freePrompt.length,
+  );
+  check(
+    'free prompt 不含 path 绑定示例（text 只写字面量）',
+    [
+      !buildFreeSystemPrompt('3d').includes('"path"') && !buildFreeSystemPrompt('2d').includes('"path"'),
+      buildFreeSystemPrompt('3d').includes('text 只写字面量，不要写 path'),
+    ].every(Boolean),
+    buildFreeSystemPrompt('3d').split('\n').filter(line => line.includes('path')),
+  );
+  // 回归护栏：prompt 里的完整示例必须是一整块合法 FREE，两变体都不能有 issue。
+  for (const variant of ['3d', '2d'] as const) {
+    const freeExample = buildFreeSystemPrompt(variant)
+      .split('\n')
+      .filter(line => line.startsWith('FREE {'))
+      .map(line => parseFreeElements(line.slice('FREE '.length)))
+      .find(parsed => parsed.elements.length > 0);
+    const elements = freeExample?.elements ?? [];
+    let exampleCounter = 0;
+    const exampleCompiled = compileFreeform(elements, {
+      variant,
+      nextId: prefix => `${prefix}-${(exampleCounter += 1)}`,
+    });
+    const exampleIssues = validateFreeElements(elements, {variant});
+    check(
+      `free prompt 完整示例零 issue（${variant}）`,
+      elements.length === 5 && exampleIssues.length === 0 && exampleCompiled.components.length === 5,
+      {elements: elements.length, issues: exampleIssues, components: exampleCompiled.components.length},
+    );
+  }
+  const freeFallback = fallbackHmiComponents('充完电等 20 分钟', {text: '没识别出这个场景，已用最接近的模板（导航中）'});
+  const freeFallbackRoot = freeFallback.components[0] as Record<string, unknown>;
+  check(
+    'free 兜底 notice 逐字、无时间戳',
+    (freeFallbackRoot.notice as {text?: string} | undefined)?.text === '没识别出这个场景，已用最接近的模板（导航中）'
+      && Object.keys((freeFallbackRoot.notice as Json | undefined) ?? {}).length === 1
+      && Object.keys((freeFallbackRoot.notice as Json | undefined) ?? {})[0] === 'text',
+    freeFallbackRoot.notice,
+  );
+
+  // 48/49 号示例是自由通道的两支落盘样本：48 成功接管卡片区，49 失败整屏回退。
+  const exampleDir = new URL('../public/examples/', import.meta.url);
+  const expectedExampleFiles = [
+    '40_hmi-navigation.json',
+    '41_hmi-navigation-2d.json',
+    '42_hmi-cockpit-assets.json',
+    '43_hmi-parking.json',
+    '44_hmi-media.json',
+    '45_hmi-climate.json',
+    '46_hmi-navigation-panel.json',
+    '47_hmi-navigation-panel-tappable.json',
+    '48_hmi-free-cards.json',
+    '49_hmi-free-fallback.json',
+  ];
+  const expectedComponentCounts = [56, 56, 59, 48, 41, 38, 13, 32, 60, 56];
+  const readExample = (file: string) => JSON.parse(readFileSync(new URL(file, exampleDir), 'utf8')) as {
+    componentCount?: number;
+    name?: string;
+    description?: string;
+    request?: string;
+    script?: string;
+    messages?: Json[];
+  };
+  const diskExample = (file: string) => {
+    const payload = readExample(file);
+    const update = (payload.messages ?? [])
+      .map(message => message.updateComponents as Json | undefined)
+      .find(item => item && Array.isArray(item.components));
+    const components = ((update?.components ?? []) as Json[]);
+    return {payload, components, root: components.find(component => component.id === 'root') as Json | undefined};
+  };
+  const freeCards = diskExample('48_hmi-free-cards.json');
+  const freeFallbackExample = diskExample('49_hmi-free-fallback.json');
+  const freeCardsCompiled = compile(freeCards.payload.script ?? '', freeCards.payload.request ?? '');
+  const freeFallbackCompiled = compile(freeFallbackExample.payload.script ?? '', freeFallbackExample.payload.request ?? '');
+  const freeIdsOf = (components: Json[]) => components.filter(component => /^free\d+$/.test(String(component.id)));
+  const actionNameOf = (component: Json | undefined) =>
+    (component?.action as {event?: {name?: string}} | undefined)?.event?.name;
+  const codesAre = (actual: unknown, expected: string[]) => {
+    const list = Array.isArray(actual) ? actual.map(String) : [];
+    const got = new Set(list);
+    const want = new Set(expected);
+    return got.size === want.size && [...want].every(code => got.has(code));
+  };
+  // 落盘与重编译必须逐字段一致（含 free 组件的 x/y/w/h/fill/radius/size/text/action），脚本或产物任何一边漂移都会红。
+  check(
+    '示例 48/49 落盘组件与重编译结果逐字段一致（脚本 / 落盘不漂移）',
+    JSON.stringify(freeCards.components) === JSON.stringify(freeCardsCompiled.normalized.components)
+      && JSON.stringify(freeFallbackExample.components) === JSON.stringify(freeFallbackCompiled.normalized.components),
+    {
+      freeCardsEqual: JSON.stringify(freeCards.components) === JSON.stringify(freeCardsCompiled.normalized.components),
+      freeFallbackEqual: JSON.stringify(freeFallbackExample.components) === JSON.stringify(freeFallbackCompiled.normalized.components),
+    },
+  );
+  check(
+    '示例 48/49 的 componentCount 与消息组件数、重编译结果一致（60 / 56）',
+    freeCards.payload.componentCount === 60 && freeCards.components.length === 60
+      && freeFallbackExample.payload.componentCount === 56 && freeFallbackExample.components.length === 56
+      && freeCardsCompiled.normalized.components.length === 60 && freeFallbackCompiled.normalized.components.length === 56
+      && freeCardsCompiled.normalized.ok && freeFallbackCompiled.normalized.ok,
+    {
+      declared: [freeCards.payload.componentCount, freeFallbackExample.payload.componentCount],
+      messages: [freeCards.components.length, freeFallbackExample.components.length],
+      recompiled: [freeCardsCompiled.normalized.components.length, freeFallbackCompiled.normalized.components.length],
+    },
+  );
+  // 48 的 4 个自由组件逐个点名：类型、绝对坐标（卡片区 600/140 偏移 + 8px 吸附）与动作都要钉死。
+  const freeCardsFree = freeIdsOf(freeCards.components);
+  const freeById = new Map(freeCardsFree.map(component => [String(component.id), component]));
+  const freePanel = freeById.get('free1');
+  const freeTitle = freeById.get('free2');
+  const freeEta = freeById.get('free3');
+  const freeStart = freeById.get('free4');
+  check(
+    '示例 48 的 free1..free4：类型 / 坐标 / 尺寸 / 文案 / 动作都对，且都在 root.children 里',
+    freeCardsFree.map(component => component.id).join(',') === 'free1,free2,free3,free4'
+      && freePanel?.component === 'HmiPanel' && freePanel.x === 616 && freePanel.y === 156
+      && freePanel.width === 360 && freePanel.height === 240
+      && freePanel.fill === '#0B1220' && freePanel.radius === 20
+      && freeTitle?.component === 'HmiText' && freeTitle.text === '充电中'
+      && freeTitle.x === 640 && freeTitle.y === 180 && freeTitle.width === 304 && freeTitle.size === 34
+      && freeEta?.component === 'HmiText' && freeEta.text === '预计还需 20 分钟'
+      && freeEta.x === 640 && freeEta.y === 236 && freeEta.width === 304 && freeEta.size === 26
+      && freeStart?.component === 'HmiHotspot'
+      && freeStart.x === 640 && freeStart.y === 308 && freeStart.width === 144 && freeStart.height === 48
+      && actionNameOf(freeStart) === 'custom:start_charging' && freeStart.label === '开始充电'
+      && freeCardsFree.every(component => ((freeCards.root?.children as unknown[] | undefined) ?? []).includes(String(component.id))),
+    {
+      free: freeCardsFree.map(component => [component.id, component.component, component.x, component.y, component.width, component.height]),
+      action: actionNameOf(freeStart),
+    },
+  );
+  check(
+    '示例 48：FREE 成功接管卡片区（4 个自由组件、零 warning、无 notice/fallback）',
+    freeCardsFree.length === 4
+      && freeCardsCompiled.parsed.warnings.length === 0 && freeCardsCompiled.compiled.warnings.length === 0
+      && freeCardsCompiled.compiled.fallback === undefined
+      && freeCards.root?.notice === undefined && freeCards.root?.fallback === undefined,
+    {
+      freeComponents: freeCardsFree.map(component => [component.id, component.component]),
+      warnings: [...freeCardsCompiled.parsed.warnings, ...freeCardsCompiled.compiled.warnings],
+      notice: freeCards.root?.notice,
+      fallback: freeCards.root?.fallback,
+    },
+  );
+  const freeFallbackNotice = freeFallbackExample.root?.notice as Json | undefined;
+  check(
+    '示例 49：FREE 失败整屏回退（0 自由组件、notice 只有 text、codes 集合 = {free_bad_action}）',
+    freeIdsOf(freeFallbackExample.components).length === 0
+      && freeFallbackNotice?.text === '没识别出这个场景，已用最接近的模板（导航中）'
+      && Object.keys(freeFallbackNotice ?? {}).length === 1 && Object.keys(freeFallbackNotice ?? {})[0] === 'text'
+      && codesAre((freeFallbackExample.root?.fallback as {codes?: string[]} | undefined)?.codes, ['free_bad_action'])
+      && codesAre(freeFallbackCompiled.compiled.fallback?.codes, ['free_bad_action']),
+    {
+      freeComponents: freeIdsOf(freeFallbackExample.components).map(component => component.id),
+      noticeKeys: Object.keys(freeFallbackNotice ?? {}),
+      fallback: freeFallbackExample.root?.fallback,
+      compiledFallback: freeFallbackCompiled.compiled.fallback,
+    },
+  );
+  check(
+    '示例 49 的 warning 只有一条 free_bad_action，且 parsed 层零 warning',
+    freeFallbackCompiled.parsed.warnings.length === 0
+      && freeFallbackCompiled.compiled.warnings.length === 1
+      && freeFallbackCompiled.compiled.warnings[0].startsWith('自由层校验：free_bad_action'),
+    freeFallbackCompiled.compiled.warnings,
+  );
+  const hmiExampleFiles = readdirSync(exampleDir)
+    .map(String)
+    .filter(file => /^4[0-9]_hmi/.test(file))
+    .sort();
+  const exampleTotals = expectedExampleFiles.map(file => readExample(file).componentCount ?? 0);
+  check(
+    '示例目录 40–49 逐份组件数 = [56,56,59,48,41,38,13,32,60,56]，文件名顺序 40→49',
+    JSON.stringify(hmiExampleFiles) === JSON.stringify(expectedExampleFiles)
+      && JSON.stringify(exampleTotals) === JSON.stringify(expectedComponentCounts),
+    {files: hmiExampleFiles, counts: exampleTotals},
+  );
+  const manifest = JSON.parse(readFileSync(new URL('manifest.json', exampleDir), 'utf8')) as {
+    file: string;
+    name: string;
+    description: string;
+  }[];
+  const manifest40s = manifest.filter(item => /^4[0-9]_hmi/.test(item.file));
+  const entry48 = manifest.find(item => item.file === '48_hmi-free-cards.json');
+  const entry49 = manifest.find(item => item.file === '49_hmi-free-fallback.json');
+  check(
+    'manifest 只剩车机 10 条、无重复、40→49 顺序，且 48/49 的 name/description 与 JSON 一致',
+    manifest.length === 10
+      && new Set(manifest.map(item => item.file)).size === manifest.length
+      && JSON.stringify(manifest40s.map(item => item.file)) === JSON.stringify(expectedExampleFiles)
+      && entry48?.name === freeCards.payload.name && entry48.description === freeCards.payload.description
+      && entry49?.name === freeFallbackExample.payload.name && entry49.description === freeFallbackExample.payload.description,
+    {
+      manifest: manifest.length,
+      duplicates: manifest.length - new Set(manifest.map(item => item.file)).size,
+      order: manifest40s.map(item => item.file),
+      entry48,
+      entry49,
+    },
+  );
 }
 
 console.log(failures ? `\n${failures} 项失败` : '\n全部通过');

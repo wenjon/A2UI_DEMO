@@ -25,6 +25,7 @@ const showBody = height >= 80;
 #### Scenario: 进度条整条可点
 - **WHEN** `progress` 槽 composed 组装（两个变体）
 - **THEN** 热区是 `1764,120,36×685`（`height = rect.height`），不再是 36×120；`action focus_route`、label `查看全程`
+- **AND** 本轮产物是 `36×685`；后续为满足车载最小可点宽度 44，热区改为 `1760,120,44×685`（`width = max(44, rect.width)`），活 spec 与 `check-asset-variants.mjs` 已同步
 
 ## ADDED Requirements
 

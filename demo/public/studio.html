@@ -1,0 +1,147 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>HMI 编排台 · 环境 + 自然语言 → A2UI JSON</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a1018; color: #e8eef8; font: 14px/1.6 "Microsoft YaHei", system-ui; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #9fb0c8; margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  .card { background: #101c2c; border: 1px solid #22324a; border-radius: 12px; padding: 18px; }
+  label { display: block; color: #9fb0c8; font-size: 12px; margin: 12px 0 5px; }
+  textarea, input, select { width: 100%; box-sizing: border-box; background: #0b1422; color: #e8eef8;
+    border: 1px solid #2b3a55; border-radius: 8px; padding: 9px 11px; font: inherit; }
+  textarea { min-height: 96px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { margin-top: 16px; width: 100%; background: #36e0c8; color: #06231f; border: 0; border-radius: 9px;
+    padding: 11px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .hint { color: #9fb0c8; font-size: 12px; margin-top: 10px; }
+  .status { margin: 14px 0 8px; min-height: 22px; font-size: 13px; }
+  .err { color: #ff9a8a; }
+  .ok { color: #36e0c8; }
+  .badge { display: inline-block; border: 1px solid #2b3a55; border-radius: 999px; padding: 1px 9px; font-size: 12px; margin-right: 6px; }
+  .badge.good { border-color: #2f6f63; color: #36e0c8; }
+  .badge.bad { border-color: #7a3a3a; color: #ff9a8a; }
+  img.preview { width: 100%; border-radius: 10px; border: 1px solid #22324a; margin-top: 10px; display: none; }
+  pre.json { background: #0b1422; border: 1px solid #22324a; border-radius: 10px; padding: 12px;
+    max-height: 520px; overflow: auto; margin: 10px 0 0; font: 12px/1.5 Consolas, monospace; white-space: pre; }
+  .meta { color: #9fb0c8; font-size: 12px; margin-top: 8px; }
+</style>
+
+<div class="wrap">
+  <h1>HMI 编排台</h1>
+  <div class="sub">输入当前环境 + 一句话描述 → 后台按闭集路由选出族版面，编译成 A2UI v0.9 组合 JSON（三条消息），并做结构闸/几何闸校验。</div>
+
+  <div class="grid">
+    <div class="card">
+      <label for="text">自然语言描述</label>
+      <textarea id="text" placeholder="例：副驾靠背调到 110 度，打开通风"></textarea>
+
+      <div class="row">
+        <div>
+          <label for="gear">挡位</label>
+          <select id="gear">
+            <option value="P">P 挡（驻车）</option>
+            <option value="D">D 挡</option>
+            <option value="R">R 挡</option>
+            <option value="N">N 挡</option>
+          </select>
+        </div>
+        <div>
+          <label for="speed">车速 km/h</label>
+          <input id="speed" type="number" value="0" min="0" max="200">
+        </div>
+      </div>
+
+      <label for="time">时间 / 车况</label>
+      <input id="time" type="text" value="12-01 21:20 · 车内 24°C">
+
+      <button id="go">生成组合 JSON</button>
+      <div class="hint">默认走 resolver 三层（参考库 → 推理 → 兜底）：行车中驻车专属屏会降级成摘要卡并给出原因，不再报错。想看老的六族安全闸（409）把请求里的 engine 改成 legacy。</div>
+    </div>
+
+    <div class="card">
+      <div class="status" id="status">等待输入…</div>
+      <div id="badges"></div>
+      <img class="preview" id="preview" alt="编排预览">
+      <pre class="json" id="json">（还没有结果）</pre>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const statusEl = $('status'), jsonEl = $('json'), previewEl = $('preview'),
+        badgesEl = $('badges'), metaEl = $('meta'), goEl = $('go');
+
+  function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = 'status ' + (cls || ''); }
+
+  async function compose() {
+    const text = $('text').value.trim();
+    if (!text) { setStatus('请先输入一句描述', 'err'); return; }
+    goEl.disabled = true;
+    setStatus('生成中：路由 → 族版面 → 编译 → 校验…');
+    jsonEl.textContent = ''; previewEl.style.display = 'none'; badgesEl.textContent = ''; metaEl.textContent = '';
+    try {
+      const res = await fetch('/api/hmi/compose', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          text,
+          environment: {
+            gear: $('gear').value,
+            speed: Number($('speed').value) || 0,
+            time: $('time').value,
+          },
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 409 && data.gated) {
+        setStatus('被行车安全闸拦下：' + data.message, 'err');
+        badgesEl.innerHTML = '<span class="badge bad">gated</span>' +
+          '<span class="badge">允许：' + data.allowed.join(' / ') + '</span>';
+        jsonEl.textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+      if (!res.ok) {
+        setStatus('失败：' + (data.error || res.status), 'err');
+        jsonEl.textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+      const v = data.validation;
+      setStatus(`路由：${data.tier || 'legacy'} · ${data.family} · ${data.page} · 置信 ${data.score}`, 'ok');
+      badgesEl.innerHTML =
+        `<span class="badge">${data.tier || 'legacy'}</span>` +
+        `<span class="badge ${v.ok ? 'good' : 'bad'}">结构+几何 ${v.ok ? '通过' : '失败'}</span>` +
+        `<span class="badge">${v.componentsRaw ?? v.components} 个组件</span>` +
+        `<span class="badge">${data.messages.length} 条消息</span>` +
+        (data.degraded ? '<span class="badge bad">degraded</span>' : '') +
+        (data.envelope && Object.keys(data.envelope.bindings || {}).length ? '<span class="badge">数值绑定</span>' : '') +
+        (data.overrides && Object.keys(data.overrides).length
+          ? `<span class="badge">抽取：${Object.entries(data.overrides).map(([k, val]) => k + '=' + val).join('，')}</span>` : '');
+      const reasons = (data.envelope && data.envelope.reasons) || [];
+      metaEl.textContent = `环境：挡位 ${data.environment.gear} · 车速 ${data.environment.speed} km/h · ${data.environment.mode}` +
+        (reasons.length ? ` · 原因：${reasons.join('；')}` : '');
+      jsonEl.textContent = JSON.stringify(data.messages, null, 2);
+      if (data.preview) { previewEl.src = data.preview; previewEl.style.display = 'block'; }
+    } catch (error) {
+      setStatus('请求异常：' + error.message, 'err');
+    } finally {
+      goEl.disabled = false;
+    }
+  }
+
+  goEl.addEventListener('click', compose);
+
+  // 便于自动出图：?text=...&gear=D&speed=60&auto=1
+  const q = new URLSearchParams(location.search);
+  if (q.get('text')) {
+    $('text').value = q.get('text');
+    if (q.get('gear')) $('gear').value = q.get('gear');
+    if (q.get('speed')) $('speed').value = q.get('speed');
+    if (q.get('auto')) compose();
+  }
+</script>

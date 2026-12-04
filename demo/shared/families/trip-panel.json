@@ -1,0 +1,868 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-trip-panel",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-trip-panel",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "trip-panel-1",
+      "trip-panel-2",
+      "trip-panel-3",
+      "trip-panel-4",
+      "trip-panel-5",
+      "trip-panel-6",
+      "trip-panel-7",
+      "trip-panel-8",
+      "trip-panel-9",
+      "trip-panel-10",
+      "trip-panel-11",
+      "trip-panel-12",
+      "trip-panel-13",
+      "trip-panel-14",
+      "trip-panel-15",
+      "trip-panel-16",
+      "trip-panel-17",
+      "trip-panel-18",
+      "trip-panel-19",
+      "trip-panel-20",
+      "trip-panel-21",
+      "trip-panel-22",
+      "trip-panel-23",
+      "trip-panel-24",
+      "trip-panel-25",
+      "trip-panel-26",
+      "trip-panel-27",
+      "trip-panel-28",
+      "trip-panel-29",
+      "trip-panel-30",
+      "trip-panel-31",
+      "trip-panel-32",
+      "trip-panel-33",
+      "trip-panel-34",
+      "trip-panel-35",
+      "trip-panel-36",
+      "trip-panel-37",
+      "trip-panel-38",
+      "trip-panel-39",
+      "trip-panel-40",
+      "trip-panel-41",
+      "trip-panel-42",
+      "trip-panel-43",
+      "trip-panel-44",
+      "trip-panel-45",
+      "trip-panel-46",
+      "trip-panel-47",
+      "trip-panel-48",
+      "trip-panel-49",
+      "trip-panel-50",
+      "trip-panel-51",
+      "trip-panel-52",
+      "trip-panel-53",
+      "trip-panel-54",
+      "trip-panel-55",
+      "trip-panel-56",
+      "trip-panel-57",
+      "trip-panel-58",
+      "trip-panel-59",
+      "trip-panel-60",
+      "trip-panel-61"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "map-underlay",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 1920,
+     "height": 1040,
+     "id": "trip-panel-1"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-strip",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 56,
+     "id": "trip-panel-2"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-rail",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 88,
+     "height": 1040,
+     "id": "trip-panel-3"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-active",
+     "variant": "3d",
+     "x": 0,
+     "y": 914,
+     "width": 88,
+     "height": 64,
+     "id": "trip-panel-4"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "dock",
+     "variant": "3d",
+     "x": 0,
+     "y": 1096,
+     "width": 1920,
+     "height": 104,
+     "id": "trip-panel-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 60,
+     "y": 16,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": "21:31",
+     "id": "trip-panel-6"
+    },
+    {
+     "component": "HmiText",
+     "x": 130,
+     "y": 16,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "P 挡 · 驻车",
+     "id": "trip-panel-7"
+    },
+    {
+     "component": "HmiText",
+     "x": 1440,
+     "y": 16,
+     "size": 20,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01 21:30 · 行车可用",
+     "width": 300,
+     "id": "trip-panel-8"
+    },
+    {
+     "component": "HmiText",
+     "x": 700,
+     "y": 1140,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "首页",
+     "width": 120,
+     "id": "trip-panel-9"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车辆",
+     "width": 120,
+     "id": "trip-panel-10"
+    },
+    {
+     "component": "HmiText",
+     "x": 980,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "地图",
+     "width": 120,
+     "id": "trip-panel-11"
+    },
+    {
+     "component": "HmiText",
+     "x": 1120,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "设置",
+     "width": 120,
+     "id": "trip-panel-12"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 800,
+     "y": 96,
+     "width": 1040,
+     "height": 980,
+     "id": "trip-panel-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 126,
+     "size": 36,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "行程与能耗",
+     "id": "trip-panel-14"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 172,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次行程 · 能耗曲线 · 历史",
+     "id": "trip-panel-15"
+    },
+    {
+     "component": "HmiText",
+     "x": 1780,
+     "y": 124,
+     "size": 22,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "×",
+     "width": 60,
+     "id": "trip-panel-16"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "divider",
+     "variant": "3d",
+     "x": 840,
+     "y": 206,
+     "width": 960,
+     "height": 2,
+     "id": "trip-panel-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "chart-grid",
+     "variant": "3d",
+     "x": 840,
+     "y": 226,
+     "width": 600,
+     "height": 260,
+     "id": "trip-panel-18"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "spark-area",
+     "variant": "3d",
+     "x": 840,
+     "y": 226,
+     "width": 600,
+     "height": 260,
+     "id": "trip-panel-19"
+    },
+    {
+     "component": "HmiText",
+     "x": 860,
+     "y": 240,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次行程能耗",
+     "id": "trip-panel-20"
+    },
+    {
+     "component": "HmiText",
+     "x": 1180,
+     "y": 240,
+     "size": 16,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "近 30 分钟",
+     "width": 60,
+     "id": "trip-panel-21"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1480,
+     "y": 226,
+     "width": 300,
+     "height": 110,
+     "id": "trip-panel-22"
+    },
+    {
+     "component": "HmiText",
+     "x": 1504,
+     "y": 242,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次里程",
+     "id": "trip-panel-23"
+    },
+    {
+     "component": "HmiText",
+     "x": 1500,
+     "y": 272,
+     "size": 32,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/distance"
+     },
+     "id": "trip-panel-24"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1480,
+     "y": 352,
+     "width": 300,
+     "height": 110,
+     "id": "trip-panel-25"
+    },
+    {
+     "component": "HmiText",
+     "x": 1504,
+     "y": 368,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "平均能耗",
+     "id": "trip-panel-26"
+    },
+    {
+     "component": "HmiText",
+     "x": 1500,
+     "y": 398,
+     "size": 28,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/avg"
+     },
+     "id": "trip-panel-27"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1480,
+     "y": 478,
+     "width": 300,
+     "height": 110,
+     "id": "trip-panel-28"
+    },
+    {
+     "component": "HmiText",
+     "x": 1504,
+     "y": 494,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次电费",
+     "id": "trip-panel-29"
+    },
+    {
+     "component": "HmiText",
+     "x": 1500,
+     "y": 524,
+     "size": 32,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/cost"
+     },
+     "id": "trip-panel-30"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "bar-pair",
+     "variant": "3d",
+     "x": 840,
+     "y": 520,
+     "width": 240,
+     "height": 120,
+     "id": "trip-panel-31"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 650,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "本次 / 上次",
+     "id": "trip-panel-32"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 840,
+     "y": 680,
+     "width": 960,
+     "height": 96,
+     "id": "trip-panel-33"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 694,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01",
+     "id": "trip-panel-34"
+    },
+    {
+     "component": "HmiText",
+     "x": 940,
+     "y": 694,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/last1"
+     },
+     "id": "trip-panel-35"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 840,
+     "y": 790,
+     "width": 960,
+     "height": 96,
+     "id": "trip-panel-36"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 804,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "11-30",
+     "id": "trip-panel-37"
+    },
+    {
+     "component": "HmiText",
+     "x": 940,
+     "y": 804,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/last2"
+     },
+     "id": "trip-panel-38"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 840,
+     "y": 900,
+     "width": 960,
+     "height": 96,
+     "id": "trip-panel-39"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 914,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "11-28",
+     "id": "trip-panel-40"
+    },
+    {
+     "component": "HmiText",
+     "x": 940,
+     "y": 914,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/last3"
+     },
+     "id": "trip-panel-41"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1010,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "能耗数据来自车端统计；单次行程按上电到下电计算",
+     "id": "trip-panel-42"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 96,
+     "width": 600,
+     "height": 220,
+     "id": "trip-panel-43"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 124,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "本次行程",
+     "id": "trip-panel-44"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 164,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01 08:12 → 08:48",
+     "id": "trip-panel-45"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-pill",
+     "variant": "3d",
+     "x": 152,
+     "y": 196,
+     "width": 140,
+     "height": 36,
+     "id": "trip-panel-46"
+    },
+    {
+     "component": "HmiText",
+     "x": 174,
+     "y": 204,
+     "size": 16,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "已同步",
+     "id": "trip-panel-47"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 246,
+     "size": 34,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/distance"
+     },
+     "id": "trip-panel-48"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 348,
+     "width": 600,
+     "height": 160,
+     "id": "trip-panel-49"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 376,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "平均能耗",
+     "id": "trip-panel-50"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 412,
+     "size": 30,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/trip/avg"
+     },
+     "id": "trip-panel-51"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 456,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "低于近 7 天均值 6%",
+     "id": "trip-panel-52"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 560,
+     "width": 600,
+     "height": 200,
+     "id": "trip-panel-53"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 588,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "导航",
+     "id": "trip-panel-54"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 622,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "公司 · 22 km",
+     "id": "trip-panel-55"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 658,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "预计 32 分钟 · 途经 2 个红绿灯",
+     "id": "trip-panel-56"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "id": "trip-panel-57"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 712,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "开始导航",
+     "width": 160,
+     "id": "trip-panel-58"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "nav.start",
+       "context": {}
+      }
+     },
+     "label": "开始导航",
+     "id": "trip-panel-59"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 226,
+     "width": 600,
+     "height": 260,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "trip.chart",
+       "context": {}
+      }
+     },
+     "label": "能耗曲线",
+     "id": "trip-panel-60"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 680,
+     "width": 960,
+     "height": 316,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "trip.history",
+       "context": {}
+      }
+     },
+     "label": "历史行程",
+     "id": "trip-panel-61"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-trip-panel",
+   "value": {
+    "trip": {
+     "distance": "126.4 km",
+     "avg": "14.9 kWh/100km",
+     "cost": "¥ 22.6",
+     "last1": "通勤 · 42.6 km",
+     "last2": "往返机场 · 83.8 km",
+     "last3": "露营往返 · 已同步 App"
+    }
+   }
+  }
+ }
+]

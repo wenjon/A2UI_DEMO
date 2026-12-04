@@ -1,4 +1,6 @@
 import registryJson from '../../shared/hmi-registry.json';
+import unitsJson from '../../shared/hmi-units.json';
+import {assetSrc} from '../local/asset-base';
 
 /**
  * Renderer side of the shared HMI asset registry (demo/shared/hmi-registry.json).
@@ -47,7 +49,15 @@ export const HMI_DESIGN = {
 export const HMI_REGISTRY_CATALOG_ID =
   registry.catalogId ?? 'https://luckplusone.cfifa.com/a2ui/hmi/catalog.json';
 
-export const HMI_ASSETS: HmiAssetEntry[] = registry.assets ?? [];
+/** ?local=1 时 src 会从 `/hmi/...` 改成 `./hmi/...`（file:// 下根绝对路径会 404）。 */
+function localize(asset: HmiAssetEntry): HmiAssetEntry {
+  return asset.src ? {...asset, src: assetSrc(asset.src)} : asset;
+}
+
+export const HMI_ASSETS: HmiAssetEntry[] = [
+  ...(registry.assets ?? []).map(localize),
+  ...((unitsJson as RegistryJson).assets ?? []).map(asset => localize({...asset, group: 'units'} as HmiAssetEntry)),
+];
 
 const byKey = new Map<string, HmiAssetEntry>(HMI_ASSETS.map(asset => [asset.key, asset]));
 
@@ -120,5 +130,5 @@ export function hmiAssetSrc(key: string, variant?: HmiVariant): string {
     const sibling = hmiAssetEntry(`${key}-${variant}`);
     if (sibling) return sibling.src;
   }
-  return `/hmi/${key}.svg`;
+  return assetSrc(`/hmi/${key}.svg`);
 }

@@ -192,6 +192,11 @@
           "speed": 45,
           "status": {
             "text": "10:21"
+          },
+          "climate": {
+            "driver": "24°",
+            "passenger": "22°",
+            "fan": "2 档"
           }
         }
       }

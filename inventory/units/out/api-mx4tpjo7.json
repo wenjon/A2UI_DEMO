@@ -1,0 +1,985 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-voice-panel",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-voice-panel",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "voice-panel-1",
+      "voice-panel-2",
+      "voice-panel-3",
+      "voice-panel-4",
+      "voice-panel-5",
+      "voice-panel-6",
+      "voice-panel-7",
+      "voice-panel-8",
+      "voice-panel-9",
+      "voice-panel-10",
+      "voice-panel-11",
+      "voice-panel-12",
+      "voice-panel-13",
+      "voice-panel-14",
+      "voice-panel-15",
+      "voice-panel-16",
+      "voice-panel-17",
+      "voice-panel-18",
+      "voice-panel-19",
+      "voice-panel-20",
+      "voice-panel-21",
+      "voice-panel-22",
+      "voice-panel-23",
+      "voice-panel-24",
+      "voice-panel-25",
+      "voice-panel-26",
+      "voice-panel-27",
+      "voice-panel-28",
+      "voice-panel-29",
+      "voice-panel-30",
+      "voice-panel-31",
+      "voice-panel-32",
+      "voice-panel-33",
+      "voice-panel-34",
+      "voice-panel-35",
+      "voice-panel-36",
+      "voice-panel-37",
+      "voice-panel-38",
+      "voice-panel-39",
+      "voice-panel-40",
+      "voice-panel-41",
+      "voice-panel-42",
+      "voice-panel-43",
+      "voice-panel-44",
+      "voice-panel-45",
+      "voice-panel-46",
+      "voice-panel-47",
+      "voice-panel-48",
+      "voice-panel-49",
+      "voice-panel-50",
+      "voice-panel-51",
+      "voice-panel-52",
+      "voice-panel-53",
+      "voice-panel-54",
+      "voice-panel-55",
+      "voice-panel-56",
+      "voice-panel-57",
+      "voice-panel-58",
+      "voice-panel-59",
+      "voice-panel-60",
+      "voice-panel-61",
+      "voice-panel-62",
+      "voice-panel-63",
+      "voice-panel-64",
+      "voice-panel-65",
+      "voice-panel-66",
+      "voice-panel-67",
+      "voice-panel-68"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "map-underlay",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 1920,
+     "height": 1040,
+     "id": "voice-panel-1"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-strip",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 56,
+     "id": "voice-panel-2"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-rail",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 88,
+     "height": 1040,
+     "id": "voice-panel-3"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-active",
+     "variant": "3d",
+     "x": 0,
+     "y": 594,
+     "width": 88,
+     "height": 64,
+     "id": "voice-panel-4"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "dock",
+     "variant": "3d",
+     "x": 0,
+     "y": 1096,
+     "width": 1920,
+     "height": 104,
+     "id": "voice-panel-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 60,
+     "y": 16,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": "21:31",
+     "id": "voice-panel-6"
+    },
+    {
+     "component": "HmiText",
+     "x": 130,
+     "y": 16,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "P 挡 · 驻车",
+     "id": "voice-panel-7"
+    },
+    {
+     "component": "HmiText",
+     "x": 1440,
+     "y": 16,
+     "size": 20,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01 21:26 · 行驶可用",
+     "width": 300,
+     "id": "voice-panel-8"
+    },
+    {
+     "component": "HmiText",
+     "x": 700,
+     "y": 1140,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "首页",
+     "width": 120,
+     "id": "voice-panel-9"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车辆",
+     "width": 120,
+     "id": "voice-panel-10"
+    },
+    {
+     "component": "HmiText",
+     "x": 980,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "地图",
+     "width": 120,
+     "id": "voice-panel-11"
+    },
+    {
+     "component": "HmiText",
+     "x": 1120,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "设置",
+     "width": 120,
+     "id": "voice-panel-12"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 800,
+     "y": 96,
+     "width": 1040,
+     "height": 980,
+     "id": "voice-panel-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 126,
+     "size": 36,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "NOMI 语音",
+     "id": "voice-panel-14"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 172,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "唤醒 · 连续对话 · 可见即可说",
+     "id": "voice-panel-15"
+    },
+    {
+     "component": "HmiText",
+     "x": 1780,
+     "y": 124,
+     "size": 22,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "×",
+     "width": 60,
+     "id": "voice-panel-16"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "divider",
+     "variant": "3d",
+     "x": 840,
+     "y": 206,
+     "width": 960,
+     "height": 2,
+     "id": "voice-panel-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "voice-orb",
+     "variant": "3d",
+     "x": 1170,
+     "y": 226,
+     "width": 300,
+     "height": 300,
+     "id": "voice-panel-18"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 570,
+     "size": 24,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "“把空调调到 24 度”",
+     "width": 960,
+     "id": "voice-panel-19"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 614,
+     "size": 30,
+     "color": "ACCENT",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/voice/reply"
+     },
+     "width": 960,
+     "id": "voice-panel-20"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 664,
+     "size": 16,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "语音在行车中可用；屏幕内容仅作确认",
+     "width": 960,
+     "id": "voice-panel-21"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 840,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "id": "voice-panel-22"
+    },
+    {
+     "component": "HmiText",
+     "x": 906,
+     "y": 720,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "唤醒词",
+     "id": "voice-panel-23"
+    },
+    {
+     "component": "HmiText",
+     "x": 906,
+     "y": 750,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/voice/wake"
+     },
+     "id": "voice-panel-24"
+    },
+    {
+     "component": "HmiText",
+     "x": 906,
+     "y": 796,
+     "size": 15,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "自定义唤醒词",
+     "id": "voice-panel-25"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.wake",
+       "context": {}
+      }
+     },
+     "label": "唤醒词",
+     "id": "voice-panel-26"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile-active",
+     "variant": "3d",
+     "x": 1080,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "id": "voice-panel-27"
+    },
+    {
+     "component": "HmiText",
+     "x": 1146,
+     "y": 720,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "连续对话",
+     "id": "voice-panel-28"
+    },
+    {
+     "component": "HmiText",
+     "x": 1146,
+     "y": 750,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/voice/continuous"
+     },
+     "id": "voice-panel-29"
+    },
+    {
+     "component": "HmiText",
+     "x": 1146,
+     "y": 796,
+     "size": 15,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "一次唤醒多轮",
+     "id": "voice-panel-30"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1080,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.continuous",
+       "context": {}
+      }
+     },
+     "label": "连续对话",
+     "id": "voice-panel-31"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 1320,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "id": "voice-panel-32"
+    },
+    {
+     "component": "HmiText",
+     "x": 1386,
+     "y": 720,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "可见即可说",
+     "id": "voice-panel-33"
+    },
+    {
+     "component": "HmiText",
+     "x": 1386,
+     "y": 750,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/voice/visible"
+     },
+     "id": "voice-panel-34"
+    },
+    {
+     "component": "HmiText",
+     "x": 1386,
+     "y": 796,
+     "size": 15,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "屏幕上看到的都能说",
+     "id": "voice-panel-35"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1320,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.visible",
+       "context": {}
+      }
+     },
+     "label": "可见即可说",
+     "id": "voice-panel-36"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 1560,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "id": "voice-panel-37"
+    },
+    {
+     "component": "HmiText",
+     "x": 1626,
+     "y": 720,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "音区",
+     "id": "voice-panel-38"
+    },
+    {
+     "component": "HmiText",
+     "x": 1626,
+     "y": 750,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/voice/zone"
+     },
+     "id": "voice-panel-39"
+    },
+    {
+     "component": "HmiText",
+     "x": 1626,
+     "y": 796,
+     "size": 15,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "全车 / 主驾 / 副驾",
+     "id": "voice-panel-40"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1560,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.zone",
+       "context": {}
+      }
+     },
+     "label": "音区",
+     "id": "voice-panel-41"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-on",
+     "variant": "3d",
+     "x": 840,
+     "y": 880,
+     "width": 96,
+     "height": 48,
+     "id": "voice-panel-42"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 892,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "连续对话",
+     "id": "voice-panel-43"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-off",
+     "variant": "3d",
+     "x": 1080,
+     "y": 880,
+     "width": 96,
+     "height": 48,
+     "id": "voice-panel-44"
+    },
+    {
+     "component": "HmiText",
+     "x": 1192,
+     "y": 892,
+     "size": 20,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "可见即可说",
+     "id": "voice-panel-45"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 950,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "历史指令 3 条 · 唤醒词与音区可在设置里改",
+     "id": "voice-panel-46"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 96,
+     "width": 600,
+     "height": 220,
+     "id": "voice-panel-47"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 124,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "唤醒词",
+     "id": "voice-panel-48"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 164,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "自定义 · 支持 4 字以内",
+     "id": "voice-panel-49"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-pill",
+     "variant": "3d",
+     "x": 152,
+     "y": 196,
+     "width": 140,
+     "height": 36,
+     "id": "voice-panel-50"
+    },
+    {
+     "component": "HmiText",
+     "x": 174,
+     "y": 204,
+     "size": 16,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "已启用",
+     "id": "voice-panel-51"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 246,
+     "size": 28,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/voice/wake"
+     },
+     "id": "voice-panel-52"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 348,
+     "width": 600,
+     "height": 160,
+     "id": "voice-panel-53"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 376,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "音区",
+     "id": "voice-panel-54"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 410,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "全车 / 主驾 / 副驾 · 免唤醒",
+     "id": "voice-panel-55"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-on",
+     "variant": "3d",
+     "x": 152,
+     "y": 446,
+     "width": 96,
+     "height": 48,
+     "id": "voice-panel-56"
+    },
+    {
+     "component": "HmiText",
+     "x": 264,
+     "y": 458,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "主驾免唤醒",
+     "id": "voice-panel-57"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 560,
+     "width": 600,
+     "height": 200,
+     "id": "voice-panel-58"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 588,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "导航",
+     "id": "voice-panel-59"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 622,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "公司 · 22 km",
+     "id": "voice-panel-60"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 658,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "预计 32 分钟 · 途经 2 个红绿灯",
+     "id": "voice-panel-61"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "id": "voice-panel-62"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 712,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "开始导航",
+     "width": 160,
+     "id": "voice-panel-63"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "nav.start",
+       "context": {}
+      }
+     },
+     "label": "开始导航",
+     "id": "voice-panel-64"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.wake",
+       "context": {}
+      }
+     },
+     "label": "唤醒词",
+     "id": "voice-panel-65"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1080,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.continuous",
+       "context": {}
+      }
+     },
+     "label": "连续对话",
+     "id": "voice-panel-66"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1320,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.visible",
+       "context": {}
+      }
+     },
+     "label": "可见即可说",
+     "id": "voice-panel-67"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1560,
+     "y": 700,
+     "width": 220,
+     "height": 150,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "voice.zone",
+       "context": {}
+      }
+     },
+     "label": "音区",
+     "id": "voice-panel-68"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-voice-panel",
+   "value": {
+    "voice": {
+     "wake": "你好 NOMI",
+     "continuous": "开",
+     "visible": "开",
+     "zone": "全车",
+     "history": "3 条",
+     "reply": "已调到 24 度，主驾座椅通风已打开"
+    }
+   }
+  }
+ }
+]

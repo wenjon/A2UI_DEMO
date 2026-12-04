@@ -97,7 +97,7 @@ slots       10 个
 #### Scenario: 2d 下点名语义 POI 用自己的徽章
 - **WHEN** 变体为 `2d`，请求 `POI 停车场` / `MAP 商场` / `MAP 公园`
 - **THEN** 分别得到 `poi-parking-2d`、`poi-mall-2d`、`poi-garden-2d`，`compiled.warnings` 里 MUST NOT 出现「变体替身」；`parking` 原型的 2D 覆盖物是 `["poi-parking-2d","location-halo-2d"]`
-- **AND** 别名表里没有的词（如 `POI 万达广场`）MUST 出现「未知素材“万达广场”」告警，画面靠原型默认覆盖物兜住
+- **AND** 别名表里没有的词（如 `POI 写字楼`）MUST 出现「未知素材“写字楼”」告警，画面靠原型默认覆盖物兜住（原稿专名 `万达广场` / `山河花园` 已在别名表里，不再走这条）
 - **AND** 只有单变体的素材仍然如实跳过：`MAP location-arrow-3d` 在 2D 屏得到「只有 3D 素材…已跳过」，不会被借过来画
 
 ### Requirement: 语义控件 MUST 在注册表里给出各变体的字形
@@ -161,18 +161,18 @@ slots       10 个
 - **WHEN** `composeDash` 放 11 个控件，`dash` capacity 12
 - **THEN** 不产生 `dash 槽位容量 N 已满，控件“key”未放置` 告警（`hmi-composer.ts:383`）；该告警只有在控件数 > 12 时才可能出现
 
-#### Scenario: HUD 卡超出容量时数据保留、画面不画
+#### Scenario: 卡片超出容量时数据保留、画面不画
 - **WHEN** `data.cards` 有 7 张卡、`hud` capacity 6
 - **THEN** 只画 6 张（`hmi-composer.ts:442`），`data.cards` 仍保留 7 条，且不告警（静默丢弃）
 
-#### Scenario: HUD 卡太矮装不下正文时必须告警
+#### Scenario: 卡片太矮装不下正文时必须告警
 - **WHEN** 卡数 1..6（`hud` capacity 6，槽 `600,140 1060×420`，间隔 16）
 - **THEN** 卡高依次 150 / 150 / 129 / 93 / 71 / 56，卡底边 290 / 456 / 559 / 560 / 559 / 556，都在槽内
 - **AND** 1..5 张卡的正文都画（`titleOffset + titleSize + 4 + bodySize + 6 ≤ height` 才画，`hmi-composer.ts:432-438`）；6 张卡高 56 装不下，正文 0/6 且 MUST 出现「HUD 6 张卡每张只有 56 高，标题加正文放不下，只画标题」告警
 
 ### Requirement: 组件规格 MUST 与服务端校验镜像
 
-`hmiComponentSpecs()`（`hmi-registry.ts:415-514`）MUST 声明 12 个 `Hmi*` 组件及其 props / required / allowedProps，并与 `demo/src/hmi/hmi-catalog.tsx` 的实现语义一致；`getCatalog()` 把它注入同一张 specs 表（`demo/server/catalog.ts:150-155`）——这是 `validate.ts` 认得 `Hmi*` 组件的唯一入口。
+`hmiComponentSpecs()`（`hmi-registry.ts:415-514`）MUST 声明 12 个 `Hmi*` 组件及其 props / required / allowedProps，并与 `demo/src/hmi/hmi-catalog.tsx` 的实现语义一致；`getCatalog()`（`demo/server/catalog.ts:28-31`）把它注入同一张 specs 表——这是 `validate.ts` 认得 `Hmi*` 组件的唯一入口。
 
 12 个组件：`HmiScreen`（`children` 必填；props 含 `variant / hiddenAssets / mapAssets / slots / assembly`）、`HmiNavInstruction`（`distance road label`）、`HmiRouteInfo`（`remainingDistance remainingTime`）、`HmiSpeedometer`（`speed`）、`HmiStatusBar`、`HmiMapButtons`、`HmiZoomControl`、`HmiRouteProgress`、`HmiControlBar`、`HmiAsset`（`asset` 必填，`x y width height anchor`）、`HmiText`（`text x y` 必填，`width size color align font bold anchor`）、`HmiHotspot`（`action` 必填，`asset label bind x y width height`）、`HmiPanel`（`x y width height` 必填，`fill radius border opacity`）。
 
@@ -184,26 +184,40 @@ slots       10 个
 
 ### Requirement: 提示词里的素材清单 MUST 按变体过滤
 
-`promptAssetText(variant)`（`hmi-registry.ts:355-370`）MUST 分四组给模型：`controls → CONTROL 车控按钮`、`status-icons → STATUS 状态图标`、`map → POI / MAP 地图覆盖物`、`plates → MAP 无字底板（配 LABEL 自己写字）`，并排除对立变体的素材。
+`promptAssetText(variant)`（`hmi-registry.ts:355-378`）MUST 按变体过滤这四个候选组：`controls → CONTROL 车控按钮`、`status-icons → STATUS 状态图标`、`map → POI / MAP 地图覆盖物`、`plates → MAP 无字底板（配 LABEL 自己写字）`；排除对立变体后没有 key 的组不输出行。
+2D 的画面只有 3 行：`controls` / `status-icons` 两组 3D 素材被整组过滤掉，剩下 MAP、PLATE 两组，外加一行 `CONTROL 2D 控件：…`（`parts` 组里 `slot === 'dash'` 且 kind 为 `icon-button` / `text` 的 11 件，`2d-defrost` 这类名字），因为 2D 控件件不在 `controls` 组里。
 
-#### Scenario: 2d 画面里模型看不到车控按钮名
+#### Scenario: 2d 画面的提示词给 2D 控件名
 - **WHEN** `variant = 2d`
-- **THEN** 提示词只有 2 行（`POI / MAP 地图覆盖物：location-halo-2d, poi-flag-2d, poi-garden-2d, poi-mall-2d, poi-parking-2d, poi-pin-2d, route-path-2d` 与 `MAP 无字底板…：nav-instruction-card-2d-plate, route-info-bar-2d-plate, speedometer-2d-plate`）；因为 `controls` / `status-icons` 两组素材全为 3d，被完全过滤掉（3d 侧是 4 行）
+- **THEN** 提示词有 3 行：`POI / MAP 地图覆盖物：location-halo-2d, poi-flag-2d, poi-garden-2d, poi-mall-2d, poi-parking-2d, poi-pin-2d, route-path-2d`、`MAP 无字底板…：nav-instruction-card-2d-plate, route-info-bar-2d-plate, speedometer-2d-plate`、`CONTROL 2D 控件（写这些名字，或直接写 3D 名）：2d-defrost, 2d-fan-level, …`（11 件，不含整条底板 `2d-main-control-bar-light`）；`controls` / `status-icons` 两组素材全为 3d，仍被完全过滤掉（3d 侧是 4 行）
+- **AND** 模型写 `2d-defrost` 时 `resolveAssetKey` 在 3d 画面 MUST 换回 `3d-defrost`（字形表倒排），2d 画面 MUST 就是 `2d-defrost`
 
 ## 已知边界
 
 1. `clock` 是唯一没有 2D 字形的语义控件（`glyph['2d'] === glyph['3d']`）：2D 原稿的时钟是文字层 `10:21`，不是图标层，所以 2D 状态栏仍取 3D 的 `clock` 素材当占位盒，只把文字改成深色 `#22303F`。
 2. 2D 语义 POI 的名字是**烘进 SVG 的文字**，不是活文字：`poi-parking-2d / poi-mall-2d / poi-garden-2d` 的名称（停车场 / 万达广场 / 山河花园）写死在 `<text>` 里，`updateDataModel` 换不掉，改名得回 Sketch 重导。原稿名称墨色是白 `#ffffff`（3D 深色底用的），在白底 2D 地图（实测主色 `#cdd7ec`）上看不见，所以 `sketch-tools/export-assets.js` 的 `applyDesignFixes` 把这三条的名称墨色改成本项目 2D 浅色底口径 `#22303F` —— **这是我们的决定，不是原稿事实**；匹配范围收在带 `font-family="Microsoft YaHei"` 的标签组上，徽章内部的白 `P`（`Bahnschrift`）与白色车形照原稿不动。
-3. `promptAssetText('2d')` 里看不到控件名：`controls` / `status-icons` 两组素材本身仍是 3d，被变体过滤掉，所以 json 路线的模型写不出 `2d-defrost`。composed 路线由 composer 决定字形，不依赖模型点名。
+3. `promptAssetText('2d')` 现在能列 2D 控件名（3 行里的最后一行从 `parts` 组挑 `slot === 'dash'` 的 `icon-button` / `text`），但 `controls` / `status-icons` 两组素材本身仍是 3d，仍被变体过滤掉；`2d-defrost` 这类名字靠 `resolveAssetKey` 的字形表倒排与 3D 名互换（写错变体也不会崩，只会换件）。
 4. `assetBox` 只 clamp 原点，不 clamp 尺寸与右下越界；`HmiText` / `HmiPanel` 的 x/y 也不做边界校验（`validate.ts:275-278, 302-303`）。`backgrounds.map-flat-2d` 的 rect 为 `-216,-221 2302×1592`（超出画布），靠渲染层裁剪。
 5. `artboard` 字段存在于 JSON 但未在 `HmiAssetEntry` 类型里声明（`hmi-registry.ts:17-37`）。
 6. `/api/hmi/assets` 只暴露 10 个字段（`key name group kind variant src rect bleed text` + `loaded`），**不暴露 `svg childCount slot hit context glyph`**（`demo/server/plugin.ts:91-101`），所以外部工具无法从该接口读出槽位、热区与字形映射。
 7. 全库只有 2 条素材 `slot` 为 `null`：`hmi-2d-screen` / `hmi-3d-screen`（整屏原稿，不参与槽位组装）。
 8. 命名规律（写新素材时必须遵守）：`components` = `<widget>-{2d,3d}`，widget 全集 8 个（`control-bar map-buttons nav-instruction-card route-info-bar route-progress speedometer status-bar zoom-control`）；`plates` 只有 3 个 widget 有去字底板（`nav-instruction-card` / `route-info-bar` / `speedometer`）；`parts` = `<variant>-<Sketch 层名>`，含中文层名（`3d-分钟`、`2d-剩余`）与自动泛名（`2d-part-4`）；`status-glyphs` = `<语义名>-2d`（`wechat-2d / lock-2d / bluetooth-2d / cell-signal-2d`）；`map` = `<语义>-{2d,3d}`（`poi-parking / poi-mall / poi-garden / location-halo / location-arrow / route-path`），只有 2D 的是 `poi-pin-2d` 与 `poi-flag-2d`，只有 3D 的是 `location-arrow-outline-3d`。
 9. `sketch-tools/export-assets.js` 局部重跑 MUST 表明怎么处理旧清单：不带 `--merge` 也不带 `--replace` 时直接退出（实测 `node sketch-tools/export-assets.js lock-2d` → 退出码 1、打印「只重跑 1 条素材时，必须写明怎么处理旧清单」、`inventory/hmi-demo/manifest.json` 一个字节都没动）；`--merge` 读不到旧 `manifest.json` 时 MUST 退出而不是写出残缺清单。`--merge` 的保留语义实测过两次：4 条 2D 状态字形重拆那轮把 `assetCount` 从 52 推到 56，其余 52 条原样；4 条 2D 地图徽章那轮把 `assetCount` 从 56 推到 60，日志是「merge：保留原有 56 条，本次写入 4 条」。
-10. 词干前缀匹配只对 `group === 'map'` 生效，其它组要靠精确 key 或别名表；`resolveAssetKey('地标','3d')` 目前没有别名，返回「未知素材」。
+10. 词干前缀匹配只对 `group === 'map'` 生效，其它组要靠精确 key 或别名表。别名表里有 `地标 → poi-pin`，以及原稿专名 `万达广场 → poi-mall`、`山河花园 → poi-garden`（2D / 3D 两套素材都有），2D 画面落到 `poi-pin-2d`；3D 没有图钉素材，所以 `resolveAssetKey('地标','3d')` 老实返回「未知素材」（要 3D 就写 `poi-parking` / `poi-mall` / `poi-garden`），而不是乱指一个相近件。
 11. 判定变体靠的是**请求文字**里出现 `2d`/`3d`（`variantFromRequest`），不是块里的素材名：`导航中` 加一行 `MAP poi-pin-2d 800 400` 会把整屏判成 `2d`。想在 3D 屏点名 2D 独有素材是点不出来的（注册表层仍会如实告警 `只有 2D 素材…已跳过`）。
 12. 2D 屏不点名覆盖物时，渲染层照旧把该变体的 map 素材全铺一遍：2D 现在也是 7 层（与 3D 对称），其中 4 个新徽章/标记的坐标取的是**原稿 3D 画板**上的位置（`308,715`、`739,536`、`1392,376`、`1407,391`）——2D 画板上并没有这些层，所以「2D 地图上 POI 摆在哪」沿用的是 3D 的排布。
 13. `poi-flag-2d` 只是把 2D 画板上那个从没进过清单的小标记（`Union` 15.99×14.99 @1407,390，外白内灰 `#c4c4c4`）补进注册表凑齐 map 组，原稿本身就是低对比度挂件：它 MUST NOT 进 `MAP_VARIANT_SUBSTITUTE`，也别指望它在白底地图上显眼。
 14. 山河花园的 2D 徽章内部是空的：原稿 `Group 35368` 的 `Subtract` 尺寸 0×0，Sketch 里就没画字形，导出后是个 `fill="none"` 的空组。我们没有替原稿补画图形，只保证徽章、下划线与名称一致。
 15. `variantOf(key, artboard)`（`sketch-tools/gen-hmi-registry.js:115-121`）现在是**键上的变体后缀优先**，画板名只兜底：`poi-parking-2d` 用的图层在 `_3D` 画板上，但它是给 2D 画面用的素材。改这条顺序时 MUST 逐键比对旧注册表（本次实测 130 条旧条目内容 0 变化）。
+16. 2D 语义覆盖物没有自己的坐标：2D 画板（`HMI概念导航Demo_2D`）里没有 POI 图层，只有徽章形状被重导出来，所以原型默认摆放沿用 3D 画板的数值（`308,715` 停车场 / `739,536` 万达广场 / `1392,376` 山河花园），模型/脚本不给坐标时两个变体的 POI 位置一致。
+
+## 勘误与未覆盖行为（2026-12-02 审计快照）
+
+- 主文件 `demo/server/hmi-registry.ts` 当前 **545 行**（文档旧值 519）；`ASSET_ALIASES` 55 条、`hmiComponentSpecs()` 13 个组件、`slots` 10 个。
+- 注册表现在读**两份**素材表：`demo/shared/hmi-registry.json`（134 条素材 + 10 槽位）与 `demo/shared/hmi-units.json`（38 条六族单元件）。合并结果实测 `assets=134 / units=38 / byKey=172 / slots=10`；`units` 的 `group` 被强制成 `units`、`variant:null`，**不计入** `assetCount`，**不占**槽位（`demo/server/hmi-registry.ts:95-103`、`:120-128`；浏览器侧同款在 `demo/src/hmi/asset-registry.ts:51-54`）。
+- `ICON` 的「没有对应素材」告警现在会透出到 `root`/`data.warnings`（此前被吞）；素材解析失败仍然只跳过该块，不崩。
+- `CONTROL` 的兜底控件池已按变体过滤（`hmiAssetsOfGroup('controls', variant)`），2D 屏不会再画出 3D 的 `defrost`；缺池时告警是「控件“X”没有可用素材，已跳过」。
+- 容量是**手写在槽位**里的，只有 `buttons` / `zoom` / `dash` / `hud` 四个槽真正消费 `capacity`；`status` / `nav` / `route` / `gauge` / `progress` 没有容量约束（不是「全部槽位都按 capacity 切」）。
+- 卡片装不下时**会告警**（「HUD 卡 7 张超过槽位容量 6，多出的 1 张没画」），不是静默丢卡。
+- `MAP_VARIANT_SUBSTITUTE` 的「变体替身」分支实测 0 次触发（同名孪生/词干匹配先命中）；规格里「不得出现变体替身」那条场景是空断言，可保留作回归守卫，但不要当成会发生的路径（未复核）。
+- `energy.regen` 在燃油预设也接受（`demo/server/hmi-sim.ts` 的控制白名单不分动力类型），属模拟器侧口径，不属本能力的替身表。

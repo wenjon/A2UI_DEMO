@@ -1,0 +1,951 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-space-panel",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-space-panel",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "space-panel-1",
+      "space-panel-2",
+      "space-panel-3",
+      "space-panel-4",
+      "space-panel-5",
+      "space-panel-6",
+      "space-panel-7",
+      "space-panel-8",
+      "space-panel-9",
+      "space-panel-10",
+      "space-panel-11",
+      "space-panel-12",
+      "space-panel-13",
+      "space-panel-14",
+      "space-panel-15",
+      "space-panel-16",
+      "space-panel-17",
+      "space-panel-18",
+      "space-panel-19",
+      "space-panel-20",
+      "space-panel-21",
+      "space-panel-22",
+      "space-panel-23",
+      "space-panel-24",
+      "space-panel-25",
+      "space-panel-26",
+      "space-panel-27",
+      "space-panel-28",
+      "space-panel-29",
+      "space-panel-30",
+      "space-panel-31",
+      "space-panel-32",
+      "space-panel-33",
+      "space-panel-34",
+      "space-panel-35",
+      "space-panel-36",
+      "space-panel-37",
+      "space-panel-38",
+      "space-panel-39",
+      "space-panel-40",
+      "space-panel-41",
+      "space-panel-42",
+      "space-panel-43",
+      "space-panel-44",
+      "space-panel-45",
+      "space-panel-46",
+      "space-panel-47",
+      "space-panel-48",
+      "space-panel-49",
+      "space-panel-50",
+      "space-panel-51",
+      "space-panel-52",
+      "space-panel-53",
+      "space-panel-54",
+      "space-panel-55",
+      "space-panel-56",
+      "space-panel-57",
+      "space-panel-58",
+      "space-panel-59",
+      "space-panel-60",
+      "space-panel-61",
+      "space-panel-62",
+      "space-panel-63",
+      "space-panel-64",
+      "space-panel-65",
+      "space-panel-66",
+      "space-panel-67"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "map-underlay",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 1920,
+     "height": 1040,
+     "id": "space-panel-1"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-strip",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 56,
+     "id": "space-panel-2"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-rail",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 88,
+     "height": 1040,
+     "id": "space-panel-3"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-active",
+     "variant": "3d",
+     "x": 0,
+     "y": 274,
+     "width": 88,
+     "height": 64,
+     "id": "space-panel-4"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "dock",
+     "variant": "3d",
+     "x": 0,
+     "y": 1096,
+     "width": 1920,
+     "height": 104,
+     "id": "space-panel-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 60,
+     "y": 16,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": "21:31",
+     "id": "space-panel-6"
+    },
+    {
+     "component": "HmiText",
+     "x": 130,
+     "y": 16,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "P 挡 · 驻车",
+     "id": "space-panel-7"
+    },
+    {
+     "component": "HmiText",
+     "x": 1440,
+     "y": 16,
+     "size": 20,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车外 22°C · 车内 24°C",
+     "width": 300,
+     "id": "space-panel-8"
+    },
+    {
+     "component": "HmiText",
+     "x": 700,
+     "y": 1140,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "首页",
+     "width": 120,
+     "id": "space-panel-9"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车辆",
+     "width": 120,
+     "id": "space-panel-10"
+    },
+    {
+     "component": "HmiText",
+     "x": 980,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "地图",
+     "width": 120,
+     "id": "space-panel-11"
+    },
+    {
+     "component": "HmiText",
+     "x": 1120,
+     "y": 1140,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "设置",
+     "width": 120,
+     "id": "space-panel-12"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 800,
+     "y": 96,
+     "width": 1040,
+     "height": 980,
+     "id": "space-panel-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 126,
+     "size": 36,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "空间与装载",
+     "id": "space-panel-14"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 172,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "座舱空间 · 装载容积 · 座舱布局",
+     "id": "space-panel-15"
+    },
+    {
+     "component": "HmiText",
+     "x": 1780,
+     "y": 124,
+     "size": 22,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "×",
+     "width": 60,
+     "id": "space-panel-16"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "divider",
+     "variant": "3d",
+     "x": 840,
+     "y": 206,
+     "width": 960,
+     "height": 2,
+     "id": "space-panel-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "hero-vehicle",
+     "variant": "3d",
+     "x": 840,
+     "y": 226,
+     "width": 520,
+     "height": 215,
+     "id": "space-panel-18"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1400,
+     "y": 226,
+     "width": 300,
+     "height": 110,
+     "id": "space-panel-19"
+    },
+    {
+     "component": "HmiText",
+     "x": 1424,
+     "y": 242,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "前排头部",
+     "id": "space-panel-20"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 272,
+     "size": 32,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/space/head"
+     },
+     "id": "space-panel-21"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1400,
+     "y": 352,
+     "width": 300,
+     "height": 110,
+     "id": "space-panel-22"
+    },
+    {
+     "component": "HmiText",
+     "x": 1424,
+     "y": 368,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "后排腿部",
+     "id": "space-panel-23"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 398,
+     "size": 32,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/space/leg"
+     },
+     "id": "space-panel-24"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1400,
+     "y": 478,
+     "width": 300,
+     "height": 110,
+     "id": "space-panel-25"
+    },
+    {
+     "component": "HmiText",
+     "x": 1424,
+     "y": 494,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "后备厢进深",
+     "id": "space-panel-26"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 524,
+     "size": 32,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/space/trunk"
+     },
+     "id": "space-panel-27"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1400,
+     "y": 604,
+     "width": 300,
+     "height": 110,
+     "id": "space-panel-28"
+    },
+    {
+     "component": "HmiText",
+     "x": 1424,
+     "y": 620,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "行李容积",
+     "id": "space-panel-29"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 650,
+     "size": 32,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/space/volume"
+     },
+     "id": "space-panel-30"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "seg-2",
+     "variant": "3d",
+     "x": 840,
+     "y": 470,
+     "width": 300,
+     "height": 56,
+     "id": "space-panel-31"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 485,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "5 座",
+     "width": 150,
+     "id": "space-panel-32"
+    },
+    {
+     "component": "HmiText",
+     "x": 990,
+     "y": 485,
+     "size": 20,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "6 座",
+     "width": 150,
+     "id": "space-panel-33"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-primary",
+     "variant": "3d",
+     "x": 840,
+     "y": 560,
+     "width": 220,
+     "height": 56,
+     "id": "space-panel-34"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 575,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "切换布局",
+     "width": 220,
+     "id": "space-panel-35"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 1080,
+     "y": 560,
+     "width": 200,
+     "height": 56,
+     "id": "space-panel-36"
+    },
+    {
+     "component": "HmiText",
+     "x": 1080,
+     "y": 575,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "3D 查看",
+     "width": 200,
+     "id": "space-panel-37"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 840,
+     "y": 740,
+     "width": 960,
+     "height": 96,
+     "id": "space-panel-38"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 754,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "后排座椅放倒",
+     "id": "space-panel-39"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 786,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "4:6 分折 · 最大进深 1900 mm",
+     "id": "space-panel-40"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 840,
+     "y": 850,
+     "width": 960,
+     "height": 96,
+     "id": "space-panel-41"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 864,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "前备厢",
+     "id": "space-panel-42"
+    },
+    {
+     "component": "HmiText",
+     "x": 880,
+     "y": 896,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "32 L · 可放充电线",
+     "id": "space-panel-43"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 965,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "空间数据来自车身配置，不随驾驶状态变化",
+     "id": "space-panel-44"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 96,
+     "width": 600,
+     "height": 220,
+     "id": "space-panel-45"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 124,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "座舱布局",
+     "id": "space-panel-46"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 164,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "5 座 · 后排可放倒",
+     "id": "space-panel-47"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-pill",
+     "variant": "3d",
+     "x": 152,
+     "y": 196,
+     "width": 140,
+     "height": 36,
+     "id": "space-panel-48"
+    },
+    {
+     "component": "HmiText",
+     "x": 174,
+     "y": 204,
+     "size": 16,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "已同步 App",
+     "id": "space-panel-49"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 250,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "当前布局",
+     "id": "space-panel-50"
+    },
+    {
+     "component": "HmiText",
+     "x": 260,
+     "y": 246,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/space/layout"
+     },
+     "id": "space-panel-51"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 348,
+     "width": 600,
+     "height": 160,
+     "id": "space-panel-52"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 376,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "装载提示",
+     "id": "space-panel-53"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-on",
+     "variant": "3d",
+     "x": 152,
+     "y": 412,
+     "width": 96,
+     "height": 48,
+     "id": "space-panel-54"
+    },
+    {
+     "component": "HmiText",
+     "x": 264,
+     "y": 424,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "超载提醒 · 超过 579 L 时提示",
+     "id": "space-panel-55"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 560,
+     "width": 600,
+     "height": 200,
+     "id": "space-panel-56"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 588,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "导航",
+     "id": "space-panel-57"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 622,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "公司 · 22 km",
+     "id": "space-panel-58"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 658,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "预计 32 分钟 · 途经 2 个红绿灯",
+     "id": "space-panel-59"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "id": "space-panel-60"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 712,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "开始导航",
+     "width": 160,
+     "id": "space-panel-61"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "nav.start",
+       "context": {}
+      }
+     },
+     "label": "开始导航",
+     "id": "space-panel-62"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 470,
+     "width": 300,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "space.layout",
+       "context": {}
+      }
+     },
+     "label": "切换 5 座 / 6 座",
+     "id": "space-panel-63"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 560,
+     "width": 220,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "space.layout",
+       "context": {}
+      }
+     },
+     "label": "切换布局",
+     "id": "space-panel-64"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1080,
+     "y": 560,
+     "width": 200,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "space.view3d",
+       "context": {}
+      }
+     },
+     "label": "3D 查看",
+     "id": "space-panel-65"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 740,
+     "width": 960,
+     "height": 96,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "space.row",
+       "context": {}
+      }
+     },
+     "label": "后排座椅放倒",
+     "id": "space-panel-66"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 850,
+     "width": 960,
+     "height": 96,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "space.frunk",
+       "context": {}
+      }
+     },
+     "label": "前备厢",
+     "id": "space-panel-67"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-space-panel",
+   "value": {
+    "space": {
+     "head": "980 mm",
+     "leg": "905 mm",
+     "trunk": "1005 mm",
+     "volume": "579 L",
+     "layout": "5 座"
+    }
+   }
+  }
+ }
+]

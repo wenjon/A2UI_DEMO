@@ -1,0 +1,691 @@
+{
+  "name": "HMI 导航（MODE 整块 可点）",
+  "description": "整块挂件的对照版：外观仍是原稿的 8 个整块挂件（assembly:\"panel\"），但叠上了部件级热区（20 个，和部件级屏同一套动作/绑定），整屏 8 个挂件里能点的是导航卡/路线条/按钮组/缩放/进度条/车控栏，状态栏与时速表只有显示。",
+  "request": "导航中：时速 45，268 米后进入世纪大道西辅路，状态栏时钟换成 10:21，整块挂件也要能点",
+  "script": "MODE 整块 可点\nSPEED 45\nNAV 268米后 进入 世纪大道西辅路\nROUTE 20 36\nSTATUS 10:21\nPOI 停车场 poi-parking-3d\nPOI 山河花园 poi-garden-3d",
+  "archetype": "navigation",
+  "archetypeName": "导航中",
+  "assembly": "panel",
+  "slots": [
+    "status",
+    "nav",
+    "route",
+    "gauge",
+    "buttons",
+    "zoom",
+    "progress",
+    "dash"
+  ],
+  "componentCount": 32,
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": {
+        "surfaceId": "hmi-navigation-panel-tappable",
+        "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+        "sendDataModel": true
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "hmi-navigation-panel-tappable",
+        "components": [
+          {
+            "id": "root",
+            "component": "HmiScreen",
+            "variant": "3d",
+            "children": [
+              "status",
+              "nav",
+              "routeInfo",
+              "speed",
+              "buttons",
+              "zoom",
+              "progress",
+              "controlBar",
+              "hot13",
+              "hot21",
+              "hot22",
+              "hot27",
+              "hot28",
+              "hot29",
+              "hot31",
+              "hot32",
+              "hot34",
+              "hot37",
+              "hot39",
+              "hot41",
+              "hot43",
+              "hot45",
+              "hot47",
+              "hot49",
+              "hot51",
+              "hot53",
+              "hot55",
+              "hot57",
+              "statusText58",
+              "poi1",
+              "poi2"
+            ],
+            "childScenes": [
+              {
+                "key": "home",
+                "label": "首页",
+                "actions": [
+                  "exit_navigation"
+                ],
+                "hotspots": [
+                  "hot22"
+                ],
+                "prompt": "首页：导航已退出，地图 + 常用入口",
+                "script": "SCREEN 3d media\nSPEED 0\nSTATUS 21:52\nCARD 首页 导航已退出 · 点地图上的车位或媒体图标继续\nCARD 常用 家 · 公司 · 充电站\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "route",
+                "label": "全程路线",
+                "actions": [
+                  "focus_route"
+                ],
+                "hotspots": [
+                  "hot34"
+                ],
+                "prompt": "全程路线界面：整条路线、剩余距离与时间、沿途提示",
+                "script": "SCREEN 3d navigation\nSPEED 45\nSTATUS 21:51\nNAV 268米后 进入 世纪大道西辅路\nROUTE 20 36"
+              },
+              {
+                "key": "vehicle",
+                "label": "车辆与座舱",
+                "actions": [
+                  "open_vehicle_menu"
+                ],
+                "hotspots": [
+                  "hot37"
+                ],
+                "prompt": "车辆与座舱界面：座舱温度、车辆状态，能开除霜 / 加热 / 座椅加热",
+                "script": "SCREEN 3d climate\nSPEED 0\nSTATUS 21:49\nCARD 座舱状态 主驾 24° · 副驾 22° · 风量 2 档\nCARD 车辆状态 车速 0 km/h · 电量 62% · 胎压正常\nCONTROL defrost toggle_defrost 除霜\nCONTROL heater toggle_heater 加热\nCONTROL seat-driver toggle_seat_heat 主驾座椅\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "media",
+                "label": "媒体播放",
+                "actions": [
+                  "open_media"
+                ],
+                "hotspots": [
+                  "hot53"
+                ],
+                "prompt": "媒体播放界面：正在播放的歌、播放列表，底部车控栏可调音量",
+                "script": "SCREEN 3d media\nSPEED 62\nSTATUS 21:47\nCARD 正在播放 夜航 · 港口电台 FM 92.1 · 2:14 / 4:38\nCARD 播放列表 夜航 / 港口电台 / 晚风（3 首）\nCONTROL volume cycle_volume 音量"
+              },
+              {
+                "key": "phone",
+                "label": "电话",
+                "actions": [
+                  "open_phone"
+                ],
+                "hotspots": [
+                  "hot55"
+                ],
+                "prompt": "电话界面：当前通话与通话记录",
+                "script": "SCREEN 3d media\nSPEED 0\nSTATUS 21:48\nCARD 正在通话 妈妈 · 00:42\nCARD 通话记录 妈妈 09:12 · 同事 昨天 · 4S 店 周一\nCONTROL volume cycle_volume 音量"
+              }
+            ],
+            "hiddenAssets": [
+              "wechat",
+              "lock",
+              "bluetooth",
+              "cell-signal",
+              "nav-instruction-card-3d-plate",
+              "3d-nav-turn-icon",
+              "3d-route-bar",
+              "speedometer-3d-plate",
+              "map-buttons-3d",
+              "zoom-control-3d",
+              "route-progress-3d",
+              "vehicle-model3",
+              "defrost",
+              "heater",
+              "seat-driver",
+              "seat-passenger",
+              "music",
+              "phone",
+              "volume"
+            ],
+            "slots": [
+              "status",
+              "nav",
+              "route",
+              "gauge",
+              "buttons",
+              "zoom",
+              "progress",
+              "dash"
+            ],
+            "assembly": "panel",
+            "mapAssets": [
+              "poi-parking-3d",
+              "poi-garden-3d"
+            ]
+          },
+          {
+            "id": "status",
+            "component": "HmiStatusBar",
+            "variant": "3d"
+          },
+          {
+            "id": "nav",
+            "component": "HmiNavInstruction",
+            "variant": "3d",
+            "distance": {
+              "path": "/nav/distance"
+            },
+            "label": {
+              "path": "/nav/label"
+            },
+            "road": {
+              "path": "/nav/road"
+            }
+          },
+          {
+            "id": "routeInfo",
+            "component": "HmiRouteInfo",
+            "variant": "3d",
+            "remainingDistance": {
+              "path": "/route/distance"
+            },
+            "remainingTime": {
+              "path": "/route/time"
+            }
+          },
+          {
+            "id": "speed",
+            "component": "HmiSpeedometer",
+            "variant": "3d",
+            "speed": {
+              "path": "/speed"
+            }
+          },
+          {
+            "id": "buttons",
+            "component": "HmiMapButtons",
+            "variant": "3d"
+          },
+          {
+            "id": "zoom",
+            "component": "HmiZoomControl",
+            "variant": "3d"
+          },
+          {
+            "id": "progress",
+            "component": "HmiRouteProgress",
+            "variant": "3d"
+          },
+          {
+            "id": "controlBar",
+            "component": "HmiControlBar",
+            "variant": "3d"
+          },
+          {
+            "id": "hot13",
+            "component": "HmiHotspot",
+            "x": 120,
+            "y": 120,
+            "width": 442,
+            "height": 192,
+            "action": {
+              "event": {
+                "name": "next_instruction",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "label": "下一条引导"
+          },
+          {
+            "id": "hot21",
+            "component": "HmiHotspot",
+            "x": 410,
+            "y": 352,
+            "width": 64,
+            "height": 48,
+            "action": {
+              "event": {
+                "name": "toggle_route_pause",
+                "context": {
+                  "field": "/route/action",
+                  "on": "继续",
+                  "off": "暂停"
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/routePause"
+            },
+            "label": "暂停"
+          },
+          {
+            "id": "hot22",
+            "component": "HmiHotspot",
+            "x": 492,
+            "y": 352,
+            "width": 64,
+            "height": 48,
+            "action": {
+              "event": {
+                "name": "exit_navigation",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "label": "退出"
+          },
+          {
+            "id": "hot27",
+            "component": "HmiHotspot",
+            "x": 120,
+            "y": 585,
+            "width": 60,
+            "height": 60,
+            "action": {
+              "event": {
+                "name": "toggle_compass",
+                "context": {
+                  "button": 1
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/toggle_compass"
+            },
+            "label": "指北针"
+          },
+          {
+            "id": "hot28",
+            "component": "HmiHotspot",
+            "x": 120,
+            "y": 665,
+            "width": 60,
+            "height": 60,
+            "action": {
+              "event": {
+                "name": "toggle_layers",
+                "context": {
+                  "button": 2
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/toggle_layers"
+            },
+            "label": "图层"
+          },
+          {
+            "id": "hot29",
+            "component": "HmiHotspot",
+            "x": 120,
+            "y": 745,
+            "width": 60,
+            "height": 60,
+            "action": {
+              "event": {
+                "name": "recenter_map",
+                "context": {
+                  "button": 3
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/recenter_map"
+            },
+            "label": "回车位置"
+          },
+          {
+            "id": "hot31",
+            "component": "HmiHotspot",
+            "x": 120,
+            "y": 840,
+            "width": 60,
+            "height": 60,
+            "action": {
+              "event": {
+                "name": "zoom_in",
+                "context": {
+                  "delta": 1
+                }
+              }
+            },
+            "variant": "3d",
+            "label": "放大"
+          },
+          {
+            "id": "hot32",
+            "component": "HmiHotspot",
+            "x": 120,
+            "y": 900,
+            "width": 60,
+            "height": 60,
+            "action": {
+              "event": {
+                "name": "zoom_out",
+                "context": {
+                  "delta": -1
+                }
+              }
+            },
+            "variant": "3d",
+            "label": "缩小"
+          },
+          {
+            "id": "hot34",
+            "component": "HmiHotspot",
+            "x": 1760,
+            "y": 120,
+            "width": 44,
+            "height": 685,
+            "action": {
+              "event": {
+                "name": "focus_route",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "label": "查看全程"
+          },
+          {
+            "id": "hot37",
+            "component": "HmiHotspot",
+            "x": 152,
+            "y": 1107,
+            "width": 64,
+            "height": 64,
+            "action": {
+              "event": {
+                "name": "open_vehicle_menu",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "label": "车辆"
+          },
+          {
+            "id": "hot39",
+            "component": "HmiHotspot",
+            "x": 302,
+            "y": 1107,
+            "width": 66,
+            "height": 66,
+            "action": {
+              "event": {
+                "name": "toggle_defrost",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/defrost"
+            },
+            "label": "除霜"
+          },
+          {
+            "id": "hot41",
+            "component": "HmiHotspot",
+            "x": 452,
+            "y": 1107,
+            "width": 64,
+            "height": 64,
+            "action": {
+              "event": {
+                "name": "toggle_heater",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/heater"
+            },
+            "label": "加热"
+          },
+          {
+            "id": "hot43",
+            "component": "HmiHotspot",
+            "x": 602,
+            "y": 1107,
+            "width": 64,
+            "height": 64,
+            "action": {
+              "event": {
+                "name": "toggle_seat_heat",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/seatDriver"
+            },
+            "label": "主驾座椅"
+          },
+          {
+            "id": "hot45",
+            "component": "HmiHotspot",
+            "x": 727,
+            "y": 1102,
+            "width": 166,
+            "height": 72,
+            "action": {
+              "event": {
+                "name": "raise_temp",
+                "context": {
+                  "side": "driver",
+                  "delta": 1
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/tempDriver"
+            },
+            "label": "主驾温度"
+          },
+          {
+            "id": "hot47",
+            "component": "HmiHotspot",
+            "x": 902,
+            "y": 1095,
+            "width": 116,
+            "height": 91,
+            "action": {
+              "event": {
+                "name": "cycle_fan_level",
+                "context": {
+                  "max": 4
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/fan"
+            },
+            "label": "风量"
+          },
+          {
+            "id": "hot49",
+            "component": "HmiHotspot",
+            "x": 1027,
+            "y": 1102,
+            "width": 166,
+            "height": 72,
+            "action": {
+              "event": {
+                "name": "raise_temp",
+                "context": {
+                  "side": "passenger",
+                  "delta": 1
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/tempPassenger"
+            },
+            "label": "副驾温度"
+          },
+          {
+            "id": "hot51",
+            "component": "HmiHotspot",
+            "x": 1254,
+            "y": 1107,
+            "width": 64,
+            "height": 64,
+            "action": {
+              "event": {
+                "name": "toggle_seat_heat",
+                "context": {
+                  "side": "passenger"
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/seatPassenger"
+            },
+            "label": "副驾座椅"
+          },
+          {
+            "id": "hot53",
+            "component": "HmiHotspot",
+            "x": 1402,
+            "y": 1107,
+            "width": 64,
+            "height": 64,
+            "action": {
+              "event": {
+                "name": "open_media",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/media"
+            },
+            "label": "媒体"
+          },
+          {
+            "id": "hot55",
+            "component": "HmiHotspot",
+            "x": 1552,
+            "y": 1107,
+            "width": 64,
+            "height": 64,
+            "action": {
+              "event": {
+                "name": "open_phone",
+                "context": {}
+              }
+            },
+            "variant": "3d",
+            "label": "电话"
+          },
+          {
+            "id": "hot57",
+            "component": "HmiHotspot",
+            "x": 1702,
+            "y": 1072,
+            "width": 66,
+            "height": 128,
+            "action": {
+              "event": {
+                "name": "cycle_volume",
+                "context": {
+                  "max": 100
+                }
+              }
+            },
+            "variant": "3d",
+            "bind": {
+              "path": "/state/volume"
+            },
+            "label": "音量"
+          },
+          {
+            "id": "statusText58",
+            "component": "HmiText",
+            "text": "10:21",
+            "x": 403,
+            "y": 43,
+            "width": 142,
+            "size": 26,
+            "align": "center",
+            "font": "num",
+            "variant": "3d"
+          },
+          {
+            "id": "poi1",
+            "component": "HmiAsset",
+            "asset": "poi-parking-3d",
+            "variant": "3d",
+            "x": 308,
+            "y": 715,
+            "width": 116,
+            "height": 45
+          },
+          {
+            "id": "poi2",
+            "component": "HmiAsset",
+            "asset": "poi-garden-3d",
+            "variant": "3d",
+            "x": 1392,
+            "y": 376,
+            "width": 140,
+            "height": 48
+          }
+        ]
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "hmi-navigation-panel-tappable",
+        "value": {
+          "nav": {
+            "distance": "268米后",
+            "label": "进入",
+            "road": "世纪大道西辅路"
+          },
+          "route": {
+            "distance": "20",
+            "time": "36",
+            "action": "暂停"
+          },
+          "speed": 45,
+          "status": {
+            "text": "10:21"
+          },
+          "climate": {
+            "driver": "24°",
+            "passenger": "22°",
+            "fan": "2 档"
+          },
+          "state": {
+            "routePause": false,
+            "toggle_compass": false,
+            "toggle_layers": false,
+            "recenter_map": false,
+            "defrost": false,
+            "heater": false,
+            "seatDriver": false,
+            "tempDriver": false,
+            "fan": 0,
+            "tempPassenger": false,
+            "seatPassenger": false,
+            "media": false,
+            "volume": 0
+          }
+        }
+      }
+    }
+  ]
+}

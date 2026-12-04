@@ -92,6 +92,10 @@ hmi-demo/
 | `poi-parking-3d` | 3D | 116×45 | 308,715 | Group 35366 |
 | `poi-mall-3d` | 3D | 140×49 | 739,536 | Group 35367 |
 | `poi-garden-3d` | 3D | 140×48 | 1392,376 | Group 35368 |
+| `poi-parking-2d` | 2D | 116×45 | 308,715 | Group 35366（同一图层再导一份；名称墨色改深 `#22303F`） |
+| `poi-mall-2d` | 2D | 140×49 | 739,536 | Group 35367（同上） |
+| `poi-garden-2d` | 2D | 140×48 | 1392,376 | Group 35368（同上；徽章内部原稿没有字形） |
+| `poi-flag-2d` | 2D | 16×15 | 1407,391 | Union（2D 画板上的小标记，之前没进清单；外白内灰，低对比度） |
 | `poi-pin-2d` | 2D | 74×74 | 1058,295 | Group 35218 |
 | `location-halo-2d` | 2D | 199×199 | 542,685 | Group 35212 |
 | `location-halo-3d` | 3D | 129×129 | 628,790 | Group 35212 |
@@ -142,7 +146,7 @@ hmi-demo/
 ## 重新导出
 
 ```powershell
-cd sketch-tools
+cd D:\Ai\A2UI\sketch-tools
 & "D:\node24\node.exe" export-assets.js                 # 全部
 & "D:\node24\node.exe" export-assets.js "phone,music"   # 只导指定 key
 & "D:\node24\node.exe" contact-sheet.js                 # 重生成总览图

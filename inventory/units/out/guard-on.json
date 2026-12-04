@@ -1,0 +1,864 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-guard-panel",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-guard-panel",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "guard-panel-1",
+      "guard-panel-2",
+      "guard-panel-3",
+      "guard-panel-4",
+      "guard-panel-5",
+      "guard-panel-6",
+      "guard-panel-7",
+      "guard-panel-8",
+      "guard-panel-9",
+      "guard-panel-10",
+      "guard-panel-11",
+      "guard-panel-12",
+      "guard-panel-13",
+      "guard-panel-14",
+      "guard-panel-15",
+      "guard-panel-16",
+      "guard-panel-17",
+      "guard-panel-18",
+      "guard-panel-19",
+      "guard-panel-20",
+      "guard-panel-21",
+      "guard-panel-22",
+      "guard-panel-23",
+      "guard-panel-24",
+      "guard-panel-25",
+      "guard-panel-26",
+      "guard-panel-27",
+      "guard-panel-28",
+      "guard-panel-29",
+      "guard-panel-30",
+      "guard-panel-31",
+      "guard-panel-32",
+      "guard-panel-33",
+      "guard-panel-34",
+      "guard-panel-35",
+      "guard-panel-36",
+      "guard-panel-37",
+      "guard-panel-38",
+      "guard-panel-39",
+      "guard-panel-40",
+      "guard-panel-41",
+      "guard-panel-42",
+      "guard-panel-43",
+      "guard-panel-44",
+      "guard-panel-45",
+      "guard-panel-46",
+      "guard-panel-47",
+      "guard-panel-48",
+      "guard-panel-49",
+      "guard-panel-50",
+      "guard-panel-51",
+      "guard-panel-52",
+      "guard-panel-53",
+      "guard-panel-54",
+      "guard-panel-55",
+      "guard-panel-56",
+      "guard-panel-57",
+      "guard-panel-58",
+      "guard-panel-59",
+      "guard-panel-60",
+      "guard-panel-61"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "map-underlay",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 1920,
+     "height": 1040,
+     "id": "guard-panel-1"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-strip",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 56,
+     "id": "guard-panel-2"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-rail",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 88,
+     "height": 1040,
+     "id": "guard-panel-3"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-active",
+     "variant": "3d",
+     "x": 0,
+     "y": 434,
+     "width": 88,
+     "height": 64,
+     "id": "guard-panel-4"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "dock",
+     "variant": "3d",
+     "x": 0,
+     "y": 1096,
+     "width": 1920,
+     "height": 104,
+     "id": "guard-panel-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 60,
+     "y": 16,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": "21:31",
+     "id": "guard-panel-6"
+    },
+    {
+     "component": "HmiText",
+     "x": 130,
+     "y": 16,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "P 挡 · 驻车",
+     "id": "guard-panel-7"
+    },
+    {
+     "component": "HmiText",
+     "x": 1440,
+     "y": 16,
+     "size": 20,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车外 22°C · 车内 24°C",
+     "width": 300,
+     "id": "guard-panel-8"
+    },
+    {
+     "component": "HmiText",
+     "x": 700,
+     "y": 1144,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "首页",
+     "width": 120,
+     "id": "guard-panel-9"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1144,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车辆",
+     "width": 120,
+     "id": "guard-panel-10"
+    },
+    {
+     "component": "HmiText",
+     "x": 980,
+     "y": 1144,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "地图",
+     "width": 120,
+     "id": "guard-panel-11"
+    },
+    {
+     "component": "HmiText",
+     "x": 1120,
+     "y": 1144,
+     "size": 18,
+     "color": "SUB",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "设置",
+     "width": 120,
+     "id": "guard-panel-12"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 800,
+     "y": 96,
+     "width": 1040,
+     "height": 980,
+     "id": "guard-panel-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 126,
+     "size": 36,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "守卫模式",
+     "id": "guard-panel-14"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 172,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "实时监控 · 事件记录 · 紧急录像",
+     "id": "guard-panel-15"
+    },
+    {
+     "component": "HmiText",
+     "x": 1780,
+     "y": 124,
+     "size": 22,
+     "color": "SUB",
+     "align": "right",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "×",
+     "width": 60,
+     "id": "guard-panel-16"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "divider",
+     "variant": "3d",
+     "x": 840,
+     "y": 206,
+     "width": 960,
+     "height": 2,
+     "id": "guard-panel-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-pill",
+     "variant": "3d",
+     "x": 840,
+     "y": 226,
+     "width": 140,
+     "height": 36,
+     "id": "guard-panel-18"
+    },
+    {
+     "component": "HmiText",
+     "x": 864,
+     "y": 236,
+     "size": 16,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "正在录像",
+     "id": "guard-panel-19"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-thumb",
+     "variant": "3d",
+     "x": 840,
+     "y": 300,
+     "width": 230,
+     "height": 230,
+     "id": "guard-panel-20"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-thumb",
+     "variant": "3d",
+     "x": 1110,
+     "y": 300,
+     "width": 230,
+     "height": 230,
+     "id": "guard-panel-21"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 546,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "18:42 异常震动",
+     "id": "guard-panel-22"
+    },
+    {
+     "component": "HmiText",
+     "x": 1110,
+     "y": 546,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "17:05 靠近提醒",
+     "id": "guard-panel-23"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 600,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": {
+      "path": "/guard/usage"
+     },
+     "id": "guard-panel-24"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 1400,
+     "y": 226,
+     "width": 400,
+     "height": 96,
+     "id": "guard-panel-25"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 240,
+     "size": 16,
+     "color": "WARN",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "18:42 · 异常震动",
+     "id": "guard-panel-26"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 266,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "主驾侧 · 12 秒",
+     "id": "guard-panel-27"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 1400,
+     "y": 336,
+     "width": 400,
+     "height": 96,
+     "id": "guard-panel-28"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 350,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "17:05 · 靠近提醒",
+     "id": "guard-panel-29"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 376,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "前保险杠 · 8 秒",
+     "id": "guard-panel-30"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 1400,
+     "y": 446,
+     "width": 400,
+     "height": 96,
+     "id": "guard-panel-31"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 460,
+     "size": 16,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "16:20 · 正常锁车",
+     "id": "guard-panel-32"
+    },
+    {
+     "component": "HmiText",
+     "x": 1420,
+     "y": 486,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "守卫模式已激活",
+     "id": "guard-panel-33"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 840,
+     "y": 700,
+     "width": 220,
+     "height": 56,
+     "id": "guard-panel-34"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 716,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "导出片段",
+     "width": 220,
+     "id": "guard-panel-35"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-primary",
+     "variant": "3d",
+     "x": 1080,
+     "y": 700,
+     "width": 220,
+     "height": 56,
+     "id": "guard-panel-36"
+    },
+    {
+     "component": "HmiText",
+     "x": 1080,
+     "y": 716,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "紧急录像",
+     "width": 220,
+     "id": "guard-panel-37"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 820,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "导出到 U 盘需驻车；紧急录像可在离车状态触发",
+     "id": "guard-panel-38"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 96,
+     "width": 600,
+     "height": 220,
+     "id": "guard-panel-39"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 124,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "守卫状态",
+     "id": "guard-panel-40"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 164,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": {
+      "path": "/guard/last"
+     },
+     "id": "guard-panel-41"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-pill",
+     "variant": "3d",
+     "x": 152,
+     "y": 196,
+     "width": 140,
+     "height": 36,
+     "id": "guard-panel-42"
+    },
+    {
+     "component": "HmiText",
+     "x": 174,
+     "y": 204,
+     "size": 16,
+     "color": "ACCENT",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "正在录像",
+     "id": "guard-panel-43"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 250,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "已记录",
+     "id": "guard-panel-44"
+    },
+    {
+     "component": "HmiText",
+     "x": 260,
+     "y": 246,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/guard/clips"
+     },
+     "id": "guard-panel-45"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 348,
+     "width": 600,
+     "height": 160,
+     "id": "guard-panel-46"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 376,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "存储策略",
+     "id": "guard-panel-47"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 410,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "循环覆盖 30 天 · 紧急片段锁定",
+     "id": "guard-panel-48"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-on",
+     "variant": "3d",
+     "x": 152,
+     "y": 446,
+     "width": 96,
+     "height": 48,
+     "id": "guard-panel-49"
+    },
+    {
+     "component": "HmiText",
+     "x": 264,
+     "y": 458,
+     "size": 18,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "离车自动开启",
+     "id": "guard-panel-50"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 560,
+     "width": 600,
+     "height": 200,
+     "id": "guard-panel-51"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 588,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "导航",
+     "id": "guard-panel-52"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 622,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "公司 · 22 km",
+     "id": "guard-panel-53"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 658,
+     "size": 17,
+     "color": "SUB",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "预计 32 分钟 · 途经 2 个红绿灯",
+     "id": "guard-panel-54"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "id": "guard-panel-55"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 714,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "开始导航",
+     "width": 160,
+     "id": "guard-panel-56"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "nav.start",
+       "context": {}
+      }
+     },
+     "label": "开始导航",
+     "id": "guard-panel-57"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 300,
+     "width": 500,
+     "height": 230,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "guard.clip.live",
+       "context": {}
+      }
+     },
+     "label": "查看实时画面",
+     "id": "guard-panel-58"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1400,
+     "y": 226,
+     "width": 400,
+     "height": 316,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "guard.clip",
+       "context": {}
+      }
+     },
+     "label": "查看事件片段",
+     "id": "guard-panel-59"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 700,
+     "width": 220,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "guard.export",
+       "context": {}
+      }
+     },
+     "label": "导出片段",
+     "id": "guard-panel-60"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1080,
+     "y": 700,
+     "width": 220,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "guard.record",
+       "context": {}
+      }
+     },
+     "label": "紧急录像",
+     "id": "guard-panel-61"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-guard-panel",
+   "value": {
+    "guard": {
+     "state": "正在录像",
+     "clips": "3 段",
+     "storage": "32 GB",
+     "usage": "32 GB · 78%",
+     "last": "刚刚 · 异常震动"
+    }
+   }
+  }
+ }
+]

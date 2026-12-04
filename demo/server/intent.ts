@@ -317,6 +317,15 @@ function extractData(request: string, archetype: string, variant: HmiVariant): {
     if (count) put('search.count', `${count[1]} 处`, `停车场 ${count[1]} 处`);
   }
 
+  if (archetype === 'stargaze') {
+    const direction = request.match(/东南|西南|东北|西北|正东|正西|正南|正北/);
+    if (direction) put('stargaze.direction', `${direction[0]} · 银河中心`, `方位 ${direction[0]}`);
+    const shower = request.match(/(双子座|英仙座|象限仪座|天琴座|猎户座)/);
+    if (shower) put('stargaze.meteor', `${shower[1]}流星雨`, `流星雨 ${shower[1]}`);
+    put('stargaze.title', '星空模式', '观星场景');
+    put('stargaze.cover', '天窗已开 · 遮光帘 20%', '天窗与遮光帘');
+  }
+
   if (variant === '2d') evidence.push('变体: 2D 平面地图');
 
   return {data, evidence, warnings};

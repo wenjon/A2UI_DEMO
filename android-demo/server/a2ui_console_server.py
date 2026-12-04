@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""A2UI web console server.
+"""A2UI car-HMI console server.
 
-Natural language -> A2UI JSON -> live SSE push to the Android demo.
+Natural language -> car HMI A2UI JSON -> live SSE push to the Android demo.
 
     python a2ui_console_server.py --port 8787
     adb reverse tcp:8787 tcp:8787
     browser: http://127.0.0.1:8787/
-    app:     实时流 -> http://127.0.0.1:8787/stream
+    app:     HmiViewerActivity（WebView）-> http://127.0.0.1:8787/stream
 
 Endpoints
     GET  /                console UI
     GET  /stream          SSE (data: <a2ui message>)
-    GET  /api/status      server / model / client state
+    GET  /api/status      server / hmi-model / client state
     GET  /api/messages    last pushed scene as a JSON array
     GET  /health          probe
-    POST /api/generate    {prompt, preferLlm, surfaceKind, script, useModel, intent} -> scene
-    GET  /api/hmi/scene   ?prompt=...&script=...&model=1&intent=0[&sim=jam&sim_at=2520&seed=7] -> generate with surfaceKind=hmi
+    POST /api/generate    {prompt, script, useModel, intent, channel} -> car HMI scene
+    GET  /api/hmi/scene   ?prompt=...&script=...&model=1&intent=0[&channel=free|template][&sim=jam&sim_at=2520&seed=7]
     GET  /api/sim/presets                -> 车辆状态模拟器的预设清单（来自 demo/server/hmi-sim.ts --list --json）
     GET  /api/sim/state     ?preset=jam&at=2520[&seed=7] -> 某个时刻的模拟快照
     POST /api/sim/control   {preset, at, actions:[{"domain":"climate","key":"driverSetC","value":27}]} -> 发一次车控指令后的快照
@@ -29,11 +29,11 @@ Endpoints
     POST /api/agent/fail  {id, error}    -> status=failed，原因写进 result.error
     POST /api/agent/clear                -> 只删 done/failed，返回删除条数
 
-Two scene kinds share the same SSE channel:
-    surfaceKind="basic" (默认) -> a2ui_generator.generate_scene（Basic Catalog，原逻辑不变）
-    surfaceKind="hmi"          -> node demo/server/hmi-cli.ts（纯自然语言默认 --intent；带 script/useModel 走旧路径）
-                                   默认仍是服务端确定性组装；useModel / model=1 时加 --model，
-                                   让本地模型写块、服务端 compileHmiBlocks 纠偏（失败自动回退）。
+这个后台只产出车机 HMI 场景（通用界面 / Basic Catalog 那一套已经删掉）：
+    POST /api/generate（默认）-> node demo/server/hmi-cli.ts（纯自然语言默认 --intent；带 script/useModel 走旧路径）
+                                默认是服务端确定性组装；useModel / model=1 时加 --model，
+                                让本地模型写块、服务端 compileHmiBlocks 纠偏（失败自动回退）；
+                                channel=free / template 透传 --channel，缺省 / 非法值不拼参数。
 
 「交给 Agent 推理」收件箱（本后台只收单，不推理）：
     网页 / 命令行工具把场景描述 POST 到 /api/agent/request 进收件箱；真正写块的是 DeepSeek Harness
@@ -48,8 +48,7 @@ Two scene kinds share the same SSE channel:
       node demo/server/hmi-sim.ts --preset jam --at 2520 [--seed 7] --json -> GET  /api/sim/state
       node demo/server/hmi-sim.ts --preset jam --at 300 --control '<json>' -> POST /api/sim/control
     生成场景时带 sim：POST /api/generate {..., "sim": {"preset":"jam","at":2520,"seed":7}}（也接受 "sim":"jam"），
-    后台把它拼成 hmi-cli.ts 的 --sim / --sim-at / --seed，并把返回里的 sim 摘要原样放进响应；
-    不带 sim 时 argv 和响应字段都与改动前一字不差（前端 Basic 流程照旧）。
+    后台把它拼成 hmi-cli.ts 的 --sim / --sim-at / --seed，并把返回里的 sim 摘要原样放进响应。
     模拟器还没实现好时这几个接口返回 {"error":"模拟器未就绪…"}，不会退回一份写死的预设副本。
 """
 from __future__ import annotations
@@ -61,27 +60,23 @@ import queue
 import secrets
 import shutil
 import subprocess
+import tempfile
 import threading
 import time
 import urllib.request
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
-
-from a2ui_generator import (
-    CATALOG,
-    DEFAULT_SURFACE,
-    OPERATIONS,
-    generate_scene,
-    llm_available,
-    model_settings,
-    validate_messages,
-)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_DIR = os.path.dirname(BASE_DIR)
 CONSOLE_FILE = os.path.join(BASE_DIR, "console", "index.html")
 APP_FILE = os.path.join(BASE_DIR, "console", "app.js")
 MAX_BODY = 8 * 1024 * 1024
+
+# A2UI 消息操作名：车机校验、统计、surfaceId 提取都靠它
+OPERATIONS = ("createSurface", "updateComponents", "updateDataModel", "deleteSurface")
+DEFAULT_SURFACE = "web_console"
 
 # --------------------------------------------------------------- 车机 HMI 入口
 HMI_CLI = os.path.join(REPO_DIR, "demo", "server", "hmi-cli.ts")
@@ -102,6 +97,7 @@ LLM_SETTINGS = {
     "base_url": (os.environ.get("A2UI_LLM_BASE") or DEFAULT_LLM_BASE).strip(),
     "model": (os.environ.get("A2UI_LLM_MODEL") or DEFAULT_LLM_MODEL).strip(),
 }
+MODEL_STATE = {"ready": False}   # 启动时探一次 /v1/models，结果给 /api/status 用（不在轮询里现探）
 HMI_COMPONENTS = {
     "HmiScreen", "HmiAsset", "HmiText", "HmiHotspot", "HmiPanel", "HmiSpeedometer",
     "HmiStatusBar", "HmiNavInstruction", "HmiRouteInfo", "HmiMapButtons",
@@ -117,6 +113,41 @@ AGENT_NOTE_LIMIT = 1000
 AGENT_BLOCKS_LIMIT = 20000   # Agent 写回来的块原文存进 result.blocks 的上限
 AGENT_STATUS_ITEMS = 8       # /api/status 的 agent.items 带最近几条（摘要，不带 blocks）
 AGENT_STATUS_TEXT = 220      # /api/status 里场景描述截断长度
+
+# ------------------------------------------- 多轮上下文窗口（按 sessionId 存最近 N 轮）
+CONTEXT_TURNS = max(0, min(10, int(os.environ.get("A2UI_CONTEXT_TURNS", "5") or 5)))
+CONTEXT_TTL_SEC = 30 * 60
+try:
+    CONTEXT_TTL_SEC = int(float(os.environ.get("A2UI_CONTEXT_TTL_MIN", "30") or 30) * 60)
+except ValueError:
+    pass
+SESSION_WINDOWS = {}
+SESSION_LOCK = threading.Lock()
+
+
+def session_turns(session_id):
+    """取这个会话的最近窗口（过期的顺手清掉）；关闭上下文时恒为空。"""
+    if not session_id or CONTEXT_TURNS <= 0:
+        return []
+    now = time.time()
+    with SESSION_LOCK:
+        stale = [key for key, value in SESSION_WINDOWS.items() if now - value["at"] > CONTEXT_TTL_SEC]
+        for key in stale:
+            SESSION_WINDOWS.pop(key, None)
+        entry = SESSION_WINDOWS.get(session_id)
+        return list(entry["turns"]) if entry else []
+
+
+def record_session_turn(session_id, turn):
+    """把 hmi-cli 返回的 resolver.nextTurn 存进窗口；形状由 CLI 保证，这里只做裁剪。"""
+    if not session_id or CONTEXT_TURNS <= 0 or not isinstance(turn, dict):
+        return
+    with SESSION_LOCK:
+        entry = SESSION_WINDOWS.get(session_id) or {"turns": [], "at": time.time()}
+        turns = entry["turns"] + [turn]
+        entry["turns"] = turns[-CONTEXT_TURNS:]
+        entry["at"] = time.time()
+        SESSION_WINDOWS[session_id] = entry
 
 
 def agent_clip(text, limit):
@@ -247,13 +278,33 @@ def parse_sim_option(payload):
         preset = raw.strip()
         if not preset:
             return None
-        return (preset, None, None)
+        return (preset, None, None, None)
     if isinstance(raw, dict):
         preset = str(raw.get("preset") or "").strip()
         if not preset:
             raise ValueError('sim 需要 preset，例如 {"preset":"jam","at":2520,"seed":7}')
-        return (preset, _opt_int(raw.get("at"), "sim.at"), _opt_int(raw.get("seed"), "sim.seed"))
+        controls = raw.get("controls")
+        return (preset, _opt_int(raw.get("at"), "sim.at"), _opt_int(raw.get("seed"), "sim.seed"),
+                _parse_sim_controls(controls))
     raise ValueError('sim 只能是预设名（"jam"）或 {"preset":"jam","at":2520,"seed":7}')
+
+
+def _parse_sim_controls(raw):
+    """sim.controls：端上推给后台的控制指令（/api/sim/action 翻译好的），原样转给 hmi-cli --sim-control。"""
+    if raw is None:
+        return None
+    if not isinstance(raw, list):
+        raise ValueError('sim.controls 必须是数组，例如 [{"domain":"climate","key":"defrost","value":true}]')
+    out = []
+    for index, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise ValueError("sim.controls 第 " + str(index + 1) + " 条不是对象")
+        domain = str(item.get("domain") or "").strip()
+        key = str(item.get("key") or "").strip()
+        if not domain or not key:
+            raise ValueError("sim.controls 第 " + str(index + 1) + " 条缺 domain 或 key")
+        out.append({"domain": domain, "key": key, "value": item.get("value")})
+    return out
 
 
 def parse_sim_query(query):
@@ -262,7 +313,7 @@ def parse_sim_query(query):
     if not preset:
         return None
     return (preset, _opt_int((query.get("sim_at") or [None])[0], "sim_at"),
-            _opt_int((query.get("seed") or [None])[0], "seed"))
+            _opt_int((query.get("seed") or [None])[0], "seed"), None)
 
 
 def sim_cli_args(preset, at=None, seed=None, json_flag=True):
@@ -315,28 +366,6 @@ def sim_error_payload(exc):
         return {"error": str(exc), "hint": "node demo/server/hmi-sim.ts --list --json（由 demo 侧实现）"}, SIM_NOT_READY_STATUS
     return {"error": str(exc)}, HMI_ERROR_STATUS
 
-
-
-def surface_kind(messages):
-    """basic | hmi：按消息里的 catalogId / 组件名判断，Basic 流程一律走原校验。"""
-    if not isinstance(messages, list):
-        return "basic"
-    for message in messages:
-        if not isinstance(message, dict):
-            continue
-        for op in OPERATIONS:
-            body = message.get(op)
-            if not isinstance(body, dict):
-                continue
-            catalog = str(body.get("catalogId") or "")
-            if "hmi" in catalog.lower():
-                return "hmi"
-            items = body.get("components")
-            if isinstance(items, list):
-                for item in items:
-                    if isinstance(item, dict) and str(item.get("component") or "").startswith("Hmi"):
-                        return "hmi"
-    return "basic"
 
 
 def first_surface_id(messages):
@@ -454,10 +483,8 @@ def validate_hmi_messages(messages):
 
 
 def validate_scene(messages, surface_id=None):
-    """按场景类型选校验器：Basic 走原来的 validate_messages，车机走 HMI 校验。"""
-    if surface_kind(messages) == "hmi":
-        return validate_hmi_messages(messages)
-    return validate_messages(messages, surface_id)
+    """这个后台只收车机消息，一律走 HMI 校验（保留函数名，调用方不用改）。"""
+    return validate_hmi_messages(messages)
 
 
 def _truthy(value, default=False):
@@ -472,6 +499,14 @@ def _truthy(value, default=False):
     if not text:
         return default
     return text not in ("0", "false", "no", "off")
+
+
+def _channel_value(raw):
+    """--channel 只认 free / template：没传、auto、或其它值都返回 None（argv 与改动前一字不差）。"""
+    if raw is None:
+        return None
+    text = str(raw).strip().lower()
+    return text if text in ("free", "template") else None
 
 
 def probe_llm(timeout=3.0):
@@ -502,20 +537,58 @@ def probe_llm(timeout=3.0):
     return {"ready": True, "url": url, "models": names, "match": matched, "error": None}
 
 
-def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None, intent=False):
-    """跑 demo/server/hmi-cli.ts。sim / sim_at / seed 不传时 argv 与原来一字不差。
+RESOLVER_LLM_STATE = {"checked": 0.0, "ready": False, "models": [], "error": None}
+
+
+def resolver_llm_ready(ttl=60.0):
+    """第二层推理要调本地模型：模型不在时不让每次生成都等一次超时，探一次缓存 60 秒。
+
+    环境变量 A2UI_RESOLVER_LLM=0 可一键关掉第二层（回落成「参考库 + 意图编译」的老行为）。
+    """
+    if not _truthy(os.environ.get("A2UI_RESOLVER_LLM"), True):
+        return False
+    now = time.time()
+    state = RESOLVER_LLM_STATE
+    if state["checked"] and now - state["checked"] < ttl:
+        return bool(state["ready"])
+    probe = probe_llm(timeout=2.0)
+    ready = bool(probe.get("ready") and probe.get("match"))
+    state.update({"checked": now, "ready": ready, "models": probe.get("models") or [],
+                  "error": None if ready else (probe.get("error") or "本地模型名不匹配")})
+    return ready
+
+
+def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None, intent=False,
+                sim_controls=None, channel=None, resolver=False, resolver_llm=False, allow_empty=False,
+                history=None):
+    """跑 demo/server/hmi-cli.ts。sim / sim_at / seed / channel 不传时 argv 与原来一字不差。
 
     intent=True：纯自然语言且没有 script / use_model 时追加 --intent，
     走「意图 → SceneSpec → 确定性编译」；带 script 或模型写块时保持旧路径。
+    resolver=True：追加 --resolver，走「参考库检索」（版面来自 inventory/resolver 预编译）。
+    allow_empty=True：参考库「Excel 标为无车机界面」时 messages 可以是空数组，不算失败。
+    history=[...]：最近若干轮的窗口，写成临时 JSON 文件传给 --history（只在 resolver 路径生效）。
     """
     node = find_node()
     if not os.path.isfile(HMI_CLI):
         raise HmiError("找不到车机生成入口：" + HMI_CLI)
     argv = [node, HMI_CLI, "--prompt", prompt]
-    if intent and not use_model and not script:
+    history_path = None
+    if resolver:
+        argv.append("--resolver")
+        if resolver_llm:
+            argv.append("--resolver-llm")
+        if history:
+            history_path = os.path.join(tempfile.gettempdir(), "a2ui-history-" + uuid.uuid4().hex + ".json")
+            with open(history_path, "w", encoding="utf-8") as handle:
+                json.dump({"turns": history}, handle, ensure_ascii=False)
+            argv += ["--history", history_path]
+    elif intent and not use_model and not script:
         argv.append("--intent")
     if script:
         argv += ["--script", script]
+    if channel and channel != "auto":
+        argv += ["--channel", channel]
     if sim:
         # docs/hmi-features-and-sim.md 3.4：生成时把模拟数据并进去（hmi-cli.ts 的契约）
         argv += ["--sim", sim]
@@ -523,6 +596,9 @@ def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, see
             argv += ["--sim-at", str(sim_at)]
         if seed is not None:
             argv += ["--seed", str(seed)]
+        if sim_controls:
+            # 控制指令要在模拟快照之后套用，hmi-cli 用 --sim-control 收（JSON 数组，原样转）
+            argv += ["--sim-control", json.dumps(sim_controls, ensure_ascii=False)]
     timeout = HMI_TIMEOUT
     env = None
     if use_model:
@@ -533,20 +609,27 @@ def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, see
         env["A2UI_LLM_BASE"] = LLM_SETTINGS["base_url"]
         env["A2UI_LLM_MODEL"] = LLM_SETTINGS["model"]
     try:
-        completed = subprocess.run(
-            argv,
-            cwd=REPO_DIR,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=timeout,
-            **({"env": env} if env is not None else {}),
-        )
-    except subprocess.TimeoutExpired:
-        raise HmiError("车机生成超时（> " + str(timeout) + "s），请重试或简化需求")
-    except OSError as exc:
-        raise HmiError("调用 node 失败：" + str(exc))
+        try:
+            completed = subprocess.run(
+                argv,
+                cwd=REPO_DIR,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                **({"env": env} if env is not None else {}),
+            )
+        except subprocess.TimeoutExpired:
+            raise HmiError("车机生成超时（> " + str(timeout) + "s），请重试或简化需求")
+        except OSError as exc:
+            raise HmiError("调用 node 失败：" + str(exc))
+    finally:
+        if history_path:
+            try:
+                os.unlink(history_path)
+            except OSError:
+                pass
     if completed.returncode != 0:
         raise HmiError("车机生成失败（exit " + str(completed.returncode) + "）：" + _tail(completed.stderr))
     raw = (completed.stdout or "").strip()
@@ -556,12 +639,14 @@ def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, see
         payload = json.loads(raw)
     except json.JSONDecodeError as exc:
         raise HmiError("解析 node 输出失败：" + str(exc) + " / " + _tail(completed.stderr))
-    if not isinstance(payload, dict) or not isinstance(payload.get("messages"), list) or not payload["messages"]:
+    if (not isinstance(payload, dict) or not isinstance(payload.get("messages"), list)
+            or (not payload["messages"] and not allow_empty)):
         raise HmiError("node 输出里没有可用的 messages 数组：" + _tail(raw, 200))
     return payload
 
 
-def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None, intent=False):
+def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=None, intent=False,
+              sim_controls=None, channel=None, session_id=None):
     """车机 HMI 场景：字段与 generate(basic) 对齐，另外带原型 / 槽位 / 地图素材。
 
     intent=True（默认由路由传入）：纯自然语言走 --intent，provider = intent-compiler，
@@ -570,10 +655,33 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
     use_model=True：hmi-cli.ts --model，provider = model:<模型名>（失败时 model→fallback），
     并透传 model / modelScript / attempts / totalMs / usage 给前端；模型路径不套意图层。
     sim/sim_at/seed：带模拟车况时多传 --sim/--sim-at/--seed，并在响应里多一个原样透传的 sim 摘要。
+    sim_controls：端上热区推上来的控制指令，多传 --sim-control，画面按「改了之后的快照」生成。
+    session_id：多轮会话号；参考库链路带最近 N 轮窗口，成功后再把本轮记回窗口。
     """
     started = time.time()
     use_intent = bool(intent) and not use_model and not bool(script)
-    payload = run_hmi_cli(prompt, script, use_model, sim, sim_at, seed, intent)
+    payload = None
+    resolver_meta = None
+    resolver_miss = None
+    # 先问参考库：命中的是 Excel 真值版面（inventory/resolver 预编译，坐标/组件树都不现场生成），
+    # 用库里的屏；库里没有（第三层兜底或空结果）再回落到意图编译。两条路径都不让模型编坐标。
+    if use_intent and not sim:
+        try:
+            history = session_turns(session_id)
+            resolved = run_hmi_cli(prompt, resolver=True, resolver_llm=resolver_llm_ready(),
+                                   allow_empty=True, history=history)
+            meta = resolved.get("resolver") if isinstance(resolved.get("resolver"), dict) else {}
+            tier = str(meta.get("tier") or "")
+            if resolved.get("ok") and resolved.get("messages") and tier in ("library", "inference"):
+                payload = resolved
+                resolver_meta = meta
+                record_session_turn(session_id, meta.get("nextTurn"))
+            else:
+                resolver_miss = "参考库没命中（" + (tier or "无结果") + "），这次改用意图编译"
+        except HmiError as exc:
+            resolver_miss = "参考库这条没跑通（" + str(exc) + "），这次改用意图编译"
+    if payload is None:
+        payload = run_hmi_cli(prompt, script, use_model, sim, sim_at, seed, intent, sim_controls, channel=channel)
     messages = payload["messages"]
     archetype = str(payload.get("archetype") or "").strip()
     name = str(payload.get("archetypeName") or "").strip() or archetype or "车机场景"
@@ -582,6 +690,8 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
     map_assets = payload.get("mapAssets")
     map_assets = [str(item) for item in map_assets if isinstance(item, (str, int))] if isinstance(map_assets, list) else []
     warnings = [str(item) for item in payload.get("warnings") or [] if item]
+    if resolver_miss:
+        warnings.append(resolver_miss)
     provider = str(payload.get("provider") or ("model" if use_model else "hmi-composer")).strip() or "hmi-composer"
     if use_model and script and provider != "hmi-composer":
         warnings.append("模型写块模式下 --script 不生效（hmi-cli.ts 的 --model 分支不读 script）")
@@ -603,7 +713,22 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
                      + ("（sim-at " + str(sim_at) + " 秒）" if sim_at is not None else "")
                      + ("（seed " + str(seed) + "）" if seed is not None else "")
                      + (" · 已并进画面" if sim_summary is not None else " · 模拟器未就绪，只拼了 CLI 参数"))
-    if provider == "hmi-composer":
+    if provider == "resolver":
+        meta = resolver_meta or {}
+        tier = str(meta.get("tier") or "")
+        confidence = meta.get("confidence")
+        evidence = meta.get("evidence") if isinstance(meta.get("evidence"), list) else []
+        notes.append("生成方式：参考库检索（" + ({"library": "第一层 · 库命中", "inference": "第二层 · 推理锚定"}.get(tier) or tier or "参考库")
+                     + "）· 屏「" + str(meta.get("screen") or name) + "」"
+                     + (" · 置信度 " + str(confidence) if confidence is not None else "")
+                     + (" · 证据 " + str(len(evidence)) + " 条" if evidence else ""))
+        if tier == "inference" and meta.get("inferred_name"):
+            notes.append("推理层只选骨架和填槽，版面来自闭集模板，锚定到库屏「" + str(meta.get("screen") or name) + "」；模型自编的「"
+                         + str(meta.get("inferred_name")) + "」不回传端上。")
+        reasons = meta.get("reasons") if isinstance(meta.get("reasons"), list) else []
+        if reasons:
+            notes.append("参考库说明：" + "；".join(str(item) for item in reasons[:3]))
+    elif provider == "hmi-composer":
         notes.append("生成方式：服务端直接组装（demo/server/hmi-cli.ts 确定性块）")
     elif provider == "intent-compiler":
         intent_info = payload.get("intent") if isinstance(payload.get("intent"), dict) else {}
@@ -626,8 +751,7 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
 
     data = {
         "title": name,
-        "summary": "车机 HMI 场景（1920×1200 组装）：App 端由 HmiViewerActivity（WebView）承接，"
-                   "Compose 渲染器不画 HMI 素材。",
+        "summary": "车机 HMI 场景（1920×1200 组装）：App 端由 HmiViewerActivity（WebView）承接画面。",
         "messages": messages,
         "provider": provider,
         "warnings": warnings,
@@ -647,10 +771,14 @@ def hmi_scene(prompt, script=None, use_model=False, sim=None, sim_at=None, seed=
     for key in ("sceneSpec", "intent", "sceneIssues", "geometry"):
         if payload.get(key) is not None:
             data[key] = payload[key]                  # 意图 / SceneSpec 链路原样透传，字段不改名
+    if payload.get("resolver") is not None:
+        data["resolver"] = payload["resolver"]        # 参考库链路：层 / 屏名 / 置信度 / 证据 / 说明
     if sim_summary is not None:
         data["sim"] = sim_summary                     # hmi-cli.ts 的 sim 摘要原样透传，字段不改名
     if sim_wanted:
         data["simRequest"] = {"preset": sim, "at": sim_at, "seed": seed}   # 后台实际拼给 CLI 的参数
+    if sim_controls:
+        data["simRequest"]["controls"] = sim_controls   # 端上热区推来的车控（没有就是空，响应不多字段）
     for key in ("model", "modelScript", "attempts", "totalMs", "llmBase", "usage"):
         if payload.get(key) is not None:
             data[key] = payload[key]
@@ -1047,7 +1175,6 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/status":
-            settings = model_settings()
             snapshot = hub.snapshot()
             self.send_json({
                 "ok": True,
@@ -1058,10 +1185,11 @@ class Handler(BaseHTTPRequestHandler):
                     "pushing": snapshot["pushing"],
                     "messagesSent": snapshot["messagesSent"],
                 },
+                # 模型就绪状态：就是车机「模型写块」用的那一个本地模型，没有第二套配置了
                 "model": {
-                    "configured": llm_available(),
-                    "name": settings["model"],
-                    "baseUrl": settings["base_url"],
+                    "configured": MODEL_STATE["ready"],
+                    "name": LLM_SETTINGS["model"],
+                    "baseUrl": LLM_SETTINGS["base_url"],
                 },
                 "lastScene": snapshot["lastScene"],
                 "lastPush": snapshot["lastPush"],
@@ -1102,18 +1230,24 @@ class Handler(BaseHTTPRequestHandler):
             script = (query.get("script") or [""])[0].strip() or None
             use_model = _truthy((query.get("model") or query.get("useModel") or [None])[0], False)
             intent = _truthy((query.get("intent") or [None])[0], True)
+            channel = _channel_value((query.get("channel") or [None])[0])
             try:
                 sim_opt = parse_sim_query(query)
             except ValueError as exc:
                 self.send_json({"error": str(exc)}, status=400)
                 return
-            sim, sim_at, seed = sim_opt if sim_opt else (None, None, None)
+            sim, sim_at, seed, sim_controls = sim_opt if sim_opt else (None, None, None, None)
+            session_id = (query.get("session") or [""])[0].strip()[:64] or None
             mode = "model" if use_model else ("intent" if intent and not script else "composer")
             print("[console] hmi scene (" + mode + ")"
-                  + (" sim=" + sim if sim else "") + ": "
+                  + (" sim=" + sim if sim else "") + (" channel=" + channel if channel else "")
+                  + (" session=" + session_id if session_id else "") + ": "
                   + prompt[:40].replace("\n", " "), flush=True)
             try:
-                data = hmi_scene(prompt, script, use_model, sim, sim_at, seed, intent)
+                data = hmi_scene(prompt, script, use_model, sim, sim_at, seed, intent, sim_controls,
+                                 channel=channel, session_id=session_id)
+                if session_id:
+                    data["sessionId"] = session_id
             except HmiError as exc:
                 self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=HMI_ERROR_STATUS)
                 return
@@ -1228,7 +1362,7 @@ class Handler(BaseHTTPRequestHandler):
         hub = self.hub
         agent_paths = ("/api/agent/request", "/api/agent/claim", "/api/agent/done",
                        "/api/agent/fail", "/api/agent/clear")
-        sim_paths = ("/api/sim/control",)
+        sim_paths = ("/api/sim/control", "/api/sim/action")
         if path not in ("/api/generate", "/api/validate", "/api/push") + agent_paths + sim_paths:
             self.send_json({"error": "not found", "path": path}, status=404)
             return
@@ -1250,51 +1384,53 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json({"error": "prompt 过长（最多 4000 字符）"}, status=400)
                 return
 
-            surface = str(payload.get("surfaceKind") or "basic").strip().lower()
-            if surface in ("hmi", "hmi-car", "car", "车机"):
-                script = payload.get("script")
-                script = str(script).strip() if isinstance(script, str) else None
-                use_model = _truthy(payload.get("useModel"), False)
-                intent = _truthy(payload.get("intent"), True)
-                try:
-                    sim_opt = parse_sim_option(payload)      # 可选："sim":"jam" 或 {"preset":"jam","at":2520,"seed":7}
-                except ValueError as exc:
-                    self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=400)
-                    return
-                sim, sim_at, seed = sim_opt if sim_opt else (None, None, None)
-                mode = "model" if use_model else ("intent" if intent and not script else "composer")
-                print("[console] hmi generate (" + mode + ")"
-                      + (" sim=" + sim if sim else "") + ": "
-                      + prompt[:40].replace("\n", " "), flush=True)
-                try:
-                    data = hmi_scene(prompt, script, use_model, sim, sim_at, seed, intent)
-                except HmiError as exc:
-                    self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=HMI_ERROR_STATUS)
-                    return
-                print("[console] generated via " + data["provider"] + ": " + data["archetypeName"] + " / "
-                      + str(data["messageCount"]) + " messages, " + str(data["componentCount"])
-                      + " components, " + str(data["elapsedMs"]) + "ms", flush=True)
-                self.send_json(data)
+            # 只出车机场景：surfaceKind 只为兼容老调用方保留（hmi / hmi-car / car / 车机）；
+            # 传 basic 等于要通用界面，那套已经下线，直接 400 说明清楚。
+            surface = str(payload.get("surfaceKind") or "hmi").strip().lower()
+            if surface in ("basic", "web", "通用", "通用界面"):
+                self.send_json({
+                    "error": "通用界面（Basic Catalog）已下线，这个后台只出车机 HMI 场景",
+                    "hint": "去掉 surfaceKind，或传 surfaceKind:\"hmi\"",
+                }, status=400)
+                return
+            if surface not in ("hmi", "hmi-car", "car", "车机"):
+                self.send_json({"error": "surfaceKind 只支持车机：hmi / hmi-car / car / 车机",
+                                "surfaceKind": surface}, status=400)
                 return
 
-            prefer_llm = payload.get("preferLlm", True)
-            prefer_llm = bool(prefer_llm) if not isinstance(prefer_llm, str) else prefer_llm.lower() not in ("0", "false", "no")
-            print("[console] generate: " + prompt[:40].replace("\n", " ") + " preferLlm=" + str(prefer_llm), flush=True)
+            script = payload.get("script")
+            script = str(script).strip() if isinstance(script, str) else None
+            use_model = _truthy(payload.get("useModel"), False)
+            intent = _truthy(payload.get("intent"), True)
+            channel = _channel_value(payload.get("channel"))
             try:
-                result = generate_scene(prompt, prefer_llm=prefer_llm, surface_id=hub.surface_id)
-            except Exception as exc:
-                self.send_json({"error": "生成失败: " + str(exc)}, status=500)
+                sim_opt = parse_sim_option(payload)      # 可选："sim":"jam" 或 {"preset":"jam","at":2520,"seed":7}
+            except ValueError as exc:
+                self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=400)
                 return
-            data = result.as_dict()
-            data.update(scene_stats(result.messages))
-            print("[console] generated via " + result.provider + ": " + str(len(result.messages)) + " messages, " + str(result.elapsed_ms) + "ms", flush=True)
+            sim, sim_at, seed, sim_controls = sim_opt if sim_opt else (None, None, None, None)
+            session_id = str(payload.get("sessionId") or "").strip()[:64] or uuid.uuid4().hex
+            mode = "model" if use_model else ("intent" if intent and not script else "composer")
+            print("[console] hmi generate (" + mode + ")"
+                  + (" sim=" + sim if sim else "") + (" channel=" + channel if channel else "")
+                  + (" session=" + session_id if session_id else "") + ": "
+                  + prompt[:40].replace("\n", " "), flush=True)
+            try:
+                data = hmi_scene(prompt, script, use_model, sim, sim_at, seed, intent, sim_controls,
+                                 channel=channel, session_id=session_id)
+                data["sessionId"] = session_id            # 调用方下一轮把它带回来，上下文就能接上
+            except HmiError as exc:
+                self.send_json({"error": str(exc), "surfaceKind": "hmi"}, status=HMI_ERROR_STATUS)
+                return
+            print("[console] generated via " + data["provider"] + ": " + data["archetypeName"] + " / "
+                  + str(data["messageCount"]) + " messages, " + str(data["componentCount"])
+                  + " components, " + str(data["elapsedMs"]) + "ms", flush=True)
             self.send_json(data)
             return
 
         if path == "/api/validate":
             messages = payload.get("messages")
-            surface_id = payload.get("surfaceId") or hub.surface_id
-            errors, warnings = validate_scene(messages, surface_id)
+            errors, warnings = validate_hmi_messages(messages)
             stats = scene_stats(messages if isinstance(messages, list) else [])
             self.send_json({
                 "ok": not errors,
@@ -1305,7 +1441,10 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if path in sim_paths:
-            self.handle_sim_control(payload)
+            if path == "/api/sim/action":
+                self.handle_sim_action(payload)
+            else:
+                self.handle_sim_control(payload)
             return
 
         if path in agent_paths:
@@ -1330,7 +1469,7 @@ class Handler(BaseHTTPRequestHandler):
         thread = threading.Thread(target=hub.push, args=(title, messages, delay_ms), daemon=True)
         thread.start()
         stats = scene_stats(messages)
-        print("[console] push (" + surface_kind(messages) + "): " + title + " " + str(len(messages))
+        print("[console] push (hmi): " + title + " " + str(len(messages))
               + " messages -> " + str(clients) + " clients", flush=True)
         self.send_json({
             "ok": True,
@@ -1382,6 +1521,47 @@ class Handler(BaseHTTPRequestHandler):
             return
         self.send_json(body)
 
+
+    def handle_sim_action(self, payload):
+        """POST /api/sim/action {preset, at, seed, action:{name, context}} -> 端上热区动作翻译成的车控结果。
+
+        只做转发：node demo/server/hmi-sim.ts --preset <p> --at <秒> --action '<json>'，返回原样透传。
+        动作换算不到控制域时 node 仍然退出 0，响应里 action.skipped 说明原因（那不是失败）。
+        """
+        preset = str(payload.get("preset") or "").strip()
+        if not preset:
+            self.send_json({"error": 'preset 不能为空（{"preset":"city-cruise","at":300,"action":{"name":"toggle_defrost"}}）'}, status=400)
+            return
+        action = payload.get("action")
+        if not isinstance(action, dict) or not str(action.get("name") or "").strip():
+            self.send_json({"error": 'action 必须是对象且带 name，例如 {"name":"toggle_defrost"}'}, status=400)
+            return
+        try:
+            at = _opt_int(payload.get("at"), "at")
+            seed = _opt_int(payload.get("seed"), "seed")
+            controls = _parse_sim_controls(payload.get("controls"))
+        except ValueError as exc:
+            self.send_json({"error": str(exc)}, status=400)
+            return
+        args = sim_cli_args(preset, at, seed, json_flag=True)
+        if controls:
+            # 已经下发过的车控先套上，动作再按「套完之后」的快照换算（控制台是累加的）
+            args += ["--control", json.dumps(controls, ensure_ascii=False)]
+        args += ["--action", json.dumps(action, ensure_ascii=False)]
+        print("[console] sim action " + preset + " @ " + (str(at) if at is not None else "未给秒数")
+              + " · " + str(action.get("name")), flush=True)
+        try:
+            body = run_sim_cli(args, "模拟器热区动作")
+        except SimNotReadyError as exc:
+            out, status = sim_error_payload(exc)
+            self.send_json(out, status=status)
+            return
+        except HmiError as exc:
+            out, status = sim_error_payload(exc)
+            print("[console] sim action 不可用（preset=" + preset + "）：" + str(exc), flush=True)
+            self.send_json(out, status=status)
+            return
+        self.send_json(body)
     # -------------------------------------------- 交给 Agent 推理（收件箱）
 
     def handle_agent(self, path, payload):
@@ -1492,9 +1672,7 @@ def main():
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     server.daemon_threads = True
-    settings = model_settings()
     print("A2UI console on http://" + args.host + ":" + str(args.port) + "/", flush=True)
-    print("  model: " + settings["model"] + " (" + ("configured" if settings["configured"] else "local only") + ")", flush=True)
     print("  SSE:   /stream  (app: http://127.0.0.1:" + str(args.port) + "/stream)", flush=True)
     node = shutil.which("node")
     hmi_ready = bool(node) and os.path.isfile(HMI_CLI)
@@ -1504,6 +1682,7 @@ def main():
                             if os.path.isfile(HMI_SIM)
                             else "未就绪（" + HMI_SIM + " 还没实现：/api/sim/* 返回未就绪，--sim 只拼参数）"), flush=True)
     probe = probe_llm()
+    MODEL_STATE["ready"] = bool(probe["ready"])
     if probe["ready"]:
         missing = "" if probe["match"] else "（/v1/models 里没看到这个模型，列表：" + ", ".join(probe["models"][:6]) + "）"
         print("  模型写块: 可用 " + LLM_SETTINGS["model"] + " @ " + LLM_SETTINGS["base_url"] + missing, flush=True)

@@ -1,0 +1,959 @@
+{
+ "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+ "design": {
+  "width": 1920,
+  "height": 1200
+ },
+ "assets": [
+  {
+   "key": "panel-base",
+   "name": "整屏底板，顶部渐变标题区",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/panel-base.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1440,
+    "height": 900,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "header-bar",
+   "name": "标题条：状态点 + 标题/副标题插槽",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/header-bar.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 88
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1440,
+    "height": 88,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "section-label",
+   "name": "分区标题前的强调竖条",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/section-label.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 220,
+    "height": 32
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 220,
+    "height": 32,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "divider",
+   "name": "分隔线",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/divider.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1200,
+    "height": 2
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1200,
+    "height": 2,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "tile",
+   "name": "功能瓦片（底 + 图标环），标题/数值由文字层叠加",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/tile.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 380,
+    "height": 220
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 380,
+    "height": 220,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "tile-active",
+   "name": "选中态瓦片（强调描边 + 微光",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/tile-active.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 380,
+    "height": 220
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 380,
+    "height": 220,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "tile-icon",
+   "name": "通用图标底座（圆环 + 占位图形）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/tile-icon.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 72,
+    "height": 72
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 72,
+    "height": 72,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "stat-block",
+   "name": "数字块：左强调条 + 标题/数值插槽",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/stat-block.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 300,
+    "height": 120
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 300,
+    "height": 120,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "list-row",
+   "name": "列表行：时间轴圆点 + 主/副文案插槽",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/list-row.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 900,
+    "height": 96
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 900,
+    "height": 96,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "list-thumb",
+   "name": "记录缩略图底板（视频/照片占位）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/list-thumb.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 72,
+    "height": 72
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 72,
+    "height": 72,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "timeline-item",
+   "name": "时间轴节点（记录事件）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/timeline-item.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 900,
+    "height": 76
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 900,
+    "height": 76,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "seg-2",
+   "name": "2 段分段控件（首段选中态）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/seg-2.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 320,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "seg-3",
+   "name": "3 段分段控件（首段选中态）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/seg-3.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 480,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 480,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "seg-4",
+   "name": "4 段分段控件（首段选中态）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/seg-4.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 640,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 640,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "toggle-on",
+   "name": "开关打开态",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/toggle-on.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 96,
+    "height": 48
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 96,
+    "height": 48,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "toggle-off",
+   "name": "开关关闭态",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/toggle-off.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 96,
+    "height": 48
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 96,
+    "height": 48,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "slider",
+   "name": "滑杆（已走 60% + 滑块）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/slider.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 420,
+    "height": 32
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 420,
+    "height": 32,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "knob",
+   "name": "滑块",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/knob.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 36,
+    "height": 36
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 36,
+    "height": 36,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "btn-primary",
+   "name": "主按钮底（文字叠加）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/btn-primary.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 240,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 240,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "btn-ghost",
+   "name": "次按钮底（文字叠加）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/btn-ghost.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 240,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 240,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "chip",
+   "name": "胶囊标签底",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/chip.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 120,
+    "height": 44
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 120,
+    "height": 44,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "status-pill",
+   "name": "状态胶囊（录像中/已开启）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/status-pill.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 140,
+    "height": 36
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 140,
+    "height": 36,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "step-node-on",
+   "name": "流程节点：激活",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/step-node-on.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 64,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 64,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "step-node-off",
+   "name": "流程节点：未到",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/step-node-off.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 64,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 64,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "step-line",
+   "name": "流程连接线（已走 60%）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/step-line.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 180,
+    "height": 4
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 180,
+    "height": 4,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "battery-ring",
+   "name": "电量环（68% 弧段），中间数值由文字层叠加",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/battery-ring.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 260,
+    "height": 260
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 260,
+    "height": 260,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "chart-grid",
+   "name": "图表网格（6 行）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/chart-grid.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 760,
+    "height": 280
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 760,
+    "height": 280,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "spark-area",
+   "name": "能耗曲线（面积 + 折线）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/spark-area.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 760,
+    "height": 280
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 760,
+    "height": 280,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "bar-pair",
+   "name": "双柱对比（本次/上次）",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/bar-pair.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 240,
+    "height": 120
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 240,
+    "height": 120,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "voice-orb",
+   "name": "声纹环（三层同心圆），中央为语音状态球",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/voice-orb.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 300,
+    "height": 300
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 300,
+    "height": 300,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "screen-base",
+   "name": "整屏底板：深色背景 + 顶栏 + 底栏，盖住 HmiScreen 自带地图",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/screen-base.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 1200
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1920,
+    "height": 1200,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "hero-seat",
+   "name": "座椅 3D 示意（主驾视角）",
+   "group": "units",
+   "kind": "photo",
+   "variant": null,
+   "src": "/units/hero/hero-seat.png",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 720,
+    "height": 417
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 720,
+    "height": 417,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "hero-vehicle",
+   "name": "3D 车模（电池页渲染）",
+   "group": "units",
+   "kind": "photo",
+   "variant": null,
+   "src": "/units/hero/hero-vehicle.png",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 720,
+    "height": 298
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 720,
+    "height": 298,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "status-strip",
+   "name": "状态栏底板：时间/挡位/温度由文字层填",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/status-strip.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 56
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1920,
+    "height": 56,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "nav-rail",
+   "name": "左侧导航轨：6 个入口，当前页高亮由 nav-active 叠加",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/nav-rail.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 88,
+    "height": 1040
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 88,
+    "height": 1040,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "nav-active",
+   "name": "当前页高亮：叠在导航轨对应槽位上",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/nav-active.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 88,
+    "height": 64
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 88,
+    "height": 64,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "dock",
+   "name": "底栏：4 个常驻入口，不随功能页变化",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/dock.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 104
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1920,
+    "height": 104,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  },
+  {
+   "key": "map-underlay",
+   "name": "地图底：暗色路网 + 一条高亮路线，供面板浮在上面",
+   "group": "units",
+   "kind": "vector",
+   "variant": null,
+   "src": "/units/structural/map-underlay.svg",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 1040
+   },
+   "bleed": {
+    "x": 0,
+    "y": 0
+   },
+   "svg": {
+    "width": 1920,
+    "height": 1040,
+    "viewBox": null
+   },
+   "childCount": 0,
+   "text": null
+  }
+ ]
+}

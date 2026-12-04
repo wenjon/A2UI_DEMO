@@ -1,0 +1,642 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-swap",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-swap",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "swap-1",
+      "swap-2",
+      "swap-3",
+      "swap-4",
+      "swap-5",
+      "swap-6",
+      "swap-7",
+      "swap-8",
+      "swap-9",
+      "swap-10",
+      "swap-11",
+      "swap-12",
+      "swap-13",
+      "swap-14",
+      "swap-15",
+      "swap-16",
+      "swap-17",
+      "swap-18",
+      "swap-19",
+      "swap-20",
+      "swap-21",
+      "swap-22",
+      "swap-23",
+      "swap-24",
+      "swap-25",
+      "swap-26",
+      "swap-27",
+      "swap-28",
+      "swap-29",
+      "swap-30",
+      "swap-31",
+      "swap-32",
+      "swap-33",
+      "swap-34",
+      "swap-35",
+      "swap-36",
+      "swap-37",
+      "swap-38",
+      "swap-39",
+      "swap-40",
+      "swap-41",
+      "swap-42",
+      "swap-43"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "screen-base",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 1200,
+     "id": "swap-1"
+    },
+    {
+     "component": "HmiText",
+     "x": 72,
+     "y": 44,
+     "size": 46,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "换电",
+     "id": "swap-2"
+    },
+    {
+     "component": "HmiText",
+     "x": 72,
+     "y": 106,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "站点 · 排队 · 流程",
+     "id": "swap-3"
+    },
+    {
+     "component": "HmiText",
+     "x": 1528,
+     "y": 50,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "right",
+     "font": "num",
+     "bold": false,
+     "variant": "3d",
+     "text": "12-01 21:28 · 驻车",
+     "width": 320,
+     "id": "swap-4"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "battery-ring",
+     "variant": "3d",
+     "x": 100,
+     "y": 210,
+     "width": 320,
+     "height": 320,
+     "id": "swap-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 120,
+     "y": 330,
+     "size": 60,
+     "color": "#36E0C8",
+     "align": "center",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/swap/soc"
+     },
+     "width": 280,
+     "id": "swap-6"
+    },
+    {
+     "component": "HmiText",
+     "x": 120,
+     "y": 404,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "当前电量",
+     "width": 280,
+     "id": "swap-7"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "step-node-on",
+     "variant": "3d",
+     "x": 560,
+     "y": 250,
+     "width": 64,
+     "height": 64,
+     "id": "swap-8"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "step-line",
+     "variant": "3d",
+     "x": 628,
+     "y": 280,
+     "width": 180,
+     "height": 4,
+     "id": "swap-9"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "step-node-on",
+     "variant": "3d",
+     "x": 812,
+     "y": 250,
+     "width": 64,
+     "height": 64,
+     "id": "swap-10"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "step-line",
+     "variant": "3d",
+     "x": 880,
+     "y": 280,
+     "width": 180,
+     "height": 4,
+     "id": "swap-11"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "step-node-off",
+     "variant": "3d",
+     "x": 1064,
+     "y": 250,
+     "width": 64,
+     "height": 64,
+     "id": "swap-12"
+    },
+    {
+     "component": "HmiText",
+     "x": 500,
+     "y": 340,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "车辆自检",
+     "width": 184,
+     "id": "swap-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 752,
+     "y": 340,
+     "size": 24,
+     "color": "#36E0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "换电中",
+     "width": 184,
+     "id": "swap-14"
+    },
+    {
+     "component": "HmiText",
+     "x": 1004,
+     "y": 340,
+     "size": 24,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车辆重启",
+     "width": 184,
+     "id": "swap-15"
+    },
+    {
+     "component": "HmiText",
+     "x": 342,
+     "y": 600,
+     "size": 26,
+     "color": "#36E0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/swap/stage"
+     },
+     "width": 520,
+     "id": "swap-16"
+    },
+    {
+     "component": "HmiText",
+     "x": 342,
+     "y": 646,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "换电时车辆将自动熄屏 · 请勿开门",
+     "width": 520,
+     "id": "swap-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile-active",
+     "variant": "3d",
+     "x": 1200,
+     "y": 190,
+     "width": 380,
+     "height": 220,
+     "id": "swap-18"
+    },
+    {
+     "component": "HmiText",
+     "x": 1328,
+     "y": 224,
+     "size": 28,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "站点",
+     "id": "swap-19"
+    },
+    {
+     "component": "HmiText",
+     "x": 1328,
+     "y": 272,
+     "size": 34,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/swap/station"
+     },
+     "id": "swap-20"
+    },
+    {
+     "component": "HmiText",
+     "x": 1328,
+     "y": 330,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": {
+      "path": "/swap/distance"
+     },
+     "id": "swap-21"
+    },
+    {
+     "component": "HmiText",
+     "x": 1200,
+     "y": 700,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "支持卡券抵扣 · 换电权益自动核销",
+     "id": "swap-22"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 80,
+     "y": 700,
+     "width": 720,
+     "height": 96,
+     "id": "swap-23"
+    },
+    {
+     "component": "HmiText",
+     "x": 120,
+     "y": 712,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "换电权益",
+     "id": "swap-24"
+    },
+    {
+     "component": "HmiText",
+     "x": 120,
+     "y": 742,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "本月剩余 4 次 · 有效期至 12-31",
+     "id": "swap-25"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "list-row",
+     "variant": "3d",
+     "x": 80,
+     "y": 810,
+     "width": 720,
+     "height": 96,
+     "id": "swap-26"
+    },
+    {
+     "component": "HmiText",
+     "x": 120,
+     "y": 822,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "上次换电",
+     "id": "swap-27"
+    },
+    {
+     "component": "HmiText",
+     "x": 120,
+     "y": 852,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "11-28 上海维风大楼 · 用时 5 分钟",
+     "id": "swap-28"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 80,
+     "y": 700,
+     "width": 720,
+     "height": 206,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "swap.records",
+       "context": {}
+      }
+     },
+     "label": "查看换电记录",
+     "id": "swap-29"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1200,
+     "y": 450,
+     "width": 300,
+     "height": 120,
+     "id": "swap-30"
+    },
+    {
+     "component": "HmiText",
+     "x": 1220,
+     "y": 466,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "排队",
+     "id": "swap-31"
+    },
+    {
+     "component": "HmiText",
+     "x": 1220,
+     "y": 500,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/swap/queue"
+     },
+     "id": "swap-32"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1520,
+     "y": 450,
+     "width": 300,
+     "height": 120,
+     "id": "swap-33"
+    },
+    {
+     "component": "HmiText",
+     "x": 1540,
+     "y": 466,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "预计",
+     "id": "swap-34"
+    },
+    {
+     "component": "HmiText",
+     "x": 1540,
+     "y": 500,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/swap/eta"
+     },
+     "id": "swap-35"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 1200,
+     "y": 610,
+     "width": 240,
+     "height": 64,
+     "id": "swap-36"
+    },
+    {
+     "component": "HmiText",
+     "x": 1200,
+     "y": 626,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "取消订单",
+     "width": 240,
+     "id": "swap-37"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1200,
+     "y": 610,
+     "width": 240,
+     "height": 64,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "swap.cancel.order",
+       "context": {}
+      }
+     },
+     "label": "取消订单",
+     "id": "swap-38"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-primary",
+     "variant": "3d",
+     "x": 1470,
+     "y": 610,
+     "width": 240,
+     "height": 64,
+     "id": "swap-39"
+    },
+    {
+     "component": "HmiText",
+     "x": 1470,
+     "y": 626,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "服务热线",
+     "width": 240,
+     "id": "swap-40"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1470,
+     "y": 610,
+     "width": 240,
+     "height": 64,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "swap.hotline",
+       "context": {}
+      }
+     },
+     "label": "服务热线",
+     "id": "swap-41"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 812,
+     "y": 250,
+     "width": 540,
+     "height": 64,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "swap.cancel",
+       "context": {}
+      }
+     },
+     "label": "取消换电",
+     "id": "swap-42"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1200,
+     "y": 190,
+     "width": 380,
+     "height": 220,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "swap.station",
+       "context": {}
+      }
+     },
+     "label": "查看站点详情",
+     "id": "swap-43"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-swap",
+   "value": {
+    "swap": {
+     "soc": "68%",
+     "station": "上海维风大楼",
+     "distance": "22 km",
+     "queue": "2 辆",
+     "eta": "8 分钟",
+     "stage": "换电中",
+     "price": "180 元/次"
+    }
+   }
+  }
+ }
+]

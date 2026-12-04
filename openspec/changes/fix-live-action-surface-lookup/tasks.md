@@ -62,6 +62,6 @@
 
 ## 7. 留给下一轮
 
-- [ ] `processorRef` 现在没人用了，删掉会移 12 行左右、牵动若干 `file:line` 引用；留着还是清理，下一轮定。
-- [ ] 整块挂件的画面现在只有 `46_hmi-navigation-panel.json`（13 件 / 1 个热区）；要「整屏 8 个整块挂件且能点」的对照，得再写一条 `MODE 整块` 的整屏例。
-- [ ] `openspec/specs/generation-pipeline/spec.md:111` 写的自检规模「167 条断言、221 行输出」与本轮实测的 177 条 `ok` 行不一致，是上一轮留下的旧数字，下一轮核一遍再改。
+- [x] `processorRef` 已经没人用了，也早就删了：`prefetch-child-screens` 7.1 删掉它（只声明 + 赋值、从不读），本轮 `rg processorRef demo/src` 零命中；`check-spec-refs.mjs` 266 条引用里也没有指向它的
+- [x] 整块挂件现在有两份对照：`46_hmi-navigation-panel.json`（13 件 / 1 热区，只开音量）与 `47_hmi-navigation-panel-tappable.json`（`MODE 整块 可点`：8 个整块挂件 + 20 个部件级热区 + 5 张子界面，32 件）。实现是 `MODE` 的第二个词：`可点` 时把 `composeSlot` 产出的 `HmiHotspot` 叠在整块挂件上（`hmi-blocks.ts:353-358`、`:729-737`），外观仍取原稿；自检第 7 节 3 条断言守「8 挂件还在 / 热区 ≥15 / 子界面清单照样登记」，门禁与示例快照都重跑过（共 8 份 / 343 组件）。真机 `?example=47_hmi-navigation-panel-tappable.json&fit=1`（MuMu 13:36）：点导航卡（设备 336,162）→ logcat `[a2ui action] next_instruction hot13`、`/nav/distance 268 米后` 等绑定照写，卡上出现绿框（`.shots/mumu-ex47-tap.png`）；但整块挂件的文字是**烘死在 SVG 里的**，所以画面字不跟（这一点是整块模式的固有代价，要文字跟着变就用 40/41 部件级）。
+- [x] `openspec/specs/generation-pipeline/spec.md:160` 的自检规模已核到实跑：22 节（另有 4b/4c/4d/17b 小节）、337 条断言、392 行输出（原文的 167 条 / 221 行是上一轮的旧数字；这一轮加了第 21 节自由通道后从 268 条 / 322 行涨到现在的数）

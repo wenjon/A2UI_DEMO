@@ -73,3 +73,25 @@ CLI 侧：`android-demo/tools/console_agent_loop.py`（184 行）
 3. 控制台前端靠 3 秒轮询 `/api/status` 显示收件箱状态，没有 SSE 通知；`agent` 状态与 App 连接数共用同一次轮询。
 4. `console_agent_loop.py --submit` 走的是 `surfaceKind:"hmi"` 且 `script` = Agent 写的块 —— 这条路径**绕过了模型**（服务端直接按块组装），与 `useModel` 路径不同。
 5. 收件箱记录不区分「哪个画面该出现」，只存文字与结果；真要批量编排需要额外的场景清单。
+
+## 勘误与未覆盖行为（2026-12-02 审计快照）
+
+| 项 | 文档说法 | 实际 |
+| --- | --- | --- |
+| CLI 的块文本参数 | `--submit <id> --script "SCREEN 3d …"` | CLI **没有** `--script`；块文本只能 `--blocks "…"` 或 `--blocks-file <path>`。照文档抄命令会 argparse 报错（exit 2） |
+| done 的 `result.provider` | MUST 是 `model:qwen3.8-flash-next` 或 `fallback` | `--submit` 走 `surfaceKind=hmi` + `script` 的 composer 分支，node 不返回 `provider`，服务端回填 **`hmi-composer`**；模型失败的实际值是 `model→fallback`；provider 无校验，缺省落库为空串 |
+| 状态机 | `pending → working → done \| failed` | 只有 `claim` 做前置校验；`complete()` / `fail()` 不校验前置状态：pending 可直接 done、done 可再 fail、failed 可再 done |
+| 块文本上限 | 「MUST 保留提交时用的块文本」+ `blocks ≤ 20000` | 超 20000 **静默截断**，无告警、无长度回执；两条断言在实际使用里自相矛盾 |
+| `agent-inbox.jsonl` | 「目前是 0 字节」 | 实测 **160 字节 / 1 行 pending**（`ag-1a2323bcae6-2ae9` / “我要休息了” / 2026-12-01 23:31:49）；`clear` 只删不归档 |
+| `/api/agent/all` 排序 | 「最近的在前」 | 实为 `createdAt` 倒序；刚 done 的老请求仍排在后面 |
+| 摘要截断 | 「每条 220 字」 | 220 只截 `text`；`note` 原样返回（最长 1000）；`result.blocks` 被替换成 `result.blockChars`（只给长度） |
+| 启动归一化 | （未写） | 启动 load 时：非法 status 归 `pending`、缺失/非法时间戳补当前时间、非数字 `claimedAt` 丢弃、坏行跳过并打印条数 |
+| id 生成 | （未写） | `_new_id` 在同一毫秒内循环重试，直到 4 位随机 hex 不撞库；现存 id 的毫秒段与 `createdAt` 毫秒完全相等 |
+| 追加失败 | （未写） | `_append` 遇 `OSError` 只打日志并返回 `False`，记录留在内存、重启即丢（无重试/降级） |
+| compact 失败 | （未写） | 回滚（内存不删、删除 tmp）；此时 `clear` 返回 `removed:0`，前端 toast「没有已处理的记录」语义误导 |
+| GET 响应壳 | （未写） | pending 为 `{items,count}`；all 为 `{items,count,limit}`，**默认 `limit=20`**，clamp 1..200 |
+| done 入参强转 | （未写） | `componentCount`：bool→null、数字→int、字符串解析失败→null；`notes` 字符串当 1 条、非 list→`[]`、空串剔除、各 300 字最多 12 条 |
+| done / fail 的 `result` | （未写） | done **整体覆盖** `result`；fail 把 `error` **合并**进旧 `result`（保留 provider/blocks） |
+| 前端上限 | （未写） | 前端又把 `agent.items` 截到 10 条（后端只发 8），无害但不一致 |
+
+`agent-inbox` 的核心存储契约（追加写、后写覆盖、`clear` 才 compact）、记录字段/id 格式、7 个接口与错误码、4000/1000/20000/8×220 与 done/fail 归一化阈值都与实现一致；偏差集中在 CLI 参数、provider 取值、状态机前置校验、jsonl 现状与一处失效的行号引用。

@@ -1,0 +1,10 @@
+const paper = require("paper");
+const fs = require("fs");
+const scope = new paper.PaperScope();
+scope.setup(new scope.Size(300, 200));
+const p='C:/Users/Administrator/AppData/Local/Temp/hmi-demo-c4d2d9c5321346db8bc489ac20b9ba79/images/699318eced02a42b43b2f5d8199df564119196b7.png';
+const uri='data:image/png;base64,'+fs.readFileSync(p).toString('base64');
+const r = new scope.Raster(uri);
+console.log('raster created', r.size, r.width, r.height);
+r.onLoad = function(){ console.log('onLoad fired', r.width, r.height); };
+setTimeout(()=>{ console.log('after 1s', r.width, r.height, r.loaded); const svg=scope.project.exportSVG({asString:true}); console.log(String(svg).slice(0,300)); },1000);

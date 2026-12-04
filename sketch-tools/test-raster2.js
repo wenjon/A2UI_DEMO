@@ -1,0 +1,20 @@
+const fs = require('fs');
+const paper = require('paper-jsdom');
+const scope = new paper.PaperScope();
+scope.setup(new scope.Size(300, 200));
+const p = 'C:/Users/Administrator/AppData/Local/Temp/hmi-demo-c4d2d9c5321346db8bc489ac20b9ba79/images/699318eced02a42b43b2f5d8199df564119196b7.png';
+const uri = 'data:image/png;base64,' + fs.readFileSync(p).toString('base64');
+const r = new scope.Raster(uri);
+r.onLoad = () => {
+  console.log('loaded', r.width, r.height, r.size.toString());
+  r.size = new scope.Size(200, 125);
+  r.position = new scope.Point(100, 62.5);
+  r.opacity = 1;
+  const svg = scope.project.exportSVG({ asString: true });
+  const m = svg.match(/base64,([^"]+)/);
+  console.log('svg len', svg.length, 'b64 len', m ? m[1].length : 0);
+  if (m) fs.writeFileSync('D:/Ai/A2UI/inventory/hmi-demo/_paper-raster.png', Buffer.from(m[1], 'base64'));
+  console.log(svg.slice(0, 400));
+};
+r.onError = (e) => console.log('err', e);
+setTimeout(() => console.log('timeout, loaded=', r.loaded), 3000);

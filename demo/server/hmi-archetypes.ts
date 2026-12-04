@@ -41,6 +41,11 @@ export const SLOT_ORDER: SlotName[] = [
 ];
 
 export const SLOT_ALIASES: Record<string, SlotName> = {
+  // 槽位本名（SceneSpec / HIDE / SHOW 用的是这套裸键，别名表必须认）。
+  // gauge / buttons / zoom / progress / dash / hud / player / stage / rest / map 下面本来就有。
+  status: 'status',
+  nav: 'nav',
+  route: 'route',
   bar: 'status',
   statusbar: 'status',
   状态栏: 'status',
@@ -303,6 +308,26 @@ export const ARCHETYPES: Record<string, Archetype> = {
       arrival: {title: '已到达目的地附近', note: '世纪大道西辅路 · 建议靠右停车'},
     }),
   },
+  stargaze: {
+    key: 'stargaze',
+    name: '星空',
+    /** 整屏观星场景：天窗视角的夜空 + 观测信息卡 + 天窗/遮光帘控制。 */
+    slots: ['stage', 'status', 'dash'],
+    mapAssets: [],
+    data: () => ({
+      ...DEFAULT_DATA(),
+      stargaze: {
+        title: '星空模式',
+        window: '22:40 – 23:30',
+        direction: '东南 · 银河中心',
+        meteor: '双子座流星雨 · 12 月 14 日',
+        visible: 42,
+        magnitude: 6,
+        cloud: '8%',
+        cover: '天窗已开 · 遮光帘 20%',
+      },
+    }),
+  },
 };
 
 const ARCHETYPE_ALIASES: Record<string, string> = {
@@ -351,9 +376,16 @@ const ARCHETYPE_ALIASES: Record<string, string> = {
   终点: 'arrival',
   即将到达: 'arrival',
   arrival: 'arrival',
+  星空: 'stargaze',
+  观星: 'stargaze',
+  看星星: 'stargaze',
+  夜空: 'stargaze',
+  stargaze: 'stargaze',
 };
 
 const ARCHETYPE_HINTS: {re: RegExp; key: string}[] = [
+  // 观星是整屏夜空，先于「休息 / 停车」匹配（“停车看星星”要落到观星）。
+  {re: /看星星|观星|星空|银河|流星|夜空|stargaze|stargazing/i, key: 'stargaze'},
   // 小憩 / 游戏是整屏场景，先于「停车 / 音乐」匹配（“停车休息”要落到小憩）。
   {re: /小憩|休息|眯一会|睡一觉|睡一会/, key: 'rest'},
   {re: /游戏|打游戏|玩一局|赛车|跑酷|game/i, key: 'game'},
@@ -365,6 +397,9 @@ const ARCHETYPE_HINTS: {re: RegExp; key: string}[] = [
   {re: /空调|温度|除霜|风扇|加热|climate|hvac/i, key: 'climate'},
   {re: /仪表盘|仪表屏|仪表|cluster/i, key: 'cluster'},
   {re: /辅助驾驶|自适应巡航|车道保持|跟车|acc|adas/i, key: 'adas'},
+  // 导航显式放在末尾：它原本只是「没命中」时的兜底默认值，放在最后（而不是最前）
+  // 既让 matchArchetype 能把「导航中」这种请求认成命中，又不改变任何请求的原型选择。
+  {re: /导航|巡航|路线|路况|目的地|nav|driving|navigation/i, key: 'navigation'},
 ];
 
 /** 原型自带的 HUD 卡片内容：模型没写 CARD 时，HUD 卡也不至于空着。 */
@@ -403,14 +438,25 @@ export function archetypeCards(key: string, data: Record<string, unknown>): {tit
     const arrival = pick('arrival');
     return [{title: text(arrival.title) || '已到达目的地附近', body: text(arrival.note) || '建议靠右停车', group: 'hud'}];
   }
+  if (key === 'stargaze') {
+    const sg = pick('stargaze');
+    return [{title: text(sg.title) || '星空模式', body: `${text(sg.window) || '22:40'} · ${text(sg.direction) || '东南'} · 可见 ${text(sg.visible) || '42'} 颗`, group: 'hud'}];
+  }
   return [];
 }
 
-export function archetypeFromRequest(request: string): string {
+/** 与 archetypeFromRequest 同一套正则，但能区分「命中原型」和「没命中」。 */
+export function matchArchetype(request: string): {key: string; matched: boolean; evidence: string[]} {
+  const text = String(request ?? '').toLowerCase();
   for (const hint of ARCHETYPE_HINTS) {
-    if (hint.re.test(request)) return hint.key;
+    const found = text.match(hint.re);
+    if (found) return {key: hint.key, matched: true, evidence: [found[0]]};
   }
-  return 'navigation';
+  return {key: 'navigation', matched: false, evidence: []};
+}
+
+export function archetypeFromRequest(request: string): string {
+  return matchArchetype(request).key;
 }
 
 export function resolveArchetype(raw: string | undefined): {key: string; warning?: string} {

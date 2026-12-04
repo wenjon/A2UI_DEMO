@@ -7,6 +7,8 @@
  * 和车机端（`?fit=1&live=1`）是同一套组件、同一份素材注册表、同一个等比缩放。
  *
  * 三种来源按优先级接：URL `?messages=<json>`（调试用）→ localStorage `a2ui.preview` → postMessage。
+ * 热区点下去不在这里改数据模型：把动作 `{kind:'hmi-preview-action'}` 回给控制台，控制台再去问模拟器，
+ * 拿到「改了之后的快照」重新生成消息送回来 —— 这样按一下真的会变，而且变的是同一份模拟状态。
  */
 import {useEffect, useMemo, useState} from 'react';
 import {A2uiSurface, type ReactCatalogComponent} from '@a2ui/react/v0_9';
@@ -17,11 +19,11 @@ type Messages = readonly unknown[];
 
 const STORAGE_KEY = 'a2ui.preview';
 const CONSOLE_ORIGIN = 'http://127.0.0.1:8787';
-const LOOPBACK = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/;
+const LOOPBACK_CONSOLE = /^http:\/\/(127\.0\.0\.1|localhost):8787$/;
 
-/** 父窗口只认本机控制台（8787）或本机预览页自己（5173）。 */
+/** 父窗口只认本机控制台（8787，localhost / 127.0.0.1 两种写法）或本机预览页自己（5173）。 */
 function isAllowedParent(origin: string): boolean {
-  return LOOPBACK.test(origin) && (origin === CONSOLE_ORIGIN || origin === window.location.origin);
+  return LOOPBACK_CONSOLE.test(origin) || origin === window.location.origin;
 }
 
 /** srcdoc iframe 的 origin 等于父页面，所以回消息时按实际父源发，不能写死 5173。 */
@@ -65,7 +67,23 @@ export function HmiPreview() {
   const [error, setError] = useState<string | null>(null);
 
   const processor = useMemo(
-    () => new MessageProcessor<ReactCatalogComponent>([hmiCatalog], () => {}),
+    () =>
+      new MessageProcessor<ReactCatalogComponent>([hmiCatalog], action => {
+        // 只回原生控制台：srcdoc iframe 的父窗口就是控制台本身（同一个 8787 源）。
+        if (!window.parent || window.parent === window) return;
+        window.parent.postMessage(
+          {
+            kind: 'hmi-preview-action',
+            action: {
+              name: action.name,
+              context: action.context ?? {},
+              sourceComponentId: action.sourceComponentId ?? null,
+              surfaceId: action.surfaceId ?? null,
+            },
+          },
+          parentTargetOrigin(),
+        );
+      }),
     [],
   );
 
@@ -76,10 +94,10 @@ export function HmiPreview() {
       return;
     }
     try {
-      for (const item of messages) {
-        const sid = (item as {createSurface?: {surfaceId?: unknown}} | null)?.createSurface?.surfaceId;
-        if (typeof sid === 'string' && processor.model.surfacesMap.has(sid)) processor.model.deleteSurface(sid);
-      }
+      // 控制台每次换场景可能换 surfaceId（库场景是 fam-lib-充电地图、生成的是 hmi）。
+      // 只删「新消息里出现的 sid」会把上一次的 surface 留在 model 里，预览就叠着两张画面；
+      // 预览框只画一份，所以整批清空再收新消息。
+      for (const sid of Array.from(processor.model.surfacesMap.keys())) processor.model.deleteSurface(sid);
       processor.processMessages(messages as never);
       setSurfaces(Array.from(processor.model.surfacesMap.values()));
       setError(null);
@@ -116,14 +134,16 @@ export function HmiPreview() {
     };
   }, []);
 
-  if (error) {
-    return <div className="hmi-preview-note">预览失败：{error}</div>;
-  }
   // 第一条消息到了就把预览页里那层「正在渲染…」撤掉（它只是 srcdoc 的占位层）。
+  // 注意：这个 effect 必须排在所有 return 之前，否则 surfaces 变化时 hooks 顺序会变。
   useEffect(() => {
     const wait = document.getElementById('hmi-preview-wait');
     if (wait) wait.style.display = 'none';
   }, [surfaces.length]);
+
+  if (error) {
+    return <div className="hmi-preview-note">预览失败：{error}</div>;
+  }
 
   if (!surfaces.length) {
     return <div className="hmi-preview-note">等待控制台送消息…</div>;

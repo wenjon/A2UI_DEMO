@@ -29,7 +29,7 @@
 - [x] 4.1 `composeStatus` 图标 `glyphAsset(key, ctx.variant)`
 - [x] 4.2 `composeDash` 可见字形走 `glyphAsset`，热区仍按 3D 的 `assetBox(entry)`
 - [x] 4.3 HUD 高度 `min(150, floor((420-(n-1)*16)/n))` + 字号阶梯 + `showBody = height>=80`
-- [x] 4.4 `composeProgress` 热区 `height = rect.height`（36×685 @1764,120，两个变体）
+- [x] 4.4 `composeProgress` 热区 `height = rect.height`（本轮 36×685 @1764,120，两个变体；后续按最小可点宽度放宽为 1760,120,44×685）
 - [x] 4.5 `textComponent` 可选 `color`；2D 的时钟 / 温度 / 风量 `#22303F`，速度表 `#2180FF`
 - [x] 4.6 2D 车控栏面板 `rgba(250,251,253,0.94)`（3D 不变）
 - [x] 4.7 渲染端 `.hmi-hotspot-label--2d`（`#22303F`），`HmiHotspot` 按 `useVariant()` 加类
@@ -41,11 +41,11 @@
 - [x] 5.3 验证脚本常驻化为 `sketch-tools/check-asset-variants.mjs`（`node sketch-tools/check-asset-variants.mjs` → 全部通过），下面 5.4–5.7 都由它断言
 - [x] 5.4 字形表断言：`glyph['3d'] === key` 对 16 条全部成立；`mapOverlayKey(k,'3d') === k` 对全部原型 `mapAssets` 成立 ⇒ 3D 恒等
 - [x] 5.5 2D 场景实际取到的字形：`speedometer-2d-plate, map-buttons-2d, 2d-vehicle-model, 2d-defrost, 2d-heater, 2d-seat-driver, 2d-seat-passenger, 2d-music, 2d-phone, 2d-volume, wechat-2d, lock-2d, bluetooth-2d, cell-signal-2d`
-- [x] 5.6 2D `POI 停车场` → `mapAssets ["poi-pin-2d"]` 且无「未知素材」告警；`POI 万达广场` 仍告警（别名表里没有这个词），但原型默认覆盖物已经是 `poi-pin-2d`
+- [x] 5.6 2D `POI 停车场` → `mapAssets ["poi-pin-2d"]` 且无「未知素材」告警；`POI 写字楼`（别名表里没有的词）仍告警，但原型默认覆盖物已经是 `poi-pin-2d`
 - [x] 5.7 HUD 1…6 张卡：卡底边 290 / 456 / 559 / 560 / 559 / 556，全部 ≤ 槽底 560，`/cards/` 文字都在各自面板内
 - [x] 5.8 浅色底断言：3D 文字全无 `color` 且 `dash` 面板仍 `rgba(8,14,24,0.86)`；2D 面板 `rgba(250,251,253,0.94)`、气候文字与时钟 `#22303F`、时速数字 `#2180FF`、卡片文字不传色
-- [x] 5.9 3D 基线对比：本轮只复核了「当前 3D 产物的进度热区是 `36×685 @1764,120`」（由 `check-asset-variants.mjs` 断言）；与 `add-hmi-slot-assembly` 期基线（`.tmp-simcheck/base-*.json`）的逐字节差异**当时没有重跑复核**，那条「唯一差异只有 hot27 height 120→685」属于未验证结论，已在第 8 节登记
-- [x] 5.10 `node demo/server/gen-example-hmi.ts` 重跑示例 42–46：发现旧示例里 HUD 卡标题/正文仍是写死字面量（上一轮改了 composer 没重跑示例），现在都是 `/cards/{i}/title|body` 绑定，进度热区也从 `36×120` 变 `36×685`；件数 59/48/41/38/13 不变。`manifest.json` 实测 **8,602 B / 51 条**（先前文档写的 8,072 B 是错的）；改前快照 `.bak-assetwork/examples-before/`
+- [x] 5.9 3D 基线对比：本轮只复核了「当前 3D 产物的进度热区是 `44×685 @1760,120`」（由 `check-asset-variants.mjs` 断言）；与 `add-hmi-slot-assembly` 期基线（`.tmp-simcheck/base-*.json`）的逐字节差异**当时没有重跑复核**，那条「唯一差异只有 hot27 height 120→685」属于未验证结论，已在第 8 节登记
+- [x] 5.10 `node demo/server/gen-example-hmi.ts` 重跑示例 42–46：发现旧示例里 HUD 卡标题/正文仍是写死字面量（上一轮改了 composer 没重跑示例），现在都是 `/cards/{i}/title|body` 绑定，进度热区也从 `36×120` 变 `44×685`；件数 59/48/41/38/13 不变。`manifest.json` 实测 **8,602 B / 51 条**（先前文档写的 8,072 B 是错的）；改前快照 `.bak-assetwork/examples-before/`
 - [x] 5.11 五句原型话的实测件数：「导航中」56 / 「找附近的停车场」40 / 「播放音乐」36 / 「座舱温度 主驾 22」36 / 「即将到达」49（README 与 demo/README 的原型表已按实测更新）
 - [x] 5.12 真机 2D 对照截图：`.shots/mumu-2d-glyphs.png`（改前）→ `.shots/mumu-2d-glyphs2.png`（改后），局部 `.shots/crop-dash-2d-after.png`、`.shots/crop-status-2d-after.png`
 
@@ -69,6 +69,6 @@
 
 ## 7. 没做（记在 spec 的已知边界）
 
-- [ ] 7.1 `clock` 的 2D 字形（原稿是文字层，需要新素材或改用 `HmiText`）
-- [ ] 7.2 `promptAssetText('2d')` 仍看不到 2D 控件名（json 路线的模型写不出 `2d-defrost`）
-- [ ] 7.3 2D 地图只有 `poi-pin-2d` 一个图钉，语义 POI 在画面上无法区分
+- [x] 7.1 `clock` 不需要新素材：状态栏时钟本来就是 `HmiText`（`hmi-composer.ts:154-172` 只借 `clock` 素材的框，字是活文字 `/status/text`，2D 用深色 `#22303F`），真机对照 `.shots/crop-status-2d-after.png`（2D 状态栏 `10:21` 在各图标右侧、深灰可读）与原稿 `.shots/original-2d.png` 位置一致。剩下的只是「框的坐标取自 3D 字形」这点耦合，已在 `hmi-asset-registry` 已知边界第 1 条写明
+- [x] 7.2 `promptAssetText('2d')` 现在有第五行 `CONTROL 2D 控件：…`（`parts` 组 `slot=dash` 的 11 件 `2d-defrost` 这类名字，不含整条底板）；模型写 `2d-defrost` 在 3D 画面由 `resolveAssetKey` 换回 `3d-defrost`，自检第 0 节 5 条断言守着
+- [x] 7.3 已被 2D 语义 POI 那轮解决（不是本轮）：`poi-parking-2d / poi-mall-2d / poi-garden-2d` 各有各的徽章，真机 `.shots/mumu-2d-poi.png` 上三个形状/颜色都不同；门禁 `== 2D 语义 POI 必须落到自己的 2D 徽章 ==` 与自检第 0 节都在守

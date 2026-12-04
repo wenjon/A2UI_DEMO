@@ -6,7 +6,7 @@
 能修的修（别名、枚举、默认值、坐标、素材名、root），不能修的报错，最后把组件表变成合法的 A2UI v0.9 消息。
 
 主文件：`demo/server/validate.ts`（561 行）
-规格来源：`demo/server/catalog.ts`（A2UI basic catalog）+ `demo/server/hmi-registry.ts:335-438`（`Hmi*` 组件镜像）
+规格来源：`demo/server/catalog.ts`（只有 HMI catalog 一份，规格由 `demo/server/hmi-registry.ts:335-438` 的 `Hmi*` 组件镜像给出）；通用界面的 basic catalog 规格随通用界面下线一起删了
 
 ## normalizeComponents 的执行顺序（必须按这个顺序理解）
 
@@ -74,13 +74,13 @@ MUST 做 DFS 环检测（error）与从 root 的 BFS 可达性剪枝（删除 + 
 - **WHEN** 某组件的 id 没出现在任何 `children` 里
 - **THEN** 它被删除并告警「${id}: 从 root 不可达，已移除」——排查画面缺件时先看 warnings 是「不可达」还是「容量已满」
 
-### Requirement: 车机改动 MUST NOT 改变通用路线的校验结果
+### Requirement: 只剩车机一套校验
 
-`blocks` / `json` 模式的产物 MUST 与车机功能引入前逐字节一致（除刻意变更）。基线快照：`.tmp-simcheck/base-{parking,climate,nav}.json`、`.baseline-*.json`。
+`blocks` / `json` 模式与 Basic 组件校验器已删除（`a2ui_generator.py` 也不在了），`/api/push` 只走 HMI 规则。历史基线快照（`.tmp-simcheck/base-*.json`、`.baseline-*.json`）留作记录，不再参与门禁。
 
-#### Scenario: 本轮唯一一处刻意的产物变化
-- **WHEN** 对比 `--prompt "找附近的停车场，时速 60"` 的旧基线与当前产物
-- **THEN** 组件数不变（41），只有 2 个 `HmiText` 的 `text` 从字面量变成 `{path:"/cards/0/title"}` 与 `{path:"/cards/0/body"}`，`data.cards` 完全一致
+#### Scenario: 校验层不再分派
+- **WHEN** 调 `POST /api/push` 推一份消息
+- **THEN** 一律按 HMI 白名单 + 结构检查校验，没有「按消息类型分流」这一步
 
 ### Requirement: 变体正确性与文档引用 MUST 有独立门禁，MUST NOT 只靠自检顺带覆盖
 
@@ -99,7 +99,23 @@ MUST 做 DFS 环检测（error）与从 root 的 BFS 可达性剪枝（删除 + 
 1. `panel` / `plate` / `asset` 别名都映射到 **`HmiAsset`**（`validate.ts:46`）：写 `"component":"Panel"` 会落到 `HmiAsset` 并因缺 `asset` 报错，想用面板必须写全名 `HmiPanel`。
 2. `id === 'root'` 的组件在引用完整性阶段被整段跳过（`:456`）：`HmiScreen.children` 里的悬空 id 不检查、不清理，只能靠可达性剪枝间接暴露。
 3. 组件数 > 120 只报错不截断（`:378`）；车机整屏 composed 实测 56 件（navigation）、40–49 件（其它四个原型），离闸门还有余量。
-4. 不做画布边界校验：x/y 可以超出 1920×1200。HUD 卡的高度已经按真实卡数均分（1..6 张卡底边 290/456/559/560/559/556，都在槽 `600,140 1060×420` 内），但 `MAP x y w h` 这类显式摆放仍能放到画面外。
+4. 文本溢出的宽度是**估算**出来的，不是按真实字形量的：`textWidthOf`（`validate.ts:500-513`）把 `[\u3000-\u9fff\uff00-\uffef]` 当 1em、其它字符当 0.55em，乘以 `size` 得到宽度（`HmiText` 显式写了 `width` 就直接用它）。中文窄字（如「一」「了」）与英文混排（`KM/H`、`12:30`）的实际渲染宽度会和这个估算有出入，所以「文本溢出」这条闸只能抓明显放不下的情况，不能当排版精度的证据——要精确得到浏览器里 am 的宽度得走 `measureText`，本轮没做，也没拿真机截图逐条比对过。卡片区的卡的高度已经按真实卡数均分（1..6 张卡底边 290/456/559/560/559/556，都在槽 `600,140 1060×420` 内），但 `MAP x y w h` 这类显式摆放仍能放到画面外。
 5. warnings 不阻断（`ok` 只看 errors），所以「画面正确但有一串告警」是常态；自检里对关键告警有正向断言（例如「模拟读数并入必须产生预设说明」、「只有单变体的素材必须明说没画」）。
-6. 两套 id 冲突后缀不同：`validate.ts` 用 `-2/-3`，`blocks.ts` 用 `_2/_3`。
+6. id 冲突后缀现在是唯一一套：`validate.ts` 用 `-2/-3`（`blocks.ts` 已删除，`_2/_3` 那套不存在了）。
 7. `check-spec-refs.mjs` 的标识符核查只认「紧贴引用前面那段反引号里的代码名」，散文里提到的名字不作为断言依据；范围只保证非空行，不保证语义。
+
+## 勘误与未覆盖行为（2026-12-02 审计快照）
+
+- 主文件行数：`demo/server/validate.ts` 当前 **669 行**（本文档旧值是 561）。
+- `normalizeComponents` 的 15 步清单写的是「设计顺序」，实现里**第 5 类（数量闸）与第 4 类、第 10 与第 9 的执行次序**与清单相反；不要按清单顺序读代码，按函数体顺序读（改动前先跑 `node demo/server/selftest-hmi.ts`）。
+- `assetBox` 只补**缺省的** `width` / `height`（`Math.max(1, …)`），`x` / `y` 若写了就原样保留（实测 `x:5,y:5` 不被改写）；本文档旧句「按注册表 rect 重写 x/y」是错的。
+- 组件属性检查除白名单外，还查每个 `Hmi*` 的**必填属性**；缺必填 → error，未知属性 → 删除 + warning（`HmiScreen.childScenes` 属于登记过的可选属性，见 `hmi-registry`）。
+- 几何闸（`validateGeometry`）实际报的六种话术，逐字如下，写断言时照抄：
+  - `${id}: ${name} 越界（左上 ${x},${y} 为负）`
+  - `${id}: ${name} 越界（x+width=… > 1920）` / `（y+height=… > 1200）`
+  - `${id}: HmiText 起点 x=… 已超出画布 1920`
+  - `${id}: 文本宽约 …，到 … 可能超出画布 1920`（warning）
+  - `${id}: 文本底边 y=… 超出画布 1200`（warning）
+  - `${a.id} / ${b.id}: 热区重叠 …%，可能误触`（warning，阈值是较小热区的 25%）
+  - `HmiAsset` / `HmiPanel` 有 12 px bleed 容差，其它组件为 0。
+- 自检规模：`demo/server/selftest-hmi.ts` 当前 **895 行 / 268 条 ok / 0 FAIL**（21 节 0..20，另有 4b/4c/4d/17b 四个子节）；`node sketch-tools/check-asset-variants.mjs` 95 条 ok；`node sketch-tools/check-spec-refs.mjs` 当前核 299 条 `file:line`。

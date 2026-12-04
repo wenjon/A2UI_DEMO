@@ -35,8 +35,8 @@
 - [x] 4.2 后台车机生成路径接受 `sim / sim_at / seed` 并透传，缺摘要时给 warning
 - [x] 4.3 控制台「模拟车况」下拉（8 预设 + 空值）
 - [x] 4.4 `console_push.py --sim / --sim-at / --seed` 与互斥校验
-- [ ] 4.5 UI 选择预设时同时允许指定 `at` / `seed`（目前 UI 只发 `preset`）
-- [ ] 4.6 端上热区 action → 后台 `/api/sim/control`（打通「按下去真的会变」）
+- [x] 4.5 UI 选择预设时同时允许指定 `at` / `seed`（`#simAt` / `#simSeed`，只填空就按预设默认；改任一项会清空已下发车控，避免「按了 25° 又跑回 24°」）
+- [x] 4.6 端上热区 action → 后台 `/api/sim/action`（node 侧 `simActionToControls` 把 `toggle_defrost` / `raise_temp` / `cycle_volume` 等翻成绝对值指令，预览据此带 `sim.controls` 重新生成；车机端 App 仍走本地状态机，两条路各验一遍）
 
 ## 5. 验证
 

@@ -24,8 +24,8 @@
 - **AND** 3D 侧同样写法（`MAP 进度条`）MUST 仍得到 `route-progress-3d`，改前改后的 3D 输出逐件相同（示例 42–46 与 `.bak-examples/` 哈希一致）
 
 #### Scenario: 词干匹配不得吞掉整组
-- **WHEN** 变体 `2d`，请求 `POI 万达广场`（别名表里没有这个词）
-- **THEN** 返回「未知素材“万达广场”」告警；MUST NOT 因为 `startsWith('')` 落到 `location-halo-2d` 之类的 map 素材上
+- **WHEN** 变体 `2d`，请求 `POI 写字楼`（别名表里没有这个词）
+- **THEN** 返回「未知素材“写字楼”」告警；MUST NOT 因为 `startsWith('')` 落到 `location-halo-2d` 之类的 map 素材上
 
 #### Scenario: 变体判定来自请求文本
 - **WHEN** 输入 `导航中` + `MAP poi-pin-2d 800 400`

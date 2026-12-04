@@ -9,7 +9,7 @@
      am start -n com.example.a2uidemo/.HmiViewerActivity --es url "http://127.0.0.1:5173/?fit=1&live=1&console=http://127.0.0.1:8787"
 
 HmiViewerActivity 是个全屏 WebView（app/src/main/java/com/example/a2uidemo/HmiViewerActivity.kt）：
-车机画面走 WebView，不走 Compose 渲染器（Compose 只实现 Basic Catalog）。
+App 里只有这一个查看器，画面全在 WebView 里画。
 
 用法：
   python android-demo/tools/hmi_live_viewer.py
@@ -29,7 +29,7 @@ import subprocess
 import sys
 import urllib.request
 
-DEFAULT_ADB = os.environ.get("ADB") or shutil.which("adb") or "adb"
+DEFAULT_ADB = r"D:\Program Files\NetEase\MuMu\nx_main\adb.exe"
 DEFAULT_DEVICE = "127.0.0.1:7555"
 DEFAULT_CONSOLE = "http://127.0.0.1:8787"
 DEFAULT_VIEWER = "http://127.0.0.1:5173"
@@ -74,7 +74,7 @@ def resolve_adb(given):
 def main():
     parser = argparse.ArgumentParser(
         description="一键把车机 HMI 预览推到 MuMu（端口反代 + 横屏 + HmiViewerActivity）",
-        epilog="车机画面由 App 里的 HmiViewerActivity（WebView）承接；通用 Basic 场景才走 Compose 渲染。",
+        epilog="车机画面由 App 里的 HmiViewerActivity（WebView）承接；App 端没有原生渲染器。",
     )
     parser.add_argument("--adb", default=None, help="adb 路径（默认 " + DEFAULT_ADB + "，找不到再用 PATH 里的 adb）")
     parser.add_argument("--device", default=DEFAULT_DEVICE, help="adb 设备（MuMu 默认 " + DEFAULT_DEVICE + "）")

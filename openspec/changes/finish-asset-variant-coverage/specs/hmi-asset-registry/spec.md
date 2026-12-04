@@ -50,4 +50,4 @@
 
 #### Scenario: 2d 下找 3d-only 的 POI
 - **WHEN** 变体 `2d`，请求 `POI 停车场`
-- **THEN** 前三级都拿不到 `poi-parking-2d`，第四级替身给出 `poi-pin-2d`，无告警；请求 `POI 万达广场` 时别名表里没有该词，仍然告警（此时画面靠原型默认覆盖物 `poi-pin-2d`）
+- **THEN** 前三级都拿不到 `poi-parking-2d`，第四级替身给出 `poi-pin-2d`，无告警；请求 `POI 写字楼` 时别名表里没有该词，仍然告警（此时画面靠原型默认覆盖物 `poi-pin-2d`）

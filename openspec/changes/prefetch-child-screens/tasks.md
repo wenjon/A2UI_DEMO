@@ -1,4 +1,4 @@
-# 实施记录：prefetch-child-screens
+﻿# 实施记录：prefetch-child-screens
 
 ## 1. 先复现「点了没有新界面」
 
@@ -8,7 +8,7 @@
 ## 2. 服务端：清单（每个会开界面的热区一条子界面）
 
 - [x] 2.1 新增 `demo/server/hmi-children.ts`：`OPENS_SCREEN`（6 个）/ `IN_PLACE`（15 个）/ `actionKind` / `childScenesOf` / `scriptFor`（变体跟父场景、卡按 `data.cards` 一条一张 `card-<i>`、`route` 子界面不放 `CARD` 以免「卡片不在原型里」告警）
-- [x] 2.2 `demo/server/hmi-blocks.ts:779` 把清单挂到 `root.childScenes`
+- [x] 2.2 `demo/server/hmi-blocks.ts:893` 把清单挂到 `root.childScenes`
 - [x] 2.3 `demo/server/hmi-registry.ts` 的 `HmiScreen` spec 登记 `{name:'childScenes', type:'array<object>', required:false}` —— 不登记会被 `normalizeComponents`（`demo/server/validate.ts:360-418`）静默剥掉：第一版 7 份示例全部 0 子界面、0 warning
 - [x] 2.4 `demo/src/hmi/hmi-catalog.tsx` 的 zod schema 加 `childScenes: z.array(z.unknown()).optional()`，浏览器端不因未知属性报错
 
@@ -59,7 +59,7 @@
 - [x] 8.2 端上模块级助手 `childSceneMetas` / `withSurfaceId` / `parentOf` / `matchScene`（`demo/src/App.tsx:124-154`），把「清单 → 带 id 的一屏」「父 id 反推」「热区/动作匹配」抽出来，点击解析与预取共用
 - [x] 8.3 `fetchScene`（`:680`）取回一条后读它自己那份 `root.childScenes`：一级已有的 key 复用同级、自己指自己复用本屏、其余派生 `<父>#<key>` 并按 `depth+1 ≤ 2` 入队；`startPrefetch`（`:783`）改成「活队列」——一级取回来把二级追加进去，计划总数随之从 5 涨到 13
 - [x] 8.4 `show`（`:653`）/ `goBack`（`:662`）改历史栈：二级回父、一级回主界面、`navigate_back` 走同一条；角标文案按 `activeDepth` 给 `← 返回上一级` / `← 返回主界面`；`adoptMain`（`:454`）换场次时把清单、节点、失败、历史一起清空
-- [x] 8.5 失败可见可重试：`failuresRef` + `retryFailed`（`:865`）+ `ensureScene`（`:829`）；`.prefetch-chip` 从 `div` 改成真 `button`（`demo/src/App.tsx:1211-1223`），有失败时可点、文案带 `· 点此重试`；点到没就绪也没在飞任务的屏先现场补取，补取失败才落回 `applyHmiAction`
+- [x] 8.5 失败可见可重试：`failuresRef` + `retryFailed`（`:865`）+ `ensureScene`（`:829`）；`.prefetch-chip` 从 `div` 改成真 `button`（`demo/src/App.tsx`），有失败时可点、文案带 `· 点此重试`；点到没就绪也没在飞任务的屏先现场补取，补取失败才落回 `applyHmiAction`
 - [x] 8.6 真机复测（MuMu，08:42）：13 张顺序就绪（一级 `media/phone 111 ms`，二级 `card-0/card-1` × home/vehicle/media/phone `107–114 ms`，`03.068` → `04.057`）；点媒体 `16.784 → .794`（10 ms）；点 HUD 卡 `18.276 → .284` 到 `hmi-navigation#media#card-0`（8 ms，组件 40）；两次返回 `19.739 → .747`、`21.222 → .230`（各 8 ms）。截图 `.shots/depth-1-main.png` ~ `depth-5-back-main.png`；像素差：媒体 vs 主 13.54%、卡片 vs 媒体 0.50%、返回媒体 vs 媒体 0.52%（全部落在角标区 7,475 px）、回主 vs 主 0.00%
 - [x] 8.7 桌面 CDP 复核文案与重试：`.back-chip` 依次 `← 返回主界面`（媒体）→ `← 返回上一级`（卡片详情）→ `← 返回主界面` → `null`（主界面）；拦 `*api/hmi/scene*` 后角标 `子界面 0/5 就绪 · 失败 5 · 点此重试`（可点），解除拦截再点 → `子界面 13/13 就绪`（`disabled`）
 - [x] 8.8 自检第 18 节改深度口径并加一条：断言从 14 条变 15 条（`192 条 / 216 行`）——「子界面里再点开界面：兄弟动作切同级、卡片动作进第二层（不会冒出第三层）」与「子界面上的卡片各有一张自己的详情（第二层 key 是 card-<下标>）」

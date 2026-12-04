@@ -13,9 +13,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const INVENTORY = path.join(__dirname, '..', 'inventory', 'hmi-demo');
-const PUBLIC_HMI = path.join(__dirname, '..', 'demo', 'public', 'hmi');
-const OUT_FILE = path.join(__dirname, '..', 'demo', 'shared', 'hmi-registry.json');
+const INVENTORY = 'D:/Ai/A2UI/inventory/hmi-demo';
+const PUBLIC_HMI = 'D:/Ai/A2UI/demo/public/hmi';
+const OUT_FILE = 'D:/Ai/A2UI/demo/shared/hmi-registry.json';
 const CATALOG_ID = 'https://luckplusone.cfifa.com/a2ui/hmi/catalog.json';
 const DESIGN = {width: 1920, height: 1200};
 

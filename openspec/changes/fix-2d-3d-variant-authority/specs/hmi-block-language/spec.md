@@ -8,7 +8,7 @@
 - 走替身：`“X”在 <变体> 画面没有同名素材，已改用变体替身 <key>`
 - 无可画孪生：`“X”（<key>）只有 <另一变体> 素材，<当前变体> 画面没有可画的对应图层，已跳过`
 
-块 MUST NOT 因为「至少画出了点什么」就丢掉这两类说明；`warnings` 只用于告知，MUST NOT 参与重试判定（重试只看 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空，`demo/server/generate.ts:320-333`）。
+块 MUST NOT 因为「至少画出了点什么」就丢掉这两类说明；`warnings` 只用于告知，MUST NOT 参与重试判定（重试只看 `compileHmiResult.ok === false` 或 `normalizeComponents(...).errors` 非空，`demo/server/generate.ts`）。
 
 #### Scenario: 2D 屏写 MAP 停车场会得到替身告警
 - **WHEN** 变体 `2d` + `POI 停车场 800 400`
@@ -22,7 +22,7 @@
 
 ### Requirement: 块数量与行数的口径 MUST 在文档里统一说明
 
-数字全部重新实测：提示词「最多 8 行」（`demo/server/prompt.ts:177`）、解析器 60 条（`demo/server/hmi-blocks.ts:190`，截断与告警见 `:216`、`:235`）、HUD 只画 6 张卡（`demo/server/hmi-composer.ts:414`、`:427`）、校验上限 120 个组件（`demo/server/validate.ts:377-378`）。
+数字全部重新实测：提示词「最多 8 行」（`demo/server/prompt.ts`）、解析器 60 条（`demo/server/hmi-blocks.ts:190`，截断与告警见 `:216`、`:235`）、HUD 只画 6 张卡（`demo/server/hmi-composer.ts:414`、`:427`）、校验上限 120 个组件（`demo/server/validate.ts:377-378`）。
 
 #### Scenario: 四道闸门的行号必须能查到
 - **WHEN** 跑 `node sketch-tools/check-spec-refs.mjs`

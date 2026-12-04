@@ -16,7 +16,7 @@
 | `SIM_PRESETS` / `SIM_PRESET_NAMES` / `resolveSimPreset()` | 预设表 / 名单 / 中文名归一（`:285-597, 602+`） |
 | `simPresetList()` | `--list --json` 用的精简描述（`:610-633`） |
 | `explicitFromBlocks(blocks)` | 判定「哪些读数被块显式写过」（`:1043-1105`） |
-| `simCardsFor(data, snapshot, opts)` | 生成模拟 HUD 卡（`:1248+`） |
+| `simCardsFor(data, snapshot, opts)` | 生成模拟卡（`:1248+`） |
 | `simMergeHmiData(data, snapshot, explicit, opts)` | 把读数并进 `data` 并给出 patch（`:1147+`） |
 | `applySimPatch` / `applySimPatchInPlace` | 对象级浅合并（`:1338-1359`） |
 | `simControl(preset, simSec, actions, seed)` | 见 `vehicle-control-simulation` |
@@ -114,7 +114,7 @@ MUST NOT 使用 `Math.random()`、当前时间、进程状态。`simSec` MUST cl
 - **WHEN** `MEDIA 夜航` + `--sim jam`
 - **THEN** 卡片标题是「夜航」，且不注入 `media.position`（避免「用户歌名 + 模拟曲目时长」混搭，缺时长时卡片退回「音量 30」口径）
 
-### Requirement: 模拟 HUD 卡 MUST 有预算与优先级
+### Requirement: 模拟卡 MUST 有预算与优先级
 
 卡标题固定（`CARD_TITLES`，`:1108-1120`）：`车辆状态 / 电量·续航 / 油量·续航 / 充电 / 胎压 / 路况·限速 / 前方事件 / 媒体 / 附近停车场 / 座舱空调 / 即将到达`。
 每个预设给一个偏好顺序（`CARD_ORDER`，`:1122-1131`，例如 `jam: road, incidents, electric, media, vehicle, tire`）；原型自带的卡（`ARCHETYPE_CARD`，`:1134-1140`：parking→`附近停车场`、media→`媒体`、climate→`座舱空调`、arrival→`即将到达`、navigation→无）MUST NOT 被模拟卡挤掉。
@@ -143,8 +143,19 @@ node demo/server/hmi-sim.ts --preset charging --control '[{"domain":"energy","ke
 ## 已知边界
 
 1. `traveledMeters` 是 1 秒一步的循环累加，`simSec = 86400` 时一次调用要迭代一天步长（可复现但不廉价）。
-2. 模拟读数不改地图层：`nav incidents` / `search.lots` 只进 HUD 卡与 `data`，不会自动变成 `root.mapAssets` 里的 POI（覆盖物仍由 `POI/MAP` 块或原型决定）。
-3. `data.media` 没有服务端文字绑定路径（车控栏只绑 `/climate/*`、`/speed`、`/status/text`），媒体读数只通过 HUD 卡呈现。
+2. 模拟读数不改地图层：`nav incidents` / `search.lots` 只进卡片区的卡与 `data`，不会自动变成 `root.mapAssets` 里的 POI（覆盖物仍由 `POI/MAP` 块或原型决定）。
+3. `data.media` 没有服务端文字绑定路径（车控栏只绑 `/climate/*`、`/speed`、`/status/text`），媒体读数只通过卡片区的卡呈现。
 4. `jam` 的 `segment` 是「缓行」而不是「拥堵」，因此 `rangeFactor` 走 0.9 档而不是 0.78。
 5. `charging` 预设 `speed.lo == speed.hi == 0` → `speedAt` 直接返回 0、`gear` 为 `P`。
 6. 控制台 UI 的预设下拉硬编码了同样 8 项（`console/app.js:711-723`），新增预设 MUST 同步 `SIM_PRESETS`、UI 硬编码、`docs/hmi-features-and-sim.md` 三处。
+
+## 勘误与未覆盖行为（2026-12-02 审计快照）
+
+- 主文件 `demo/server/hmi-sim.ts` 当前 **1,870 行**（文档旧值 1,739）；`SIM_PRESET_NAMES` 的 8 个预设名与文档一致（`city-cruise / highway / rain-night / fuel-city / charging / quiet-night / holiday / jam`，以 `node demo/server/hmi-sim.ts --list --json` 为准）。
+- 拥堵预设的时间倍率实测是 **1.05**，不是文档写的 1.6–2.4；「剩余分钟」这类派生量在拥堵段按 1.05 推进。
+- `cabinC` 的主开关是 `climate.powerOn`（`acOn` 不参与）；只改 `acOn` 不会让车内温度曲线动。
+- 「`remainingMin` 单调递减」这条断言在实现上**不可满足**（同一趟里空调开/关会改变能耗，进而让剩余时间回升）；文档保留这条断言会误导后续校验，应改成「同参数下单调」。
+- `snapshot.controls` 只为车控指令回填原值（见 `vehicle-control-simulation` 勘误），不是最终派生值；用快照 + `controls` 复现同一时刻不保证一致。
+- 媒体标题/艺人/专辑的「40 字」按字计（`[...text].length`），其余长度闸（提示词、场景文字）仍按 UTF-16 计。
+- `MEDIA` 块的「剩余文字」= 剥掉 `播放 / 听 / 放 / 音乐 / 媒体 / 电台 / 收音机 / 下一首 / 上一首 / 暂停 / 停止 / 静音 / 蓝牙 / USB / 本地` 之后剩下的文字；这是标题兜底的实际规则，不是「取第一个非数字词」。
+- `simSnapshotText(snapshot)` 是给控制台/CLI 的一行摘要（车速 · 挡位 · 剩余 · 空调 · 媒体），文档此前未登记。

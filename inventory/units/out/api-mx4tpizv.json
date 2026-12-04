@@ -1,0 +1,1157 @@
+[
+ {
+  "version": "v0.9",
+  "createSurface": {
+   "surfaceId": "fam-seat-panel",
+   "catalogId": "https://luckplusone.cfifa.com/a2ui/hmi/catalog.json",
+   "sendDataModel": true
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateComponents": {
+   "surfaceId": "fam-seat-panel",
+   "components": [
+    {
+     "id": "root",
+     "component": "HmiScreen",
+     "variant": "3d",
+     "children": [
+      "seat-panel-1",
+      "seat-panel-2",
+      "seat-panel-3",
+      "seat-panel-4",
+      "seat-panel-5",
+      "seat-panel-6",
+      "seat-panel-7",
+      "seat-panel-8",
+      "seat-panel-9",
+      "seat-panel-10",
+      "seat-panel-11",
+      "seat-panel-12",
+      "seat-panel-13",
+      "seat-panel-14",
+      "seat-panel-15",
+      "seat-panel-16",
+      "seat-panel-17",
+      "seat-panel-18",
+      "seat-panel-19",
+      "seat-panel-20",
+      "seat-panel-21",
+      "seat-panel-22",
+      "seat-panel-23",
+      "seat-panel-24",
+      "seat-panel-25",
+      "seat-panel-26",
+      "seat-panel-27",
+      "seat-panel-28",
+      "seat-panel-29",
+      "seat-panel-30",
+      "seat-panel-31",
+      "seat-panel-32",
+      "seat-panel-33",
+      "seat-panel-34",
+      "seat-panel-35",
+      "seat-panel-36",
+      "seat-panel-37",
+      "seat-panel-38",
+      "seat-panel-39",
+      "seat-panel-40",
+      "seat-panel-41",
+      "seat-panel-42",
+      "seat-panel-43",
+      "seat-panel-44",
+      "seat-panel-45",
+      "seat-panel-46",
+      "seat-panel-47",
+      "seat-panel-48",
+      "seat-panel-49",
+      "seat-panel-50",
+      "seat-panel-51",
+      "seat-panel-52",
+      "seat-panel-53",
+      "seat-panel-54",
+      "seat-panel-55",
+      "seat-panel-56",
+      "seat-panel-57",
+      "seat-panel-58",
+      "seat-panel-59",
+      "seat-panel-60",
+      "seat-panel-61",
+      "seat-panel-62",
+      "seat-panel-63",
+      "seat-panel-64",
+      "seat-panel-65",
+      "seat-panel-66",
+      "seat-panel-67",
+      "seat-panel-68",
+      "seat-panel-69",
+      "seat-panel-70",
+      "seat-panel-71",
+      "seat-panel-72",
+      "seat-panel-73",
+      "seat-panel-74",
+      "seat-panel-75",
+      "seat-panel-76",
+      "seat-panel-77",
+      "seat-panel-78",
+      "seat-panel-79",
+      "seat-panel-80"
+     ],
+     "mapAssets": [],
+     "slots": [],
+     "assembly": "panel"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "map-underlay",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 1920,
+     "height": 1040,
+     "id": "seat-panel-1"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-strip",
+     "variant": "3d",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 56,
+     "id": "seat-panel-2"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-rail",
+     "variant": "3d",
+     "x": 0,
+     "y": 56,
+     "width": 88,
+     "height": 1040,
+     "id": "seat-panel-3"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "nav-active",
+     "variant": "3d",
+     "x": 0,
+     "y": 114,
+     "width": 88,
+     "height": 64,
+     "id": "seat-panel-4"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "dock",
+     "variant": "3d",
+     "x": 0,
+     "y": 1096,
+     "width": 1920,
+     "height": 104,
+     "id": "seat-panel-5"
+    },
+    {
+     "component": "HmiText",
+     "x": 60,
+     "y": 16,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": "21:20",
+     "id": "seat-panel-6"
+    },
+    {
+     "component": "HmiText",
+     "x": 130,
+     "y": 16,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "P 挡 · 驻车",
+     "id": "seat-panel-7"
+    },
+    {
+     "component": "HmiText",
+     "x": 1440,
+     "y": 16,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "right",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车外 22°C · 车内 24°C",
+     "width": 300,
+     "id": "seat-panel-8"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 96,
+     "width": 600,
+     "height": 220,
+     "id": "seat-panel-9"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 124,
+     "size": 26,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "主驾座椅",
+     "id": "seat-panel-10"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 164,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "通风 1 档 · 加热 2 档",
+     "id": "seat-panel-11"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "status-pill",
+     "variant": "3d",
+     "x": 152,
+     "y": 196,
+     "width": 140,
+     "height": 36,
+     "id": "seat-panel-12"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 204,
+     "size": 16,
+     "color": "#36E0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "记忆已保存",
+     "width": 140,
+     "id": "seat-panel-13"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 250,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "记忆位置",
+     "id": "seat-panel-14"
+    },
+    {
+     "component": "HmiText",
+     "x": 260,
+     "y": 246,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/preset"
+     },
+     "id": "seat-panel-15"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 348,
+     "width": 600,
+     "height": 160,
+     "id": "seat-panel-16"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 376,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "座椅迎宾",
+     "id": "seat-panel-17"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-on",
+     "variant": "3d",
+     "x": 152,
+     "y": 412,
+     "width": 96,
+     "height": 48,
+     "id": "seat-panel-18"
+    },
+    {
+     "component": "HmiText",
+     "x": 264,
+     "y": 424,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "上车自动恢复位置",
+     "id": "seat-panel-19"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 800,
+     "y": 96,
+     "width": 1040,
+     "height": 980,
+     "id": "seat-panel-20"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 126,
+     "size": 36,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "座椅调节",
+     "id": "seat-panel-21"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 172,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "位置调节 · 主驾 / 副驾 / 后排",
+     "id": "seat-panel-22"
+    },
+    {
+     "component": "HmiText",
+     "x": 1780,
+     "y": 124,
+     "size": 22,
+     "color": "#9FB0C8",
+     "align": "right",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "×",
+     "width": 60,
+     "id": "seat-panel-23"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "divider",
+     "variant": "3d",
+     "x": 840,
+     "y": 206,
+     "width": 960,
+     "height": 2,
+     "id": "seat-panel-24"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "hero-seat",
+     "variant": "3d",
+     "x": 840,
+     "y": 226,
+     "width": 480,
+     "height": 277,
+     "id": "seat-panel-25"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1360,
+     "y": 226,
+     "width": 300,
+     "height": 120,
+     "id": "seat-panel-26"
+    },
+    {
+     "component": "HmiText",
+     "x": 1380,
+     "y": 242,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "坐垫长度",
+     "id": "seat-panel-27"
+    },
+    {
+     "component": "HmiText",
+     "x": 1380,
+     "y": 276,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/cushion"
+     },
+     "id": "seat-panel-28"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "stat-block",
+     "variant": "3d",
+     "x": 1360,
+     "y": 370,
+     "width": 300,
+     "height": 120,
+     "id": "seat-panel-29"
+    },
+    {
+     "component": "HmiText",
+     "x": 1380,
+     "y": 386,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "靠背高度",
+     "id": "seat-panel-30"
+    },
+    {
+     "component": "HmiText",
+     "x": 1380,
+     "y": 420,
+     "size": 38,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/backrest"
+     },
+     "id": "seat-panel-31"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "seg-3",
+     "variant": "3d",
+     "x": 840,
+     "y": 530,
+     "width": 360,
+     "height": 56,
+     "id": "seat-panel-32"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 545,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "主驾",
+     "width": 120,
+     "id": "seat-panel-33"
+    },
+    {
+     "component": "HmiText",
+     "x": 960,
+     "y": 545,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "副驾",
+     "width": 120,
+     "id": "seat-panel-34"
+    },
+    {
+     "component": "HmiText",
+     "x": 1080,
+     "y": 545,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "后排",
+     "width": 120,
+     "id": "seat-panel-35"
+    },
+    {
+     "component": "HmiText",
+     "x": 1240,
+     "y": 512,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "靠背角度",
+     "id": "seat-panel-36"
+    },
+    {
+     "component": "HmiText",
+     "x": 1660,
+     "y": 510,
+     "size": 22,
+     "color": "#36E0C8",
+     "align": "right",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/recline"
+     },
+     "width": 80,
+     "id": "seat-panel-37"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "slider",
+     "variant": "3d",
+     "x": 1240,
+     "y": 552,
+     "width": 380,
+     "height": 32,
+     "id": "seat-panel-38"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-on",
+     "variant": "3d",
+     "x": 1480,
+     "y": 620,
+     "width": 96,
+     "height": 48,
+     "id": "seat-panel-39"
+    },
+    {
+     "component": "HmiText",
+     "x": 1588,
+     "y": 632,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "通风",
+     "id": "seat-panel-40"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "toggle-off",
+     "variant": "3d",
+     "x": 1480,
+     "y": 690,
+     "width": 96,
+     "height": 48,
+     "id": "seat-panel-41"
+    },
+    {
+     "component": "HmiText",
+     "x": 1588,
+     "y": 702,
+     "size": 20,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "加热",
+     "id": "seat-panel-42"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "panel-base",
+     "variant": "3d",
+     "x": 120,
+     "y": 560,
+     "width": 600,
+     "height": 200,
+     "id": "seat-panel-43"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 588,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "导航",
+     "id": "seat-panel-44"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 622,
+     "size": 22,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "公司 · 22 km",
+     "id": "seat-panel-45"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 658,
+     "size": 17,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "预计 32 分钟 · 途经 2 个红绿灯",
+     "id": "seat-panel-46"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 152,
+     "y": 700,
+     "width": 160,
+     "height": 48,
+     "id": "seat-panel-47"
+    },
+    {
+     "component": "HmiText",
+     "x": 152,
+     "y": 712,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "开始导航",
+     "width": 160,
+     "id": "seat-panel-48"
+    },
+    {
+     "component": "HmiText",
+     "x": 700,
+     "y": 1140,
+     "size": 18,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "首页",
+     "width": 120,
+     "id": "seat-panel-49"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1140,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "车辆",
+     "width": 120,
+     "id": "seat-panel-50"
+    },
+    {
+     "component": "HmiText",
+     "x": 980,
+     "y": 1140,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "地图",
+     "width": 120,
+     "id": "seat-panel-51"
+    },
+    {
+     "component": "HmiText",
+     "x": 1120,
+     "y": 1140,
+     "size": 18,
+     "color": "#9FB0C8",
+     "align": "center",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "设置",
+     "width": 120,
+     "id": "seat-panel-52"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 840,
+     "y": 620,
+     "width": 300,
+     "height": 170,
+     "id": "seat-panel-53"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 646,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "靠背调节",
+     "id": "seat-panel-54"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 682,
+     "size": 28,
+     "color": "#36E0C8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/recline"
+     },
+     "id": "seat-panel-55"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 728,
+     "size": 17,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "前倾 / 后仰 · 4° 步进",
+     "id": "seat-panel-56"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 620,
+     "width": 300,
+     "height": 170,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.recline.set",
+       "context": {}
+      }
+     },
+     "label": "靠背调节",
+     "id": "seat-panel-57"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 1160,
+     "y": 620,
+     "width": 300,
+     "height": 170,
+     "id": "seat-panel-58"
+    },
+    {
+     "component": "HmiText",
+     "x": 1272,
+     "y": 646,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "腿托",
+     "id": "seat-panel-59"
+    },
+    {
+     "component": "HmiText",
+     "x": 1272,
+     "y": 682,
+     "size": 28,
+     "color": "#36E0C8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/legrest"
+     },
+     "id": "seat-panel-60"
+    },
+    {
+     "component": "HmiText",
+     "x": 1272,
+     "y": 728,
+     "size": 17,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "展开 / 收起",
+     "id": "seat-panel-61"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1160,
+     "y": 620,
+     "width": 300,
+     "height": 170,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.legrest",
+       "context": {}
+      }
+     },
+     "label": "腿托",
+     "id": "seat-panel-62"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 840,
+     "y": 810,
+     "width": 300,
+     "height": 170,
+     "id": "seat-panel-63"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 836,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "按摩",
+     "id": "seat-panel-64"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 872,
+     "size": 28,
+     "color": "#36E0C8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/massage"
+     },
+     "id": "seat-panel-65"
+    },
+    {
+     "component": "HmiText",
+     "x": 952,
+     "y": 918,
+     "size": 17,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "波浪 / 腰部 / 肩部",
+     "id": "seat-panel-66"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 810,
+     "width": 300,
+     "height": 170,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.massage",
+       "context": {}
+      }
+     },
+     "label": "按摩",
+     "id": "seat-panel-67"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "tile",
+     "variant": "3d",
+     "x": 1160,
+     "y": 810,
+     "width": 300,
+     "height": 170,
+     "id": "seat-panel-68"
+    },
+    {
+     "component": "HmiText",
+     "x": 1272,
+     "y": 836,
+     "size": 24,
+     "color": "#E8EEF8",
+     "align": "left",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "复位",
+     "id": "seat-panel-69"
+    },
+    {
+     "component": "HmiText",
+     "x": 1272,
+     "y": 872,
+     "size": 28,
+     "color": "#36E0C8",
+     "align": "left",
+     "font": "num",
+     "bold": true,
+     "variant": "3d",
+     "text": {
+      "path": "/seat/preset"
+     },
+     "id": "seat-panel-70"
+    },
+    {
+     "component": "HmiText",
+     "x": 1272,
+     "y": 918,
+     "size": 17,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "回到驾驶位置",
+     "id": "seat-panel-71"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1160,
+     "y": 810,
+     "width": 300,
+     "height": 170,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.reset",
+       "context": {}
+      }
+     },
+     "label": "复位",
+     "id": "seat-panel-72"
+    },
+    {
+     "component": "HmiAsset",
+     "asset": "btn-ghost",
+     "variant": "3d",
+     "x": 1480,
+     "y": 810,
+     "width": 200,
+     "height": 56,
+     "id": "seat-panel-73"
+    },
+    {
+     "component": "HmiText",
+     "x": 1480,
+     "y": 825,
+     "size": 20,
+     "color": "#E8EEF8",
+     "align": "center",
+     "font": "cn",
+     "bold": true,
+     "variant": "3d",
+     "text": "一键复位",
+     "width": 200,
+     "id": "seat-panel-74"
+    },
+    {
+     "component": "HmiText",
+     "x": 840,
+     "y": 1000,
+     "size": 17,
+     "color": "#9FB0C8",
+     "align": "left",
+     "font": "cn",
+     "bold": false,
+     "variant": "3d",
+     "text": "长按可更新记忆位置 · 驻车可调",
+     "id": "seat-panel-75"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 840,
+     "y": 530,
+     "width": 360,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.zone",
+       "context": {}
+      }
+     },
+     "label": "切换主驾/副驾/后排",
+     "id": "seat-panel-76"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1240,
+     "y": 544,
+     "width": 380,
+     "height": 60,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.recline",
+       "context": {}
+      }
+     },
+     "label": "拖动靠背角度",
+     "bind": {
+      "path": "/seat/reclineOpen"
+     },
+     "id": "seat-panel-77"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1480,
+     "y": 620,
+     "width": 96,
+     "height": 48,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.vent",
+       "context": {}
+      }
+     },
+     "label": "通风开关",
+     "bind": {
+      "path": "/seat/ventOpen"
+     },
+     "id": "seat-panel-78"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1480,
+     "y": 690,
+     "width": 96,
+     "height": 48,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.heat",
+       "context": {}
+      }
+     },
+     "label": "加热开关",
+     "bind": {
+      "path": "/seat/heatOpen"
+     },
+     "id": "seat-panel-79"
+    },
+    {
+     "component": "HmiHotspot",
+     "x": 1480,
+     "y": 810,
+     "width": 200,
+     "height": 56,
+     "variant": "3d",
+     "action": {
+      "event": {
+       "name": "seat.preset",
+       "context": {}
+      }
+     },
+     "label": "一键复位",
+     "id": "seat-panel-80"
+    }
+   ]
+  }
+ },
+ {
+  "version": "v0.9",
+  "updateDataModel": {
+   "surfaceId": "fam-seat-panel",
+   "value": {
+    "seat": {
+     "zone": "副驾",
+     "recline": "110°",
+     "legrest": "已展开",
+     "heat": "2 档",
+     "vent": "1 档",
+     "massage": "波浪",
+     "preset": "驾驶位置",
+     "cushion": "510 mm",
+     "backrest": "640 mm"
+    }
+   }
+  }
+ }
+]
