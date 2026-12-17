@@ -1,13 +1,20 @@
 /**
- * 同一个提示词试几种参数，看哪种能让 qwen3.8-flash-next 真的输出块（而不是把 token 全花在思考上）。
+ * 同一个提示词试几种参数，看哪种能让本地模型真的输出块（而不是把 token 全花在思考上）。
  * 用法：node sketch-tools/probe-model-opts.mjs "场景描述"
  */
 import {buildHmiSystemPrompt, buildHmiUserPrompt} from '../demo/server/prompt.ts';
 import {variantFromRequest} from '../demo/server/hmi-blocks.ts';
+import {llmConfig} from '../demo/server/llm.ts';
 
-const base = (process.env.A2UI_LLM_BASE || 'http://127.0.0.1:8090').replace(/\/+$/, '');
-const model = process.env.A2UI_LLM_MODEL || 'qwen3.8-flash-next';
+const base = llmConfig.baseUrl;
+const model = llmConfig.model;
 const request = process.argv[2] ?? '空调调到 26 度，风量 1 档，隐藏时速表';
+if (!base || !model) {
+  console.error('未配置 llm.baseUrl / llm.model（请检查 config/a2ui.properties）');
+  process.exit(1);
+}
+const headers = {'content-type': 'application/json'};
+if (llmConfig.apiKey) headers.Authorization = `Bearer ${llmConfig.apiKey}`;
 const messages = [
   {role: 'system', content: buildHmiSystemPrompt(variantFromRequest(request))},
   {role: 'user', content: buildHmiUserPrompt(request)},
@@ -29,7 +36,7 @@ for (const variant of variants) {
   try {
     const response = await fetch(`${base}/v1/chat/completions`, {
       method: 'POST',
-      headers: {'content-type': 'application/json'},
+      headers,
       body: JSON.stringify({model, messages, temperature: 0, stream: false, ...variant.extra}),
     });
     const data = await response.json();

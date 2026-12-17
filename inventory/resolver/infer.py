@@ -4,16 +4,25 @@
 再由 `recipes.py` 编译——所以 LLM 出错时错在「选错骨架 / 填错字」，
 不会错在「画出一团乱七八糟的图形」。
 
-本地模型：`http://127.0.0.1:8090/v1/chat/completions`（qwen3.8-flash-next）。
+模型端点 / 模型名 / Key 读取 `config/a2ui.properties`（环境变量可覆盖）。
 不可用时抛 `InferenceUnavailable`，由 `resolve.py` 落到兜底层。
 """
 import json
+import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-LLM_URL = "http://127.0.0.1:8090/v1/chat/completions"
-LLM_MODEL = "qwen3.8-flash-next"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = REPO_ROOT / "config"
+if str(CONFIG_DIR) not in sys.path:
+    sys.path.insert(0, str(CONFIG_DIR))
+import a2ui_config  # noqa: E402
+
+_LLM = a2ui_config.load_llm_settings()
+LLM_BASE = _LLM["base_url"].rstrip("/")
+LLM_MODEL = _LLM["model"]
+LLM_API_KEY = _LLM["api_key"]
 PROMPT_MD = Path(__file__).resolve().parent / "prompts" / "scene-spec.md"
 
 GENRES = ["hero", "control", "picker", "map", "camera", "list",
@@ -85,6 +94,12 @@ def call_llm(system, user, timeout=90, retries=2):
 
 
 def call_llm_messages(messages, timeout=90, retries=2):
+    if not LLM_BASE or not LLM_MODEL:
+        raise InferenceUnavailable("未配置 llm.baseUrl / llm.model（请检查 config/a2ui.properties）")
+    headers = {"Content-Type": "application/json"}
+    if LLM_API_KEY:
+        headers["Authorization"] = "Bearer " + LLM_API_KEY
+    url = LLM_BASE + "/v1/chat/completions"
     body = json.dumps({
         "model": LLM_MODEL,
         "messages": messages,
@@ -93,8 +108,7 @@ def call_llm_messages(messages, timeout=90, retries=2):
     }).encode("utf-8")
     last = None
     for _ in range(retries):
-        req = urllib.request.Request(LLM_URL, data=body,
-                                     headers={"Content-Type": "application/json"})
+        req = urllib.request.Request(url, data=body, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 payload = json.loads(resp.read().decode("utf-8"))

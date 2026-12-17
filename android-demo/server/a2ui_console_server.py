@@ -60,6 +60,7 @@ import queue
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -70,6 +71,11 @@ from urllib.parse import parse_qs, urlparse
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_DIR = os.path.dirname(BASE_DIR)
+CONFIG_DIR = os.path.join(REPO_DIR, "config")
+if CONFIG_DIR not in sys.path:
+    sys.path.insert(0, CONFIG_DIR)
+import a2ui_config  # noqa: E402
+
 CONSOLE_FILE = os.path.join(BASE_DIR, "console", "index.html")
 APP_FILE = os.path.join(BASE_DIR, "console", "app.js")
 MAX_BODY = 8 * 1024 * 1024
@@ -90,12 +96,12 @@ HMI_SIM = os.path.join(REPO_DIR, "demo", "server", "hmi-sim.ts")   # 预设表 /
 SIM_TIMEOUT = 60                # 模拟器是纯计算，60s 足够；卡住就当它没就绪
 SIM_NOT_READY_STATUS = 503      # hmi-sim.ts 缺失 / 子命令没实现
 
-# 车机「模型写块」用的本地模型（OpenAI 兼容接口）：默认 Strata 的 qwen3.8-flash-next(8090)，ollama 用 11434
-DEFAULT_LLM_BASE = "http://127.0.0.1:8090"
-DEFAULT_LLM_MODEL = "qwen3.8-flash-next"
+# 车机「模型写块」用的本地模型（OpenAI 兼容接口）：读取 config/a2ui.properties，环境变量可覆盖
+_LLM_CONFIG = a2ui_config.load_llm_settings()
 LLM_SETTINGS = {
-    "base_url": (os.environ.get("A2UI_LLM_BASE") or DEFAULT_LLM_BASE).strip(),
-    "model": (os.environ.get("A2UI_LLM_MODEL") or DEFAULT_LLM_MODEL).strip(),
+    "base_url": _LLM_CONFIG["base_url"].strip().rstrip("/"),
+    "model": _LLM_CONFIG["model"].strip(),
+    "api_key": _LLM_CONFIG["api_key"].strip(),
 }
 MODEL_STATE = {"ready": False}   # 启动时探一次 /v1/models，结果给 /api/status 用（不在轮询里现探）
 HMI_COMPONENTS = {
@@ -512,10 +518,16 @@ def _channel_value(raw):
 def probe_llm(timeout=3.0):
     """探一次 OpenAI 兼容的 GET <base>/v1/models，判断本地模型是否就绪。失败不影响启动。"""
     base = LLM_SETTINGS["base_url"].rstrip("/")
+    if not base:
+        return {"ready": False, "url": "", "models": [], "match": False,
+                "error": "未配置 llm.baseUrl（请检查 config/a2ui.properties）"}
     url = base + "/v1/models"
     names = []
     try:
-        request = urllib.request.Request(url, headers={"Accept": "application/json"})
+        headers = {"Accept": "application/json"}
+        if LLM_SETTINGS.get("api_key"):
+            headers["Authorization"] = "Bearer " + LLM_SETTINGS["api_key"]
+        request = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(request, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8", "replace"))
         items = []
@@ -602,12 +614,15 @@ def run_hmi_cli(prompt, script=None, use_model=False, sim=None, sim_at=None, see
     timeout = HMI_TIMEOUT
     env = None
     if use_model:
-        # 模型写块：给 node 加 --model，并把模型地址 / 模型名传进子进程
         argv.append("--model")
         timeout = HMI_MODEL_TIMEOUT
+    if use_model or resolver_llm:
+        # 把当前模型配置（含命令行覆盖与 Key）传给 node 子进程
         env = dict(os.environ)
         env["A2UI_LLM_BASE"] = LLM_SETTINGS["base_url"]
         env["A2UI_LLM_MODEL"] = LLM_SETTINGS["model"]
+        if LLM_SETTINGS.get("api_key"):
+            env["A2UI_LLM_API_KEY"] = LLM_SETTINGS["api_key"]
     try:
         try:
             completed = subprocess.run(
@@ -1658,13 +1673,13 @@ def main():
     parser.add_argument("--port", type=int, default=8787)
     parser.add_argument("--surface", default=DEFAULT_SURFACE)
     parser.add_argument("--llm-base", default=LLM_SETTINGS["base_url"],
-                        help="车机「模型写块」的 OpenAI 兼容地址（默认 " + DEFAULT_LLM_BASE + "，ollama 用 11434）")
+                        help="车机「模型写块」的 OpenAI 兼容地址（默认读取 config/a2ui.properties 的 llm.baseUrl）")
     parser.add_argument("--llm-model", default=LLM_SETTINGS["model"],
-                        help="车机「模型写块」用的模型名（默认 " + DEFAULT_LLM_MODEL + "）")
+                        help="车机「模型写块」用的模型名（默认读取 config/a2ui.properties 的 llm.model）")
     args = parser.parse_args()
 
-    LLM_SETTINGS["base_url"] = (args.llm_base or DEFAULT_LLM_BASE).strip().rstrip("/")
-    LLM_SETTINGS["model"] = (args.llm_model or DEFAULT_LLM_MODEL).strip()
+    LLM_SETTINGS["base_url"] = (args.llm_base or LLM_SETTINGS["base_url"]).strip().rstrip("/")
+    LLM_SETTINGS["model"] = (args.llm_model or LLM_SETTINGS["model"]).strip()
 
     Handler.hub = Hub(args.surface)
     Handler.hub.surface_id = args.surface
@@ -1685,9 +1700,10 @@ def main():
     MODEL_STATE["ready"] = bool(probe["ready"])
     if probe["ready"]:
         missing = "" if probe["match"] else "（/v1/models 里没看到这个模型，列表：" + ", ".join(probe["models"][:6]) + "）"
-        print("  模型写块: 可用 " + LLM_SETTINGS["model"] + " @ " + LLM_SETTINGS["base_url"] + missing, flush=True)
+        auth = " · Key 已配置" if LLM_SETTINGS.get("api_key") else ""
+        print("  模型写块: 可用 " + LLM_SETTINGS["model"] + " @ " + LLM_SETTINGS["base_url"] + missing + auth, flush=True)
     else:
-        print("  模型写块: 本地模型未就绪（可用 --llm-base/--llm-model 指定）", flush=True)
+        print("  模型写块: 本地模型未就绪（检查 config/a2ui.properties 的 llm.baseUrl / llm.model / llm.apiKey）", flush=True)
     inbox = Handler.agent
     with inbox.lock:
         total = len(inbox.items)

@@ -1,18 +1,55 @@
+import {configValue, loadConfig} from './config.ts';
+
 export type ChatMessage = {role: 'system' | 'user' | 'assistant'; content: string};
 
+const config = loadConfig();
+
+function numberValue(value: string): number | undefined {
+  if (!value) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+}
+
+function boolValue(value: string, fallback: boolean): boolean {
+  if (!value) return fallback;
+  return !['0', 'false', 'no', 'off'].includes(value.trim().toLowerCase());
+}
+
+const thinking = boolValue(
+  configValue(config, 'llm.thinking', ['A2UI_LLM_THINKING']),
+  false,
+);
+
 export const llmConfig = {
-  baseUrl: (process.env.A2UI_LLM_BASE ?? 'http://127.0.0.1:8090').replace(/\/+$/, ''),
-  model: process.env.A2UI_LLM_MODEL ?? 'qwen3.8-flash-next',
-  timeoutMs: Number(process.env.A2UI_LLM_TIMEOUT_MS ?? 180_000),
-  maxTokens: Number(process.env.A2UI_LLM_MAX_TOKENS ?? 1200),
+  baseUrl: configValue(config, 'llm.baseUrl', ['A2UI_LLM_BASE']).replace(/\/+$/, ''),
+  model: configValue(config, 'llm.model', ['A2UI_LLM_MODEL']),
+  apiKey: configValue(config, 'llm.apiKey', ['A2UI_LLM_API_KEY']),
+  timeoutMs: numberValue(configValue(config, 'llm.timeoutMs', ['A2UI_LLM_TIMEOUT_MS'])),
+  maxTokens: numberValue(configValue(config, 'llm.maxTokens', ['A2UI_LLM_MAX_TOKENS'])),
   /**
-   * 本地 Qwen 服务（Strata 的 qwen3.8-flash-next）默认带思考链：
+   * 本地 Qwen 服务默认带思考链：
    * 不加控制时它能把 max_tokens 全花在 reasoning 上，正文为空、finish_reason=length。
    * 传 chat_template_kwargs.enable_thinking=false 后实测从 ~21s 降到 ~2.2s 且直接出块。
-   * 关掉这个行为：设环境变量 A2UI_LLM_THINKING=1。远端服务不传该字段，避免被拒。
+   * 打开思考链：config/a2ui.properties 的 llm.thinking=true（或 A2UI_LLM_THINKING=1）。
+   * 远端服务不传该字段，避免被拒。
    */
-  noThinking: (process.env.A2UI_LLM_THINKING ?? '0') !== '1',
+  noThinking: !thinking,
 };
+
+function authHeaders(extra: Record<string, string> = {}): Record<string, string> {
+  return llmConfig.apiKey
+    ? {...extra, Authorization: `Bearer ${llmConfig.apiKey}`}
+    : extra;
+}
+
+function requireEndpoint(): void {
+  if (!llmConfig.baseUrl) {
+    throw new Error('未配置 llm.baseUrl（请检查 config/a2ui.properties）');
+  }
+  if (!llmConfig.model) {
+    throw new Error('未配置 llm.model（请检查 config/a2ui.properties）');
+  }
+}
 
 function isLocalBase(baseUrl: string): boolean {
   try {
@@ -54,25 +91,29 @@ export async function chatCompletion(
     const startedAt = Date.now();
     const result = await bridge(messages, {
       temperature: options.temperature ?? 0,
-      maxTokens: options.maxTokens ?? 2048,
+      maxTokens: options.maxTokens ?? llmConfig.maxTokens ?? 2048,
       jsonMode: options.jsonMode !== false,
     });
     if (!result.content || !result.content.trim()) throw new Error('本地桥返回了空内容');
     return {content: result.content, usage: result.usage, ms: result.ms ?? Date.now() - startedAt};
   }
 
+  requireEndpoint();
   const started = Date.now();
-  const signals = [AbortSignal.timeout(llmConfig.timeoutMs)];
+  const signals: AbortSignal[] = [];
+  if (llmConfig.timeoutMs) signals.push(AbortSignal.timeout(llmConfig.timeoutMs));
   if (options.signal) signals.push(options.signal);
+  const signal =
+    signals.length === 1 ? signals[0] : signals.length > 1 ? AbortSignal.any(signals) : undefined;
 
   const response = await fetch(`${llmConfig.baseUrl}/v1/chat/completions`, {
     method: 'POST',
-    headers: {'Content-Type': 'application/json'},
+    headers: authHeaders({'Content-Type': 'application/json'}),
     body: JSON.stringify({
       model: llmConfig.model,
       messages,
       temperature: options.temperature ?? 0,
-      max_tokens: options.maxTokens ?? 2048,
+      max_tokens: options.maxTokens ?? llmConfig.maxTokens ?? 2048,
       response_format:
         options.jsonMode === false ? undefined : {type: 'json_object'},
       stream: false,
@@ -80,7 +121,7 @@ export async function chatCompletion(
         ? {chat_template_kwargs: {enable_thinking: false}}
         : {}),
     }),
-    signal: AbortSignal.any(signals),
+    signal,
   });
 
   if (!response.ok) {
@@ -112,8 +153,16 @@ export async function checkModel(): Promise<{
   models?: string[];
   error?: string;
 }> {
+  if (!llmConfig.baseUrl) {
+    return {
+      ok: false,
+      model: llmConfig.model,
+      error: '未配置 llm.baseUrl（请检查 config/a2ui.properties）',
+    };
+  }
   try {
     const response = await fetch(`${llmConfig.baseUrl}/v1/models`, {
+      headers: authHeaders(),
       signal: AbortSignal.timeout(4000),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

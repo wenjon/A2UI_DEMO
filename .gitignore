@@ -14,6 +14,9 @@ build/
 .idea/
 local.properties
 
+# local model / API configuration (copy config/a2ui.example.properties)
+config/a2ui.properties
+
 # local captures / throwaway artifacts
 *.log
 .shots/

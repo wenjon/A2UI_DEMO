@@ -26,7 +26,7 @@
 
 ## 启动
 
-先启动本地模型（本机默认用 Strata 起的 qwen3.8-flash-next，已经在 `127.0.0.1:8090`）：
+模型端点、模型名和 Key 统一读仓库根目录的 `config/a2ui.properties`（复制 `config/a2ui.example.properties` 后填写；该文件已 gitignore）。模板默认指向本机 Strata 的 qwen3.8-flash-next @ `127.0.0.1:8090`：
 
 ```powershell
 # 备用：flm 的 NPU 模型（qwen3.5:4b 已装）
@@ -45,15 +45,16 @@ npm run dev
 打开 http://127.0.0.1:5173 。右上角会显示模型连接状态；输入需求后点击“生成界面”，
 或者按 `Ctrl + Enter`。
 
-可用环境变量：
+配置文件键（`config/a2ui.properties`）与环境变量覆盖（环境变量优先）：
 
-| 变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| `A2UI_LLM_BASE` | `http://127.0.0.1:8090` | OpenAI 兼容接口地址（Strata；ollama 用 `http://127.0.0.1:11434`） |
-| `A2UI_LLM_MODEL` | `qwen3.8-flash-next` | 模型名 |
-| `A2UI_LLM_TIMEOUT_MS` | `180000` | 单次请求超时 |
-| `A2UI_LLM_MAX_TOKENS` | `1200` | 单次最大输出 token |
-| `A2UI_LLM_THINKING` | 关闭 | 设 `1` 时不再向本地 Qwen 服务传 `enable_thinking=false`（保留思考链） |
+| 配置键 | 环境变量 | 模板默认值 | 说明 |
+| --- | --- | --- | --- |
+| `llm.baseUrl` | `A2UI_LLM_BASE` | `http://127.0.0.1:8090` | OpenAI 兼容接口地址（Strata；ollama 用 `http://127.0.0.1:11434`） |
+| `llm.model` | `A2UI_LLM_MODEL` | `qwen3.8-flash-next` | 模型名 |
+| `llm.apiKey` | `A2UI_LLM_API_KEY` | 空 | 接口 Key；非空时以 `Authorization: Bearer` 发送 |
+| `llm.timeoutMs` | `A2UI_LLM_TIMEOUT_MS` | `180000` | 单次请求超时 |
+| `llm.maxTokens` | `A2UI_LLM_MAX_TOKENS` | `1200` | 单次最大输出 token |
+| `llm.thinking` | `A2UI_LLM_THINKING` | `false` | 设为 `true` / `1` 时保留思考链（不再传 `enable_thinking=false`） |
 
 ## 车机 HMI 模式（拆解 → 槽位 → 组装）
 
@@ -155,9 +156,10 @@ node demo/server/hmi-cli.ts --prompt "2D 平面地图找车位" --pretty
 node demo/server/hmi-cli.ts --model --prompt "空调调到 26 度，风量 1 档，隐藏时速表"
 ```
 
-默认就用本机 Strata 起的服务：**`http://127.0.0.1:8090` + `qwen3.8-flash-next`**（OpenAI 兼容 `/v1/chat/completions`，不校验 key）。
-可换：`A2UI_LLM_BASE`、`A2UI_LLM_MODEL`、`A2UI_LLM_TIMEOUT_MS`（默认 180000）、`A2UI_LLM_MAX_TOKENS`（默认 1200）、
-`A2UI_LLM_THINKING=1`（打开思考链）。ollama（`127.0.0.1:11434`）和 `flm serve qwen3.5:4b`（默认端口 52625）也都接得上。
+默认读 `config/a2ui.properties`（模板默认是 **`http://127.0.0.1:8090` + `qwen3.8-flash-next`**，OpenAI 兼容 `/v1/chat/completions`）。
+可改配置键 `llm.baseUrl` / `llm.model` / `llm.apiKey` / `llm.timeoutMs` / `llm.maxTokens` / `llm.thinking`，或用环境变量
+`A2UI_LLM_BASE` / `A2UI_LLM_MODEL` / `A2UI_LLM_API_KEY` / `A2UI_LLM_TIMEOUT_MS` / `A2UI_LLM_MAX_TOKENS` / `A2UI_LLM_THINKING` 覆盖。
+ollama（`127.0.0.1:11434`）和 `flm serve qwen3.5:4b`（默认端口 52625）也都接得上。
 `--model` 的输出比不带时多了 `provider`（`model:<模型名>` 或 `model→fallback`）、`modelScript`
 （模型写了哪几行）、`attempts`（每次尝试耗时与是否通过）、`usage`、`totalMs`。
 

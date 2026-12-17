@@ -1,3 +1,4 @@
+import java.io.File
 import java.util.Properties
 
 plugins {
@@ -5,9 +6,55 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val localProps = Properties().apply {
-    val file = rootProject.file("local.properties")
+fun readProperties(file: File): Properties = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun mergeProperties(vararg files: File): Properties {
+    val merged = Properties()
+    for (file in files) {
+        val props = readProperties(file)
+        for ((key, value) in props) {
+            merged.setProperty(key.toString(), value.toString())
+        }
+    }
+    return merged
+}
+
+fun configString(props: Properties, key: String, envName: String, fallback: String = ""): String {
+    val envValue = System.getenv(envName)?.trim().orEmpty()
+    if (envValue.isNotEmpty()) return envValue
+    val value = props.getProperty(key)?.trim().orEmpty()
+    return value.ifEmpty { fallback }
+}
+
+fun buildConfigString(value: String): String =
+    "\"" + value
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+        .replace("\n", "\\n")
+        .replace("\r", "\\r") + "\""
+
+val repoRootDir = rootProject.projectDir.parentFile
+val explicitConfig = (
+    System.getenv("A2UI_CONFIG_FILE")
+        ?: (project.findProperty("a2ui.config") as String?)
+        ?: ""
+    ).trim()
+val configProps = mergeProperties(
+    File(repoRootDir, "config/a2ui.example.properties"),
+    if (explicitConfig.isNotEmpty()) File(explicitConfig) else File(repoRootDir, "config/a2ui.properties"),
+)
+val localProps = readProperties(rootProject.file("local.properties"))
+
+val arkKey = configString(configProps, "ark.apiKey", "A2UI_ARK_API_KEY").ifEmpty {
+    localProps.getProperty("arkApiKey")?.trim().orEmpty()
+}
+val arkBase = configString(configProps, "ark.baseUrl", "A2UI_ARK_BASE").ifEmpty {
+    localProps.getProperty("arkBaseUrl")?.trim().orEmpty()
+}.trimEnd('/')
+val arkModel = configString(configProps, "ark.model", "A2UI_ARK_MODEL").ifEmpty {
+    localProps.getProperty("arkModel")?.trim().orEmpty()
 }
 
 android {
@@ -22,11 +69,17 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        // Key 只经 local.properties → BuildConfig，不进 assets/JS/日志。
-        val arkKey = localProps.getProperty("arkApiKey") ?: ""
-        buildConfigField("String", "ARK_API_KEY", "\"$arkKey\"")
-        buildConfigField("String", "ARK_BASE_URL", "\"https://ark.cn-beijing.volces.com/api/coding/v3\"")
-        buildConfigField("String", "ARK_MODEL", "\"deepseek-v4.1-flash\"")
+        // 模型 API / Key 从 config/a2ui.properties 读取（示例文件提供默认端点），
+        // 环境变量可覆盖；兼容旧的 local.properties arkApiKey。Key 只进 BuildConfig，不进 assets/JS/日志。
+        if (arkKey.isBlank()) {
+            logger.warn("A2UI: ark.apiKey 未配置，App 仍可离线演示；请在 config/a2ui.properties 设置 ark.apiKey")
+        }
+        if (arkBase.isBlank() || arkModel.isBlank()) {
+            logger.warn("A2UI: ark.baseUrl / ark.model 未配置，请检查 config/a2ui.properties")
+        }
+        buildConfigField("String", "ARK_API_KEY", buildConfigString(arkKey))
+        buildConfigField("String", "ARK_BASE_URL", buildConfigString(arkBase))
+        buildConfigField("String", "ARK_MODEL", buildConfigString(arkModel))
     }
 
     buildTypes {

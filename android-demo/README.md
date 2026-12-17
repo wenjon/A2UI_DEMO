@@ -21,6 +21,19 @@
 
 ## 快速开始
 
+### 0. 配置模型 API / Key
+
+复制模板并填写自己的 Key（`config/a2ui.properties` 已加入 `.gitignore`，不会提交）：
+
+```powershell
+Copy-Item ..\config\a2ui.example.properties ..\config\a2ui.properties
+# 编辑 ..\config\a2ui.properties：ark.apiKey / llm.apiKey 等
+```
+
+- Android 内置模型读 `ark.baseUrl` / `ark.model` / `ark.apiKey`（Gradle 构建时写入 `BuildConfig`，不进 assets/JS/日志）；仍兼容旧的 `android-demo/local.properties` 的 `arkApiKey`。
+- 控制台后台读 `llm.baseUrl` / `llm.model` / `llm.apiKey`，也支持 `--llm-base` / `--llm-model` 及环境变量 `A2UI_LLM_*` 覆盖。
+- 可用 `A2UI_CONFIG_FILE` 指定另一份配置文件。
+
 ### 1. 启动控制台服务
 
 ```powershell
@@ -123,8 +136,8 @@ POST /api/agent/clear
   后台改用 `node demo/server/hmi-cli.ts --model`，让本地模型写块、服务端编译纠偏；
   响应 `provider` 变成 `model:<模型名>` 或 `model→fallback`，并带 `model` / `modelScript` / `attempts` / `totalMs`。
   超时放宽到 240s。不传 `useModel` 时命令与超时跟以前一字不差。
-  后台默认 `--llm-base http://127.0.0.1:8090`（本机 Strata 的 qwen3.8-flash-next）、`--llm-model qwen3.8-flash-next`，
-  也可用环境变量 `A2UI_LLM_BASE` / `A2UI_LLM_MODEL`（ollama 是 `http://127.0.0.1:11434`）。
+  后台默认读取 `config/a2ui.properties` 的 `llm.baseUrl` / `llm.model` / `llm.apiKey`（模板默认 `http://127.0.0.1:8090` + `qwen3.8-flash-next`），
+  也可用 `--llm-base` / `--llm-model` 或环境变量 `A2UI_LLM_BASE` / `A2UI_LLM_MODEL` / `A2UI_LLM_API_KEY` 覆盖（ollama 是 `http://127.0.0.1:11434`）。
 - 前端在车机模式下默认勾选「参考库优先（自然语言 → 车机屏）」：请求带 `intent:true`，后台先走 `--resolver`；
   右栏（原「意图」面板）显示参考库层 / 屏名 / 置信度 / 证据 / 说明，没命中回落意图编译时显示置信度 + 证据链 + 几何结果。
   取消勾选即回到旧的 `hmi-composer` 直接组装。勾上「模型写块」时参考库优先自动让位（后台不追加 `--resolver` / `--intent`）。

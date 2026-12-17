@@ -28,7 +28,9 @@ class ArkClient(
         executor.execute {
             val started = System.currentTimeMillis()
             val result = try {
-                if (apiKey.isBlank()) throw IllegalStateException("ARK_API_KEY 为空（检查 local.properties）")
+                if (apiKey.isBlank()) throw IllegalStateException("ARK_API_KEY 为空（在 config/a2ui.properties 设置 ark.apiKey）")
+                if (baseUrl.isBlank()) throw IllegalStateException("ARK_BASE_URL 为空（在 config/a2ui.properties 设置 ark.baseUrl）")
+                if (model.isBlank()) throw IllegalStateException("ARK_MODEL 为空（在 config/a2ui.properties 设置 ark.model）")
                 val opts = runCatching { JSONObject(optsJson) }.getOrDefault(JSONObject())
                 val payload = JSONObject().apply {
                     put("model", model)
@@ -42,7 +44,7 @@ class ArkClient(
                     // 关思考：编码模型默认带 reasoning_content，正文会晚 1s 左右且容易空。
                     put("thinking", JSONObject().put("type", "disabled"))
                 }
-                val url = URL("$baseUrl/chat/completions")
+                val url = URL("${baseUrl.trimEnd('/')}/chat/completions")
                 val conn = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     connectTimeout = 10_000

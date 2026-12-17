@@ -1235,7 +1235,7 @@ export function App() {
           {generating && (
             <div className="progress" aria-live="polite">
               <span className="spinner" />
-              正在调用 qwen3.5:4b，首次生成通常需要几秒…
+              正在调用模型，首次生成通常需要几秒…
             </div>
           )}
 

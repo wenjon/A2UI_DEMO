@@ -2973,7 +2973,7 @@ async function pollStatus() {
       if (ui.pillModel) ui.pillModel.title = (model.baseUrl || '') + ' · ' + (model.name || '');
     } else {
       setPill(ui.pillModel, 'warn', '未配置');
-      if (ui.pillModel) ui.pillModel.title = '未配置 A2UI_LLM_API_KEY / OPENAI_API_KEY：不勾「模型写块」时走意图编译 / 确定性组装';
+      if (ui.pillModel) ui.pillModel.title = '未检测到可用模型：请检查 config/a2ui.properties 的 llm.baseUrl / llm.model / llm.apiKey';
     }
     var clients = Number(server.clients) || 0;
     setClients(clients);

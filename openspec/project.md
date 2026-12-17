@@ -74,13 +74,19 @@
 
 ## 5. 环境变量（生成侧）
 
-| 变量 | 默认值 | 出处 |
-| --- | --- | --- |
-| `A2UI_LLM_BASE` | `http://127.0.0.1:8090` | `demo/server/llm.ts:4` |
-| `A2UI_LLM_MODEL` | `qwen3.8-flash-next` | `demo/server/llm.ts:5` |
-| `A2UI_LLM_TIMEOUT_MS` | `180000` | `demo/server/llm.ts:6` |
-| `A2UI_LLM_THINKING` | `0`（关闭思考，请求里带 `chat_template_kwargs.enable_thinking=false`，且仅在 local base 时附加） | `demo/server/llm.ts:14,56-58` |
-| `A2UI_LLM_MAX_TOKENS` | `1200`（当前无调用方读取；实际 max_tokens 由 `generate.ts` 按模式硬编码） | `demo/server/llm.ts:7` |
+模型 API / Key 统一由 `config/a2ui.properties` 提供（模板 `config/a2ui.example.properties`，本地文件已 gitignore）；环境变量优先于配置文件。
+
+| 变量 | 配置键 | 模板默认值 | 出处 |
+| --- | --- | --- | --- |
+| `A2UI_LLM_BASE` | `llm.baseUrl` | `http://127.0.0.1:8090` | `demo/server/config.ts` / `demo/server/llm.ts` |
+| `A2UI_LLM_MODEL` | `llm.model` | `qwen3.8-flash-next` | `demo/server/config.ts` / `demo/server/llm.ts` |
+| `A2UI_LLM_API_KEY` | `llm.apiKey` | 空 | `demo/server/config.ts` / `demo/server/llm.ts` |
+| `A2UI_LLM_TIMEOUT_MS` | `llm.timeoutMs` | `180000` | `demo/server/config.ts` / `demo/server/llm.ts` |
+| `A2UI_LLM_THINKING` | `llm.thinking` | `false`（关闭思考，请求里带 `chat_template_kwargs.enable_thinking=false`，且仅在 local base 时附加） | `demo/server/config.ts` / `demo/server/llm.ts` |
+| `A2UI_LLM_MAX_TOKENS` | `llm.maxTokens` | `1200` | `demo/server/config.ts` / `demo/server/llm.ts` |
+| `A2UI_ARK_API_KEY` | `ark.apiKey` | 空 | `android-demo/app/build.gradle.kts` |
+| `A2UI_ARK_BASE` | `ark.baseUrl` | `https://ark.cn-beijing.volces.com/api/coding/v3` | `android-demo/app/build.gradle.kts` |
+| `A2UI_ARK_MODEL` | `ark.model` | `deepseek-v4.1-flash` | `android-demo/app/build.gradle.kts` |
 | `A2UI_HMI_REGISTRY` | `demo/shared/hmi-registry.json` | `demo/server/hmi-registry.ts:63-65` |
 | `A2UI_PYTHON` | 未设时用写死的 DSH 自带 python（`C:\Users\Administrator\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe`）；`POST /api/hmi/compose` 起 `intent.py` 用 | `demo/server/plugin.ts:127-128` |
 

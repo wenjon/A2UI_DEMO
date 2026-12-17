@@ -12,8 +12,7 @@
  *   node demo/server/hmi-cli.ts --intent --prompt "玩一局赛车，得分 1200" --spec-only
  *   node demo/server/hmi-cli.ts --scene-spec "{\"archetype\":\"parking\",...}"  # 外部系统直接下发 SceneSpec
  *   node demo/server/hmi-cli.ts --intent --prompt "找停车场" --facts "{\"speed\":63}" *
- * 模型地址：A2UI_LLM_BASE（默认 http://127.0.0.1:8000）/ A2UI_LLM_MODEL（默认 qwen3.5:4b）。
- * ollama 用 http://127.0.0.1:11434 即可。
+ * 模型地址 / 模型名 / Key 读取 config/a2ui.properties（环境变量 A2UI_LLM_* 可覆盖）。
  *
  * 输出 stdout：{"ok":true,"archetype":"parking","variant":"3d","componentCount":31,"messages":[...]}
  * 控制台后台（android-demo/server/a2ui_console_server.py）就是靠这个入口把车机场景推给 App。
@@ -503,7 +502,7 @@ const HELP_TEXT = `车机场景 CLI（demo/server/hmi-cli.ts）
   --channel <mode>    生成通道偏好：free（自由拼装）/ template（原型模板）；缺省或其它值 = auto 自动判定
                       （只在 --model 分支生效；--script 由 FREE 行自己决定走不走自由层）
   --script <blocks>   直接下发的块脚本（FREE 行写自由组件）
-  --model             让本地模型写块（A2UI_LLM_BASE / A2UI_LLM_MODEL）
+  --model             让本地模型写块（读取 config/a2ui.properties / A2UI_LLM_*）
   --pretty            输出缩进 JSON
   --surface <id>      指定 surfaceId（默认 hmi）
   --intent / --scene-spec / --scene-spec-file / --facts   意图与 SceneSpec 路径

@@ -13,6 +13,19 @@
 | `inventory/hmi-demo/` | 从 Sketch 拆出的 HMI UI 素材（SVG/PNG + manifest + `parts/<3d|2d>/` 细粒度部件 + `parts.json`） |
 | `sketch-tools/` | Sketch 解析 / 素材导出 / 画板拆解（`decompose-artboard.js`）/ 注册表生成 / 截图对比脚本 |
 
+## 模型配置
+
+模型 API 地址、模型名和 Key 统一放在 `config/a2ui.properties`（已加入 `.gitignore`，不会提交）。首次使用复制模板并填写自己的 Key：
+
+```powershell
+Copy-Item config\a2ui.example.properties config\a2ui.properties
+# 编辑 config\a2ui.properties，填写 ark.apiKey / llm.apiKey 等
+```
+
+- Android 内置模型：`ark.baseUrl` / `ark.model` / `ark.apiKey`（仍兼容旧的 `android-demo/local.properties` 中的 `arkApiKey`）。
+- 控制台 / Node demo 模型：`llm.baseUrl` / `llm.model` / `llm.apiKey` / `llm.timeoutMs` / `llm.maxTokens` / `llm.thinking`。
+- 环境变量（`A2UI_ARK_*` / `A2UI_LLM_*`）和命令行参数优先级高于配置文件；`A2UI_CONFIG_FILE` 可指定另一份配置文件。
+
 ## 运行画廊
 
 ```bash
@@ -26,7 +39,7 @@ npm run dev
 - 也可以直接用参数打开某个示例：
   `http://127.0.0.1:5173/?example=42_hmi-cockpit-assets.json&fit=1`
 - 页面底部可以查看原始 A2UI JSON 和 Action 回调。
-- 顶部输入框可调用本地模型（默认 Strata `qwen3.8-flash-next` @ `127.0.0.1:8090`）把自然语言生成为车机 A2UI 界面（见 `demo/README.md`）。
+- 顶部输入框可调用模型（端点 / 模型名 / Key 读 `config/a2ui.properties`，模板默认 Strata `qwen3.8-flash-next` @ `127.0.0.1:8090`）把自然语言生成为车机 A2UI 界面（见 `demo/README.md`）。
 
 ## demo 的关键代码
 
@@ -143,7 +156,7 @@ node demo/server/hmi-cli.ts --prompt "找附近的停车场，时速 60" [--scri
 # messages 含 createSurface / updateComponents / updateDataModel
 ```
 
-要真让本地模型写块，加 `--model`（默认就是本机的 **Strata qwen3.8-flash-next**：`http://127.0.0.1:8090`；ollama 用 `http://127.0.0.1:11434`）：
+要真让本地模型写块，加 `--model`（默认读 `config/a2ui.properties` 的 `llm.baseUrl` / `llm.model` / `llm.apiKey`；模板默认是 **Strata qwen3.8-flash-next**：`http://127.0.0.1:8090`，ollama 改成 `http://127.0.0.1:11434`）：
 
 ```powershell
 node demo/server/hmi-cli.ts --model --prompt "空调调到 26 度，风量 1 档，隐藏时速表"
@@ -245,10 +258,10 @@ node scripts\sync-renderer.mjs
 # 3) 语音模型（首次）：下载 vosk-model-small-cn-0.22 并解到 assets，自动补 uuid 标记
 node scripts\fetch-vosk-model.mjs
 
-# 4) Key：只写本地，不入镜像（空着也能启动，只是推理层跳过）
-#    android-demo/local.properties:
-#    sdk.dir=...
-#    arkApiKey=...
+# 4) 模型 API / Key：只写本地 config/a2ui.properties（已 gitignore，不入库）
+#    Copy-Item config\a2ui.example.properties config\a2ui.properties
+#    填写 ark.apiKey / ark.baseUrl / ark.model
+#    （仍兼容旧的 android-demo/local.properties: arkApiKey=...）
 
 # 5) 编译安装（AGP 8.7.3 需要 Gradle ≥ 8.9）
 $env:GRADLE_USER_HOME = "D:\Ai\A2UI\.gradle-home"
@@ -280,4 +293,4 @@ $adb = "D:\Program Files (x86)\Microsoft Visual Studio\Shared\Android\android-sd
 
 - MuMu 麦克风要把宿主输入接进来才能真说话；宿主放音不会自动进模拟器麦克风（本次按住说话冒烟只验证到「正在听 → 没听清」链路），**WAV 自检证明识别模型/解码正常**。
 - 推理层每轮 1–3 s（关思考的 Ark）；断网/超时直接落兜底，不阻塞库命中路径。
-- Key 只在 `BuildConfig` 与本地 `local.properties`（发布镜像跳过 `local.properties`、`*.jks`、`*.keystore`、模型/渲染器产物）；正式交付建议换短时效 Key 或加宿主代理。
+- Key 只在 `BuildConfig` 与本地 `config/a2ui.properties`（该文件已被 `.gitignore` 忽略；发布镜像跳过它、`local.properties`、`*.jks`、`*.keystore`、模型/渲染器产物）；正式交付建议换短时效 Key 或加宿主代理。
